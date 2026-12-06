@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmij0jyqiqcnr"]
+
+[ext_resource type="Script" uid="uid://ccjaheqnfp5ur" path="res://scripts/board.gd" id="1_bw3vb"]
+
+[node name="board" type="Node2D" unique_id=766819238]
+script = ExtResource("1_bw3vb")
+
+[node name="tiles" type="Node2D" parent="." unique_id=335249177]

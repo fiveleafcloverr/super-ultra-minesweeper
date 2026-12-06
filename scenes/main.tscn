@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://1dg1k87223t0"]
+
+[ext_resource type="PackedScene" uid="uid://cmij0jyqiqcnr" path="res://scenes/board.tscn" id="1_o5qli"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[node name="main" type="Node2D" unique_id=1180731726]
+
+[node name="board" parent="." unique_id=766819238 instance=ExtResource("1_o5qli")]
+position = Vector2(320, 180)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1742158689]
+visible = false
+modulate = Color(1, 0.35635757, 0.57246065, 1)
+position = Vector2(320, 180)
+mesh = SubResource("QuadMesh_bhunq")
