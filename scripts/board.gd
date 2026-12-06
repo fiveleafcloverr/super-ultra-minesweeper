@@ -2,38 +2,108 @@
 class_name Board extends Node2D
 
 
-enum TILETYPES {
-	EMPTY,
-	MINE
-}
-
-
 var tilegrid: Array[Array] = [];
 var nodegrid: Array[Array] = [];
+var width: int = 0;
+var height: int = 0;
+var mines: int = 0;
+var placed: bool = false;
 
 var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
 
-func genBoard(w: int, h: int):
+func genBoard(w: int, h: int, m: int):
+	
+	width = w;
+	height = h;
+	mines = m;
+	
+	# initialise board
 	tilegrid = [];
 	nodegrid = [];
 	for i in range(w):
 		tilegrid.append([]);
 		nodegrid.append([]);
 		for j in range(h):
-			tilegrid[i].append(TILETYPES.EMPTY);
+			tilegrid[i].append(Global.TILETYPES.EMPTY);
 			var scn: Tile = tilescn.instantiate();
 			$tiles.add_child(scn);
 			nodegrid[i].append(scn);
+			# change some tile stuff
 			scn.position = Vector2(i - (w) / 2 + 0.5, j - (h) / 2 + 0.5) * Global.GRIDSIZE;
 			scn.modulate = Color.WHITE if (i + j) % 2 else Color.GRAY;
 			scn.pos = Vector2(i, j);
 
 
+func placemines():
+	
+	placed = true;
+	
+	# place mines
+	var m: int = mines;
+	while m > 0:
+		var pos := Vector2(randi_range(0, width - 1), randi_range(0, height - 1));
+		if gettile(pos.x, pos.y) == Global.TILETYPES.EMPTY:
+			
+			# check its not next to a revealed tile
+			var tiles := getnodeneighbours(pos.x, pos.y);
+			var valid = true;
+			for tile: Tile in tiles:
+				if tile != null and tile.revealed: valid = false;
+			
+			if valid and !getnode(pos.x, pos.y).revealed:
+				settile(pos.x, pos.y, Global.TILETYPES.MINE);
+				m -= 1;
+	
+	# generate tile thingies
+	for row in nodegrid:
+		for tile: Tile in row:
+			tile.calcneighbours();
+
+
+func settile(x: int, y: int, tile: Global.TILETYPES):
+	if x in range(width) and y in range(height):
+		tilegrid[x][y] = tile;
+
+func gettile(x: int, y: int) -> Global.TILETYPES:
+	if x in range(width) and y in range(height):
+		return tilegrid[x][y];
+	return Global.TILETYPES.EMPTY;
+
+func setnode(x: int, y: int, node: Tile):
+	if x in range(width) and y in range(height):
+		nodegrid[x][y] = node;
+
+func getnode(x: int, y: int) -> Tile:
+	if x in range(width) and y in range(height):
+		return nodegrid[x][y];
+	return null;
+
+
+func gettileneighbours(x: int, y: int) -> Array[Global.TILETYPES]:
+	var result: Array[Global.TILETYPES];
+	result.append(gettile(x, y - 1));
+	result.append(gettile(x + 1, y - 1));
+	result.append(gettile(x + 1, y));
+	result.append(gettile(x + 1, y + 1));
+	result.append(gettile(x, y + 1));
+	result.append(gettile(x - 1, y + 1));
+	result.append(gettile(x - 1, y));
+	result.append(gettile(x - 1, y - 1));
+	return result;
+
+func getnodeneighbours(x: int, y: int) -> Array[Node2D]:
+	var result: Array[Node2D];
+	result.append(getnode(x, y - 1));
+	result.append(getnode(x + 1, y - 1));
+	result.append(getnode(x + 1, y));
+	result.append(getnode(x + 1, y + 1));
+	result.append(getnode(x, y + 1));
+	result.append(getnode(x - 1, y + 1));
+	result.append(getnode(x - 1, y));
+	result.append(getnode(x - 1, y - 1));
+	return result;
+
+
 func _ready() -> void:
-	genBoard(8, 8);
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	genBoard(10, 10, 10);
