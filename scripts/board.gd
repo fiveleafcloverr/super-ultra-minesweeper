@@ -17,6 +17,10 @@ func genBoard(w: int, h: int, m: int):
 	width = w;
 	height = h;
 	mines = min(m, w * h - 9);
+	placed = false;
+	
+	for tile: Tile in $tiles.get_children():
+		tile.queue_free();
 	
 	# initialise board
 	tilegrid = [];
@@ -113,10 +117,14 @@ func checkwin():
 				won = false;
 	
 	if won:
-		print("yippee!!!");
+		Global.lost = true;
+		find_parent("main").find_child("menu").visible = true;
 
 
 func blowup():
+	Global.lost = true;
+	if !placed:
+		placemines();
 	for row in nodegrid:
 		for tile: Tile in row:
 			if tile.ismine and !tile.revealed:

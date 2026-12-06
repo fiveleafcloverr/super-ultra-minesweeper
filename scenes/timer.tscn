@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d0ciwyl8i82kn"]
+
+[ext_resource type="Script" uid="uid://ctq7cw06n6gjh" path="res://scripts/timer.gd" id="1_srplv"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[node name="timer" type="Node2D" unique_id=1561405698]
+script = ExtResource("1_srplv")
+
+[node name="bar" type="MeshInstance2D" parent="." unique_id=1066008286]
+scale = Vector2(500, 8)
+mesh = SubResource("QuadMesh_bhunq")

@@ -4,7 +4,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
 line_spacing = 0.0
-font_size = 1
+font_size = 24
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6f8o3"]
 particle_flag_rotate_y = true
@@ -46,13 +46,14 @@ label_settings = SubResource("LabelSettings_bhunq")
 horizontal_alignment = 1
 
 [node name="scale" type="Node2D" parent="." unique_id=48734438]
-scale = Vector2(4.145, 4.145)
+scale = Vector2(24, 24)
 
 [node name="click" type="GPUParticles2D" parent="scale" unique_id=5292167]
 modulate = Color(0.29411766, 0.29411766, 0.29411766, 1)
 z_index = 10
 emitting = false
 amount = 1
+lifetime = 5.0
 one_shot = true
 fixed_fps = 60
 local_coords = true

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://1dg1k87223t0"]
 
 [ext_resource type="PackedScene" uid="uid://cmij0jyqiqcnr" path="res://scenes/board.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://d0ciwyl8i82kn" path="res://scenes/timer.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thinger.tscn" id="3_sugp2"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -9,8 +11,37 @@
 [node name="board" parent="." unique_id=766819238 instance=ExtResource("1_o5qli")]
 position = Vector2(320, 180)
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1742158689]
+[node name="center" type="MeshInstance2D" parent="." unique_id=1742158689]
 visible = false
 modulate = Color(1, 0.35635757, 0.57246065, 1)
 position = Vector2(320, 180)
 mesh = SubResource("QuadMesh_bhunq")
+
+[node name="timer" parent="." unique_id=1561405698 node_paths=PackedStringArray("board") instance=ExtResource("2_0wfyh")]
+z_index = 10
+position = Vector2(320, 32)
+board = NodePath("../board")
+
+[node name="menu" type="Control" parent="." unique_id=1062632484]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="thingers" type="VBoxContainer" parent="menu" unique_id=1616918198]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 88.0
+offset_right = 379.0
+offset_bottom = 268.0
+alignment = 1
+
+[node name="thinger" parent="menu/thingers" unique_id=684836950 instance=ExtResource("3_sugp2")]
+layout_mode = 2
+
+[node name="thinger2" parent="menu/thingers" unique_id=832158757 instance=ExtResource("3_sugp2")]
+layout_mode = 2
+
+[node name="thinger3" parent="menu/thingers" unique_id=553519806 instance=ExtResource("3_sugp2")]
+layout_mode = 2

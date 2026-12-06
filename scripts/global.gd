@@ -4,6 +4,8 @@ extends Node
 
 var GRIDSIZE: int = 24;
 var lost: bool = false;
+var maxtime: int = 500;
+var time: int = maxtime;
 
 enum TILETYPES {
 	EMPTY,
@@ -11,12 +13,17 @@ enum TILETYPES {
 }
 
 
+func addtime(amount: int):
+	time = min(maxtime, time + amount);
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
 	if Input.is_key_pressed(KEY_ESCAPE):
 		get_tree().quit();
-	if Input.is_key_pressed(KEY_R):
+	if !Engine.is_editor_hint() and Input.is_key_pressed(KEY_R):
 		lost = false;
+		time = maxtime;
 		get_tree().reload_current_scene();
 	
