@@ -70,6 +70,8 @@ func reveal():
 		if !ismine:
 			if !board.placed:
 				board.placemines();
+				
+			board.checkwin();
 			
 			if mines == 0:
 				var tiles := board.getnodeneighbours(pos.x, pos.y);

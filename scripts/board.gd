@@ -16,7 +16,7 @@ func genBoard(w: int, h: int, m: int):
 	
 	width = w;
 	height = h;
-	mines = m;
+	mines = min(m, w * h - 9);
 	
 	# initialise board
 	tilegrid = [];
@@ -30,7 +30,7 @@ func genBoard(w: int, h: int, m: int):
 			$tiles.add_child(scn);
 			nodegrid[i].append(scn);
 			# change some tile stuff
-			scn.position = Vector2(i - (w) / 2 + 0.5, j - (h) / 2 + 0.5) * Global.GRIDSIZE;
+			scn.position = Vector2(i - (w) / 2 + 0.5 * ((w + 1) % 2), j - (h) / 2 + 0.5 * ((h + 1) % 2)) * Global.GRIDSIZE;
 			scn.modulate = Color.WHITE if (i + j) % 2 else Color.GRAY;
 			scn.pos = Vector2(i, j);
 
@@ -104,6 +104,16 @@ func getnodeneighbours(x: int, y: int) -> Array[Node2D]:
 	result.append(getnode(x - 1, y - 1));
 	return result;
 
+
+func checkwin():
+	var won = true;
+	for row in nodegrid:
+		for tile: Tile in row:
+			if !tile.ismine and !tile.revealed:
+				won = false;
+	
+	if won:
+		print("yippee!!!");
 
 
 func blowup():
