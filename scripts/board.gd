@@ -105,5 +105,16 @@ func getnodeneighbours(x: int, y: int) -> Array[Node2D]:
 	return result;
 
 
+
+func blowup():
+	for row in nodegrid:
+		for tile: Tile in row:
+			if tile.ismine and !tile.revealed:
+				if tile.flagged: tile.flag();
+				await get_tree().create_timer(0.05).timeout;
+				tile.reveal();
+
+
+
 func _ready() -> void:
 	genBoard(10, 10, 10);

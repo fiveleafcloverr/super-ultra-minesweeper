@@ -6,6 +6,7 @@ var revealed: bool = false;
 var board: Board;
 var mines: int = 0;
 var flagged: bool = false;
+var ismine: bool = false;
 
 
 func _ready() -> void:
@@ -31,16 +32,22 @@ func calcneighbours():
 	else:
 		$mines.text = str(mines);
 	
+	if board.gettile(pos.x, pos.y) == Global.TILETYPES.MINE:
+		$mines.visible = false;
+		$scale/mine.visible = true;
+		ismine = true;
+	
 	#if board.gettile(pos.x, pos.y) == Global.TILETYPES.MINE:
 		#flagged = true;
 		#$scale/flag.visible = true;
 
 
 func clicked(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and !Global.lost:
 		if event.pressed:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
-				reveal();
+				if revealed: chord();
+				else: reveal();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT:
 				flag();
 			
@@ -53,18 +60,39 @@ func flag():
 
 
 func reveal():
+	# reveal normally
 	if !flagged and !revealed:
 		
 		$scale/square.visible = false;
 		revealed = true;
 		$scale/click.emitting = true;
 		
-		if !board.placed:
-			board.placemines();
+		if !ismine:
+			if !board.placed:
+				board.placemines();
+			
+			if mines == 0:
+				var tiles := board.getnodeneighbours(pos.x, pos.y);
+				for tile: Tile in tiles:
+					if tile != null and !tile.revealed:
+						tile.reveal();
+		else:
+			if !Global.lost:
+				Global.lost = true;
+				board.blowup();
+	
+func chord():
+	if revealed:
+		var tiles := board.getnodeneighbours(pos.x, pos.y);
 		
-		if mines == 0:
-			var tiles := board.getnodeneighbours(pos.x, pos.y);
+		var flags = 0;
+		for tile: Tile in tiles:
+			if tile != null and tile.flagged:
+				flags += 1;
+		
+		if flags == mines:
 			for tile: Tile in tiles:
 				if tile != null and !tile.revealed:
 					tile.reveal();
+		
 	

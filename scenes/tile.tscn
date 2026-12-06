@@ -17,9 +17,13 @@ angular_velocity_min = -140.77002
 angular_velocity_max = 140.76997
 gravity = Vector3(0, 59.505, 0)
 
-[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+[sub_resource type="PrismMesh" id="PrismMesh_3dk36"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3dk36"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_bhunq"]
 
 [node name="tile" type="Node2D" unique_id=447072472]
 script = ExtResource("1_3dk36")
@@ -58,8 +62,9 @@ process_material = SubResource("ParticleProcessMaterial_6f8o3")
 visible = false
 modulate = Color(0.930124, 0.33523214, 0.3830866, 1)
 z_index = 2
+rotation = -1.5707964
 scale = Vector2(0.7, 0.7)
-mesh = SubResource("QuadMesh_bhunq")
+mesh = SubResource("PrismMesh_3dk36")
 
 [node name="button" type="Button" parent="scale" unique_id=687062481]
 z_index = 1
@@ -90,5 +95,12 @@ mesh = SubResource("QuadMesh_bhunq")
 modulate = Color(0.728822, 0.728822, 0.728822, 1)
 z_index = -2
 mesh = SubResource("QuadMesh_bhunq")
+
+[node name="mine" type="MeshInstance2D" parent="scale" unique_id=1124335223]
+visible = false
+modulate = Color(0.26657534, 0.2665751, 0.26657525, 1)
+z_index = -1
+scale = Vector2(0.7, 0.7)
+mesh = SubResource("SphereMesh_bhunq")
 
 [connection signal="gui_input" from="scale/button" to="." method="clicked"]
