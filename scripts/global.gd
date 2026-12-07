@@ -4,13 +4,22 @@ extends Node
 
 var GRIDSIZE: int = 24;
 var lost: bool = false;
-var maxtime: int = 500;
+var maxtime: int = 1000;
 var time: int = maxtime;
+var timegain: int = 30;
 
 enum TILETYPES {
 	EMPTY,
 	MINE
-}
+};
+
+const THINGERS: Array[Thinger] = [
+	preload("res://thingers/dualboard.tres"),
+	preload("res://thingers/me.tres"),
+	preload("res://thingers/bulby.tres"),
+];
+
+var thingerpool: Array[Thinger] = THINGERS.duplicate();
 
 
 func addtime(amount: int):

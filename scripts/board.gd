@@ -118,7 +118,9 @@ func checkwin():
 	
 	if won:
 		Global.lost = true;
-		find_parent("main").find_child("menu").visible = true;
+		var menu: Menu = find_parent("main").find_child("menu");
+		menu.visible = true;
+		menu.reroll();
 
 
 func blowup():

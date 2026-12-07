@@ -2,9 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://cmij0jyqiqcnr" path="res://scenes/board.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://d0ciwyl8i82kn" path="res://scenes/timer.tscn" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thinger.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://bqlne6ahuar0y" path="res://scripts/menu.gd" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thingerui.tscn" id="3_sugp2"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="main" type="Node2D" unique_id=1180731726]
 
@@ -22,18 +35,42 @@ z_index = 10
 position = Vector2(320, 32)
 board = NodePath("../board")
 
+[node name="evils" type="Node2D" parent="." unique_id=488422573]
+
 [node name="menu" type="Control" parent="." unique_id=1062632484]
-z_index = 10
+visible = false
+z_index = 15
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
+script = ExtResource("3_jyhfs")
+
+[node name="name" type="Label" parent="menu" unique_id=1923001059]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 88.0
+offset_right = 561.0
+offset_bottom = 122.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="desc" type="Label" parent="menu" unique_id=254420067]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 129.0
+offset_right = 561.0
+offset_bottom = 271.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
+text = "byeahgiru"
+autowrap_mode = 2
 
 [node name="thingers" type="VBoxContainer" parent="menu" unique_id=1616918198]
 layout_mode = 0
 offset_left = 84.0
 offset_top = 88.0
-offset_right = 379.0
+offset_right = 328.0
 offset_bottom = 268.0
 alignment = 1
 

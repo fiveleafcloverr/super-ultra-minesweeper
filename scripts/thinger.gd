@@ -1,12 +1,5 @@
-extends Button
+class_name Thinger extends Resource
 
-
-
-func clicked():
-	
-	find_parent("menu").visible = false;
-	Global.lost = false;
-	Global.time = Global.maxtime;
-	var board: Board = find_parent("main").find_child("board");
-	board.genBoard(10, 10, 10);
-	
+@export var name: String;
+@export_multiline var desc: String;
+@export var scn: PackedScene;

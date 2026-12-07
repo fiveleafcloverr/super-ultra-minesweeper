@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://c2fl0ibjlc54n"]
+
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="1_ixhld"]
+
+[resource]
+script = ExtResource("1_ixhld")
+name = "dual board"
+desc = "adds a second board yeah you gotta do 2 of them now"
+metadata/_custom_type_script = "uid://c18bonj33ilwx"
