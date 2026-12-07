@@ -1,16 +1,22 @@
-extends Node2D
+class_name MineTimer extends Node2D
 
 
 @export var board: Board;
+var time: int = Global.maxtime;
 
 
-func _ready() -> void:
-	pass # Replace with function body.
+func _ready():
+	Global.nextround.connect(func():
+		time = Global.maxtime;
+		);
 
 
 func _process(delta: float) -> void:
 	if !Global.lost:
-		Global.time -= 1;
-		$bar.scale.x = ((Global.time as float) / Global.maxtime) * 500;
-		if Global.time <= 0:
+		time -= 1;
+		$bar.scale.x = ((time as float) / Global.maxtime) * 500;
+		if time <= 0:
 			board.blowup();
+
+func addtime(amount: int):
+	time = min(Global.maxtime, time + amount);

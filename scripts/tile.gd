@@ -73,7 +73,7 @@ func reveal():
 				
 			board.checkwin();
 			
-			Global.addtime(Global.timegain);
+			board.timer.addtime(Global.timegain);
 			
 			if mines == 0:
 				var tiles := board.getnodeneighbours(pos.x, pos.y);

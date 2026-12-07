@@ -9,6 +9,7 @@ var height: int = 0;
 var mines: int = 0;
 var placed: bool = false;
 var won: bool = false;
+var timer: MineTimer;
 
 var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
@@ -120,10 +121,7 @@ func checkwin():
 	
 	if won:
 		if !Global.hasthinger(Global.THINGERS.DUALBOARD):
-			Global.lost = true;
-			var menu: Menu = find_parent("main").find_child("menu");
-			menu.visible = true;
-			menu.reroll();
+			Global.win();
 
 
 func blowup():
@@ -138,6 +136,9 @@ func blowup():
 				tile.reveal();
 
 
-
 func _ready() -> void:
+	timer = find_parent("main").find_child("timer");
 	genBoard(10, 10, 10);
+	Global.nextround.connect(func():
+		genBoard(10, 10, 10);
+		);

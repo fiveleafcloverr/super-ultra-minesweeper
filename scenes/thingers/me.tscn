@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://r6a1u2f6ey8v"]
+
+[ext_resource type="Script" uid="uid://clgdvoua0xj1o" path="res://scripts/thingers/me.gd" id="1_gaxov"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_bhunq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(127, 58)
+
+[node name="me" type="Node2D" unique_id=340111577]
+script = ExtResource("1_gaxov")
+
+[node name="colon3" type="Node2D" parent="." unique_id=1898128875]
+position = Vector2(537, 277)
+
+[node name="bar" type="MeshInstance2D" parent="colon3" unique_id=1581689425]
+position = Vector2(78.13293, -93.87501)
+scale = Vector2(11.766095, 254.24998)
+mesh = SubResource("QuadMesh_bhunq")
+
+[node name="circle" type="MeshInstance2D" parent="colon3" unique_id=163797464]
+modulate = Color(1, 0.9568661, 0.812186, 1)
+position = Vector2(0, 7.3663073e-06)
+scale = Vector2(86.09757, 86.09758)
+mesh = SubResource("SphereMesh_bhunq")
+metadata/_edit_lock_ = true
+
+[node name="pat" type="Area2D" parent="colon3" unique_id=756639704]
+
+[node name="shape" type="CollisionShape2D" parent="colon3/pat" unique_id=37234191]
+position = Vector2(-1.5, -32)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="paws" type="Node2D" parent="." unique_id=378202509]
+z_index = 15
+
+[connection signal="input_event" from="colon3/pat" to="." method="click"]
+[connection signal="mouse_entered" from="colon3/pat" to="." method="enter"]
+[connection signal="mouse_exited" from="colon3/pat" to="." method="exit"]

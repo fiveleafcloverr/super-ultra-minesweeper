@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cmi51ok4i0mlg"]
+
+[ext_resource type="Script" uid="uid://begoy0rkcllkx" path="res://scripts/thingers/paw.gd" id="1_dfgib"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_bhunq"]
+
+[node name="paw" type="Node2D" unique_id=453788430]
+script = ExtResource("1_dfgib")
+
+[node name="ghost1" type="MeshInstance2D" parent="." unique_id=127302353]
+modulate = Color(1, 0.8352941, 0.3372549, 0.2627451)
+z_index = 1
+rotation = 3.1415927
+scale = Vector2(0.7, 0.7)
+mesh = SubResource("PrismMesh_bhunq")
+
+[node name="warning" type="MeshInstance2D" parent="." unique_id=2078857157]
+modulate = Color(1, 0.83410865, 0.33788988, 1)
+z_index = 1
+rotation = 3.1415927
+scale = Vector2(0.7, 0.7)
+mesh = SubResource("PrismMesh_bhunq")
+
+[node name="ghost2" type="MeshInstance2D" parent="." unique_id=723601043]
+modulate = Color(1, 0.8352941, 0.3372549, 0.2627451)
+z_index = 1
+rotation = 3.1415927
+scale = Vector2(0.7, 0.7)
+mesh = SubResource("PrismMesh_bhunq")

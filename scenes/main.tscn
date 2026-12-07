@@ -63,7 +63,6 @@ offset_top = 129.0
 offset_right = 561.0
 offset_bottom = 271.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
-text = "byeahgiru"
 autowrap_mode = 2
 
 [node name="thingers" type="VBoxContainer" parent="menu" unique_id=1616918198]

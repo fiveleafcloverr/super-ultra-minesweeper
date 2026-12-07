@@ -4,9 +4,11 @@ extends Node
 
 var GRIDSIZE: int = 24;
 var lost: bool = false;
-var maxtime: int = 1000;
-var time: int = maxtime;
+var maxtime: int = 600;
 var timegain: int = 30;
+var round: int = 0;
+
+signal nextround;
 
 enum TILETYPES {
 	EMPTY,
@@ -26,8 +28,12 @@ func hasthinger(thinger: Thinger):
 	return thingersihave.has(thinger);
 
 
-func addtime(amount: int):
-	time = min(maxtime, time + amount);
+func win():
+	lost = true;
+	var menu: Menu = get_parent().get_child(1).find_child("menu");
+	menu.visible = true;
+	menu.reroll();
+	round += 1;
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -37,6 +43,8 @@ func _process(delta: float) -> void:
 		get_tree().quit();
 	if !Engine.is_editor_hint() and Input.is_key_pressed(KEY_R):
 		lost = false;
-		time = maxtime;
 		get_tree().reload_current_scene();
+		thingerpool = THINGERS.values();
+		thingersihave = [];
+		maxtime = 600;
 	

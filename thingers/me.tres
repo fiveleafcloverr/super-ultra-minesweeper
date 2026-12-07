@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://blejc86wktexo"]
 
+[ext_resource type="PackedScene" uid="uid://r6a1u2f6ey8v" path="res://scenes/thingers/me.tscn" id="1_4vnky"]
 [ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="1_x20lx"]
 
 [resource]
@@ -7,4 +8,5 @@ script = ExtResource("1_x20lx")
 name = "me (the dev)"
 desc = "i too am in this episode
 im gonna start poking stuff if you dont feed me"
+scn = ExtResource("1_4vnky")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

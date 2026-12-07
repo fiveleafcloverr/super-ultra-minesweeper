@@ -2,20 +2,35 @@ extends Node2D
 
 
 var boardscn: PackedScene = preload("res://scenes/board.tscn");
+var timerscn: PackedScene = preload("res://scenes/timer.tscn");
 
 var mainboard: Board;
 var myboard: Board;
 var tween: Tween;
 var flipped: float = 1;
+var timer2: MineTimer;
 
 
 func _ready() -> void:
 	myboard = boardscn.instantiate();
 	add_child(myboard);
-	myboard.position = Vector2(320, 180);
 	mainboard = find_parent("main").find_child("board");
+	myboard.position = mainboard.position;
+	myboard.name = "board";
 	mainboard.scale.x = -1;
 	swapboards();
+	
+	timer2 = timerscn.instantiate();
+	find_parent("main").add_child(timer2);
+	var timer: MineTimer = find_parent("main").find_child("timer");
+	timer2.position = timer.position;
+	timer.position.y -= 8;
+	timer2.position.y += 8;
+	timer2.board = myboard;
+	myboard.timer = timer2;
+	
+	Global.maxtime *= 1.8;
+	
 
 func _process(delta):
 	
@@ -31,10 +46,7 @@ func _process(delta):
 		swapboards();
 	
 	if myboard.won and mainboard.won and !Global.lost:
-		Global.lost = true;
-		var menu: Menu = find_parent("main").find_child("menu");
-		menu.visible = true;
-		menu.reroll();
+		Global.win();
 		
 
 func swapboards():
