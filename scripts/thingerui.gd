@@ -13,6 +13,10 @@ func clicked():
 	Global.lost = false;
 	Global.time = Global.maxtime;
 	var board: Board = find_parent("main").find_child("board");
+	if thinger.scn != null:
+		find_parent("main").find_child("evils").add_child(thinger.scn.instantiate());
+	Global.thingerpool.erase(thinger);
+	Global.thingersihave.append(thinger);
 	board.genBoard(10, 10, 10);
 	
 

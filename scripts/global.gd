@@ -13,13 +13,17 @@ enum TILETYPES {
 	MINE
 };
 
-const THINGERS: Array[Thinger] = [
-	preload("res://thingers/dualboard.tres"),
-	preload("res://thingers/me.tres"),
-	preload("res://thingers/bulby.tres"),
-];
+var THINGERS: Dictionary[String, Thinger] = {
+	DUALBOARD = load("res://thingers/dualboard.tres"),
+	ME = load("res://thingers/me.tres"),
+	BULBY = load("res://thingers/bulby.tres"),
+};
 
-var thingerpool: Array[Thinger] = THINGERS.duplicate();
+var thingerpool: Array[Thinger] = THINGERS.values();
+var thingersihave: Array[Thinger] = [];
+
+func hasthinger(thinger: Thinger):
+	return thingersihave.has(thinger);
 
 
 func addtime(amount: int):

@@ -8,6 +8,7 @@ var width: int = 0;
 var height: int = 0;
 var mines: int = 0;
 var placed: bool = false;
+var won: bool = false;
 
 var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
@@ -18,6 +19,7 @@ func genBoard(w: int, h: int, m: int):
 	height = h;
 	mines = min(m, w * h - 9);
 	placed = false;
+	won = false;
 	
 	for tile: Tile in $tiles.get_children():
 		tile.queue_free();
@@ -110,17 +112,18 @@ func getnodeneighbours(x: int, y: int) -> Array[Node2D]:
 
 
 func checkwin():
-	var won = true;
+	won = true;
 	for row in nodegrid:
 		for tile: Tile in row:
 			if !tile.ismine and !tile.revealed:
 				won = false;
 	
 	if won:
-		Global.lost = true;
-		var menu: Menu = find_parent("main").find_child("menu");
-		menu.visible = true;
-		menu.reroll();
+		if !Global.hasthinger(Global.THINGERS.DUALBOARD):
+			Global.lost = true;
+			var menu: Menu = find_parent("main").find_child("menu");
+			menu.visible = true;
+			menu.reroll();
 
 
 func blowup():

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cmsqqfttqq10y"]
+
+[ext_resource type="Script" uid="uid://lnd1nvpxsfll" path="res://scripts/thingers/dualboard.gd" id="1_ysoqy"]
+
+[node name="dualboard" type="Node2D" unique_id=1029891793]
+z_index = -10
+script = ExtResource("1_ysoqy")
+
+[node name="stealer" type="Control" parent="." unique_id=1836286883]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -15.0
+offset_top = -10.0
+offset_right = 649.0
+offset_bottom = 368.0
