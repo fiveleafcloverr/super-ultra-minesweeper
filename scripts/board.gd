@@ -139,7 +139,7 @@ func blowup():
 
 func _ready() -> void:
 	timer = find_parent("main").find_child("timer");
-	genBoard(16, 16, 40);
+	genBoard(10, 10, 10);
 	Global.nextround.connect(func():
-		genBoard(16, 16, 40);
+		genBoard(10, 10, 10);
 		);

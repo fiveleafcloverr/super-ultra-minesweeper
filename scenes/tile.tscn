@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dmgsxqx140igk"]
 
 [ext_resource type="Script" uid="uid://fwml60j7rxfo" path="res://scripts/tile.gd" id="1_3dk36"]
+[ext_resource type="AudioStream" uid="uid://cbcfj6ahewava" path="res://sounds/sweepdingless.wav" id="2_ywnoi"]
+[ext_resource type="AudioStream" uid="uid://b3mm7ifiw70pi" path="res://sounds/flag.wav" id="3_jy7pm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
 line_spacing = 0.0
@@ -116,6 +118,9 @@ _data = {
 [node name="tile" type="Node2D" unique_id=447072472]
 script = ExtResource("1_3dk36")
 
+[node name="hitsound" type="AudioStreamPlayer" parent="." unique_id=1877437058]
+stream = ExtResource("2_ywnoi")
+
 [node name="mines" type="Label" parent="." unique_id=1598066349]
 anchors_preset = 8
 anchor_left = 0.5
@@ -211,6 +216,10 @@ mesh = SubResource("QuadMesh_bhunq")
 
 [node name="animator" type="AnimationPlayer" parent="hitsparkscale/hitspark" unique_id=1663542681]
 libraries/ = SubResource("AnimationLibrary_jy7pm")
+
+[node name="flagsfx" type="AudioStreamPlayer" parent="." unique_id=1595415358]
+stream = ExtResource("3_jy7pm")
+volume_db = 1.825
 
 [connection signal="gui_input" from="scale/button" to="." method="clicked"]
 [connection signal="mouse_entered" from="scale/button" to="." method="enter"]

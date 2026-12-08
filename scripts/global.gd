@@ -2,12 +2,13 @@
 extends Node
 
 
-var GRIDSIZE: int = 16;
+var GRIDSIZE: int = 24;
 var lost: bool = false;
 var maxtime: int = 600;
 var timegain: int = 30;
 var round: int = 0;
 var hitlag: float = 0.07;
+var started: bool = false;
 
 signal nextround;
 
@@ -35,6 +36,7 @@ func win():
 	menu.visible = true;
 	menu.reroll();
 	round += 1;
+	started = false;
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

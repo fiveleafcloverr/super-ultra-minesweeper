@@ -10,11 +10,12 @@ var ismine: bool = false;
 
 
 func _ready() -> void:
-	$scale.scale.x = Global.GRIDSIZE;
-	$scale.scale.y = Global.GRIDSIZE;
-	$hitsparkscale.scale.x = Global.GRIDSIZE;
-	$hitsparkscale.scale.y = Global.GRIDSIZE;
-	($mines.label_settings as LabelSettings).font_size = Global.GRIDSIZE;
+	if !Engine.is_editor_hint():
+		$scale.scale.x = Global.GRIDSIZE;
+		$scale.scale.y = Global.GRIDSIZE;
+		$hitsparkscale.scale.x = Global.GRIDSIZE;
+		$hitsparkscale.scale.y = Global.GRIDSIZE;
+		($mines.label_settings as LabelSettings).font_size = Global.GRIDSIZE;
 	board = find_parent("board");
 	
 	#var tiles := board.gettileneighbours(pos.x, pos.y);
@@ -51,10 +52,12 @@ func clicked(event: InputEvent) -> void:
 				if revealed: chord();
 				else:
 					reveal();
-					$hitsparkscale/hitspark.rotation = randf_range(0, 360);
-					$hitsparkscale/hitspark/animator.play("hit");
+					if !flagged:
+						hitfx();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT:
 				flag();
+				if !revealed:
+					flagfx();
 			
 
 
@@ -62,6 +65,8 @@ func flag():
 	if !revealed:
 		flagged = !flagged;
 		$scale/flag.visible = flagged;
+		$flagsfx.pitch_scale = randf_range(0.8, 1.2);
+		$flagsfx.play();
 
 
 func reveal():
@@ -73,6 +78,7 @@ func reveal():
 		if !ismine:
 			if !board.placed:
 				board.placemines();
+				Global.started = true;
 				
 			board.checkwin();
 			
@@ -90,11 +96,11 @@ func reveal():
 		
 		# visual stuff
 		$scale/square.modulate = Color.WHITE;
-		var oldmod: Color = modulate;
-		modulate = Color.WHITE;
+		var oldmod: Color = $scale.modulate;
+		$scale.modulate = Color.WHITE;
 		(find_parent("main").find_child("shake") as Shake).shake(1);
 		await get_tree().create_timer(Global.hitlag).timeout;
-		modulate = oldmod;
+		$scale.modulate = oldmod;
 		$scale/square.visible = false;
 		$scale/click.emitting = true;
 	
@@ -116,10 +122,25 @@ func chord():
 					
 		# visuals
 		if revealedany:
-			$hitsparkscale/hitspark.rotation = randf_range(0, 360);
-			$hitsparkscale/hitspark/animator.play("hit");
+			hitfx();
 		#await get_tree().create_timer(Global.hitlag).timeout;
-		
+
+
+func flagfx():
+	pass;
+	#(find_parent("main").find_child("shake") as Shake).shake(1);
+	#var oldcol: Color =  $scale/flag.modulate;
+	#$scale/flag.modulate = Color.WHITE;
+	#await get_tree().create_timer(Global.hitlag).timeout;
+	#$scale/flag.modulate = oldcol;
+
+
+func hitfx():
+	$hitsound.pitch_scale = randf_range(0.8, 1.2);
+	$hitsound.play();
+	$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+	$hitsparkscale/hitspark/animator.play("hit");
+
 
 func enter() -> void:
 	$scale/hover.visible = true;
