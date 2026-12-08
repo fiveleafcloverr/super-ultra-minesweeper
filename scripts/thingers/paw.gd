@@ -13,6 +13,9 @@ func _ready():
 	scale.y = Global.GRIDSIZE;
 	position = board.getnode(pos.x, pos.y).position;
 	global_position += Vector2(320, 180);
+	Global.nextround.connect(func():
+		queue_free();
+		)
 
 func _process(delta):
 	if !Global.lost:

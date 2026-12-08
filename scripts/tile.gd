@@ -12,6 +12,8 @@ var ismine: bool = false;
 func _ready() -> void:
 	$scale.scale.x = Global.GRIDSIZE;
 	$scale.scale.y = Global.GRIDSIZE;
+	$hitsparkscale.scale.x = Global.GRIDSIZE;
+	$hitsparkscale.scale.y = Global.GRIDSIZE;
 	($mines.label_settings as LabelSettings).font_size = Global.GRIDSIZE;
 	board = find_parent("board");
 	
@@ -47,7 +49,10 @@ func clicked(event: InputEvent) -> void:
 		if event.pressed:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
 				if revealed: chord();
-				else: reveal();
+				else:
+					reveal();
+					$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+					$hitsparkscale/hitspark/animator.play("hit");
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT:
 				flag();
 			
@@ -63,9 +68,7 @@ func reveal():
 	# reveal normally
 	if !flagged and !revealed:
 		
-		$scale/square.visible = false;
 		revealed = true;
-		$scale/click.emitting = true;
 		
 		if !ismine:
 			if !board.placed:
@@ -83,7 +86,17 @@ func reveal():
 		else:
 			if !Global.lost:
 				Global.lost = true;
-				board.blowup();
+				find_parent("main").get_node("board").blowup();
+		
+		# visual stuff
+		$scale/square.modulate = Color.WHITE;
+		var oldmod: Color = modulate;
+		modulate = Color.WHITE;
+		(find_parent("main").find_child("shake") as Shake).shake(1);
+		await get_tree().create_timer(Global.hitlag).timeout;
+		modulate = oldmod;
+		$scale/square.visible = false;
+		$scale/click.emitting = true;
 	
 func chord():
 	if revealed:
@@ -94,9 +107,22 @@ func chord():
 			if tile != null and tile.flagged:
 				flags += 1;
 		
+		var revealedany: bool = false;
 		if flags == mines:
 			for tile: Tile in tiles:
-				if tile != null and !tile.revealed:
+				if tile != null and !tile.revealed and !tile.flagged:
 					tile.reveal();
+					revealedany = true;
+					
+		# visuals
+		if revealedany:
+			$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+			$hitsparkscale/hitspark/animator.play("hit");
+		#await get_tree().create_timer(Global.hitlag).timeout;
 		
-	
+
+func enter() -> void:
+	$scale/hover.visible = true;
+
+func exit() -> void:
+	$scale/hover.visible = false;

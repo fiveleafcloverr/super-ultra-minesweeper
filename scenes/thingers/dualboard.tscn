@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://lnd1nvpxsfll" path="res://scripts/thingers/dualboard.gd" id="1_ysoqy"]
 
 [node name="dualboard" type="Node2D" unique_id=1029891793]
-z_index = -10
+z_index = -100
 script = ExtResource("1_ysoqy")
 
 [node name="stealer" type="Control" parent="." unique_id=1836286883]

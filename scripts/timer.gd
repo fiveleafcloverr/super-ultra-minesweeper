@@ -16,7 +16,7 @@ func _process(delta: float) -> void:
 		time -= 1;
 		$bar.scale.x = ((time as float) / Global.maxtime) * 500;
 		if time <= 0:
-			board.blowup();
+			find_parent("main").get_node("board").blowup();
 
 func addtime(amount: int):
 	time = min(Global.maxtime, time + amount);

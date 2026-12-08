@@ -29,7 +29,7 @@ func _ready() -> void:
 	timer2.board = myboard;
 	myboard.timer = timer2;
 	
-	Global.maxtime *= 1.8;
+	Global.maxtime *= 1.9;
 	
 
 func _process(delta):

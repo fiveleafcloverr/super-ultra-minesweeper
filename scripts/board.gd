@@ -38,7 +38,8 @@ func genBoard(w: int, h: int, m: int):
 			nodegrid[i].append(scn);
 			# change some tile stuff
 			scn.position = Vector2(i - (w) / 2 + 0.5 * ((w + 1) % 2), j - (h) / 2 + 0.5 * ((h + 1) % 2)) * Global.GRIDSIZE;
-			scn.modulate = Color.WHITE if (i + j) % 2 else Color.GRAY;
+			scn.find_child("scale").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
+			scn.find_child("mines").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
 			scn.pos = Vector2(i, j);
 
 
@@ -138,7 +139,7 @@ func blowup():
 
 func _ready() -> void:
 	timer = find_parent("main").find_child("timer");
-	genBoard(10, 10, 10);
+	genBoard(16, 16, 40);
 	Global.nextround.connect(func():
-		genBoard(10, 10, 10);
+		genBoard(16, 16, 40);
 		);

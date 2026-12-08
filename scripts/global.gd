@@ -2,11 +2,12 @@
 extends Node
 
 
-var GRIDSIZE: int = 24;
+var GRIDSIZE: int = 16;
 var lost: bool = false;
 var maxtime: int = 600;
 var timegain: int = 30;
 var round: int = 0;
+var hitlag: float = 0.07;
 
 signal nextround;
 
