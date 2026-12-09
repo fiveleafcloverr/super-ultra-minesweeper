@@ -158,8 +158,10 @@ func minefx():
 	
 	# normal effects
 	if Global.lost:
-		$minesfx.pitch_scale = randf_range(0.8, 1.2);
-		$minesfx.play();
+		if board.sfxcooldown <= 0:
+			$minesfx.pitch_scale = randf_range(0.8, 1.2);
+			$minesfx.play();
+			board.sfxcooldown = 4;
 		(find_parent("main").find_child("shake") as Shake).shake(3);
 		$hitsparkscale/hitspark.rotation = randf_range(0, 360);
 		$hitsparkscale/hitspark/animator.play("hit");

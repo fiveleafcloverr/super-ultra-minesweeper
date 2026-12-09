@@ -6,12 +6,13 @@ var GRIDSIZE: int = 12;
 var lost: bool = false;
 var maxtime: int = 600;
 var timegain: int = 30;
-var round: int = 0;
+var round: int = 1;
 var hitlag: float = 0.07;
 var started: bool = false;
 var borderw: float = 6;
 
 signal nextround;
+signal endround;
 
 enum TILETYPES {
 	EMPTY,
@@ -45,6 +46,7 @@ func win():
 	menu.reroll();
 	round += 1;
 	started = false;
+	endround.emit();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -58,4 +60,5 @@ func _process(delta: float) -> void:
 		thingerpool = THINGERS.values();
 		thingersihave = [];
 		maxtime = 600;
+		round = 1;
 	

@@ -10,6 +10,7 @@ var mines: int = 0;
 var placed: bool = false;
 var won: bool = false;
 var timer: MineTimer;
+var sfxcooldown: float = 0;
 
 var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
@@ -147,12 +148,13 @@ func blowup():
 	minelist.shuffle();
 	for tile: Tile in minelist:
 		if tile.flagged: tile.flag();
-		await get_tree().create_timer(max(0.9 / mines, 0.02)).timeout;
+		await get_tree().create_timer(max(0.9 / mines, 0.01)).timeout;
 		tile.reveal();
 
 
 func _process(delta: float) -> void:
 	$border.modulate = Global.theme.border;
+	sfxcooldown -= 60 * delta;
 
 
 func _ready() -> void:

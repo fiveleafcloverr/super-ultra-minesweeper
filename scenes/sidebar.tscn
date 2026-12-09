@@ -1,19 +1,82 @@
 [gd_scene format=3 uid="uid://kgvrrxm2yl1n"]
 
 [ext_resource type="Script" uid="uid://8c1kvtiq3lve" path="res://scripts/sidebar.gd" id="1_iqt6p"]
+[ext_resource type="FontFile" uid="uid://dg6kbo0a7wevl" path="res://fonts/font.ttf" id="2_rx5q4"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
+font = ExtResource("2_rx5q4")
+font_size = 8
+
+[sub_resource type="QuadMesh" id="QuadMesh_riqys"]
 
 [node name="sidebar" type="Node2D" unique_id=974470095]
 script = ExtResource("1_iqt6p")
 
 [node name="back" type="MeshInstance2D" parent="." unique_id=154005722]
-position = Vector2(40, 90)
-scale = Vector2(80, 180)
+modulate = Color(0.8, 0.13725491, 0.25882354, 1)
+position = Vector2(30, 90)
+scale = Vector2(100, 200)
 mesh = SubResource("QuadMesh_bhunq")
 
 [node name="border" type="MeshInstance2D" parent="." unique_id=1863847837]
+modulate = Color(0.25, 0, 0.10416663, 1)
 z_index = -1
-position = Vector2(40, 90)
-scale = Vector2(80, 180)
+position = Vector2(30, 90)
+scale = Vector2(106, 200)
 mesh = SubResource("QuadMesh_bhunq")
+
+[node name="ui" type="Control" parent="." unique_id=1217972364]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 180.0
+metadata/_edit_lock_ = true
+
+[node name="mines" type="Label" parent="ui" unique_id=900714600]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 72.0
+offset_right = 76.0
+offset_bottom = 80.0
+text = "MINES"
+label_settings = SubResource("LabelSettings_bhunq")
+
+[node name="time" type="Label" parent="ui" unique_id=1253594627]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 120.0
+offset_right = 76.0
+offset_bottom = 128.0
+text = "TIME"
+label_settings = SubResource("LabelSettings_bhunq")
+
+[node name="round" type="Label" parent="ui" unique_id=1887775008]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 168.0
+offset_right = 76.0
+offset_bottom = 176.0
+text = "ROUND"
+label_settings = SubResource("LabelSettings_bhunq")
+
+[node name="roundn" type="Label" parent="ui" unique_id=1043075165]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 168.0
+offset_right = 76.0
+offset_bottom = 176.0
+text = "1/11"
+label_settings = SubResource("LabelSettings_bhunq")
+horizontal_alignment = 2
+
+[node name="minesback" type="MeshInstance2D" parent="." unique_id=1239953888]
+position = Vector2(40, 96)
+scale = Vector2(72, 32)
+mesh = SubResource("QuadMesh_riqys")
+
+[node name="timeback" type="MeshInstance2D" parent="." unique_id=1115300141]
+position = Vector2(40, 144)
+scale = Vector2(72, 32)
+mesh = SubResource("QuadMesh_riqys")

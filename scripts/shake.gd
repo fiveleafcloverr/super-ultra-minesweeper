@@ -12,3 +12,4 @@ func _process(delta: float) -> void:
 
 func shake(amount: float):
 	n = amount;
+	position = Vector2(160 + max(randf_range(-n, n), 1), 90 + max(randf_range(-n, n), 1));
