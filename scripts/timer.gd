@@ -15,7 +15,7 @@ func _ready():
 func _process(delta: float) -> void:
 	if !Global.lost and Global.started:
 		time -= 60 * delta;
-		$bar.scale.x = ((time as float) / Global.maxtime) * 500;
+		$bar.scale.x = ((time as float) / Global.maxtime) * 250;
 		if time <= 0:
 			find_parent("main").get_node("board").blowup();
 

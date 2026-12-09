@@ -5,15 +5,14 @@
 [ext_resource type="Script" uid="uid://bqlne6ahuar0y" path="res://scripts/menu.gd" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thingerui.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://j28j7g13tf8u" path="res://scripts/shake.gd" id="6_o6xl0"]
-[ext_resource type="Texture2D" uid="uid://c705ccdh6ayvu" path="res://icon.svg" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://8bviql02fcwi" path="res://scripts/bg.gd" id="6_tefeu"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
@@ -21,10 +20,15 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="LabelSettings" id="LabelSettings_m5hpc"]
+font_size = 12
+
+[sub_resource type="QuadMesh" id="QuadMesh_riqys"]
+
 [node name="main" type="Node2D" unique_id=1180731726]
 
 [node name="board" parent="." unique_id=766819238 instance=ExtResource("1_o5qli")]
-position = Vector2(320, 180)
+position = Vector2(160, 90)
 
 [node name="center" type="MeshInstance2D" parent="." unique_id=1742158689]
 visible = false
@@ -34,7 +38,7 @@ mesh = SubResource("QuadMesh_bhunq")
 
 [node name="timer" parent="." unique_id=1561405698 node_paths=PackedStringArray("board") instance=ExtResource("2_0wfyh")]
 z_index = 10
-position = Vector2(320, 32)
+position = Vector2(160, 16)
 board = NodePath("../board")
 
 [node name="evils" type="Node2D" parent="." unique_id=488422573]
@@ -44,35 +48,37 @@ visible = false
 z_index = 15
 layout_mode = 3
 anchors_preset = 0
-offset_right = 640.0
-offset_bottom = 360.0
+offset_right = 320.0
+offset_bottom = 180.0
 script = ExtResource("3_jyhfs")
 
 [node name="name" type="Label" parent="menu" unique_id=1923001059]
 layout_mode = 0
-offset_left = 353.0
-offset_top = 88.0
-offset_right = 561.0
-offset_bottom = 122.0
+offset_left = 176.0
+offset_top = 30.0
+offset_right = 296.0
+offset_bottom = 53.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
+label_settings = SubResource("LabelSettings_m5hpc")
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="desc" type="Label" parent="menu" unique_id=254420067]
+[node name="desc" type="Label" parent="menu" unique_id=1488864538]
 layout_mode = 0
-offset_left = 353.0
-offset_top = 129.0
-offset_right = 561.0
-offset_bottom = 271.0
+offset_left = 176.0
+offset_top = 59.0
+offset_right = 296.0
+offset_bottom = 148.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
+label_settings = SubResource("LabelSettings_m5hpc")
 autowrap_mode = 2
 
 [node name="thingers" type="VBoxContainer" parent="menu" unique_id=1616918198]
 layout_mode = 0
-offset_left = 84.0
-offset_top = 88.0
-offset_right = 328.0
-offset_bottom = 268.0
+offset_left = 21.0
+offset_top = 41.0
+offset_right = 159.0
+offset_bottom = 136.0
 alignment = 1
 
 [node name="thinger" parent="menu/thingers" unique_id=684836950 instance=ExtResource("3_sugp2")]
@@ -84,16 +90,15 @@ layout_mode = 2
 [node name="thinger3" parent="menu/thingers" unique_id=553519806 instance=ExtResource("3_sugp2")]
 layout_mode = 2
 
-[node name="bg" type="Sprite2D" parent="." unique_id=1346822308]
-visible = false
-z_index = -1000
-texture_repeat = 2
-position = Vector2(320, 180)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_tefeu")
-region_enabled = true
-region_rect = Rect2(0, 0, 1280, 720)
-
 [node name="shake" type="Camera2D" parent="." unique_id=1876958614]
-position = Vector2(320, 180)
+position = Vector2(160, 90)
 script = ExtResource("6_o6xl0")
+
+[node name="bg" type="MeshInstance2D" parent="." unique_id=340643448]
+modulate = Color(0.4, 0.031999994, 0.17306662, 1)
+z_index = -1000
+position = Vector2(160, 90)
+scale = Vector2(405.03, 227.832)
+mesh = SubResource("QuadMesh_riqys")
+script = ExtResource("6_tefeu")
+metadata/_edit_lock_ = true

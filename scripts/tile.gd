@@ -10,16 +10,16 @@ var ismine: bool = false;
 
 
 func _ready() -> void:
-	if !Engine.is_editor_hint():
+	if !Engine.is_editor_hint() or (Engine.is_editor_hint() and get_tree().edited_scene_root != self):
 		$scale.scale.x = Global.GRIDSIZE;
 		$scale.scale.y = Global.GRIDSIZE;
 		$hitsparkscale.scale.x = Global.GRIDSIZE;
 		$hitsparkscale.scale.y = Global.GRIDSIZE;
-		$mines.frame_coords.y = Global.GRIDSIZE / 8 - 1;
-		$flag.frame_coords.y = Global.GRIDSIZE / 8 - 1;
-		$mine.frame_coords.y = Global.GRIDSIZE / 8 - 1;
+		$mines.frame_coords.y = max(1, Global.GRIDSIZE / 8) - 1;
+		$flag.frame_coords.y  = max(1, Global.GRIDSIZE / 8) - 1;
+		$mine.frame_coords.y  = max(1, Global.GRIDSIZE / 8) - 1;
 		
-		var alt: bool = (pos.x + pos.y) as int % 2;
+		settheme();
 		
 		
 	board = find_parent("board");
@@ -30,6 +30,21 @@ func _ready() -> void:
 		#if tile == Global.TILETYPES.MINE:
 			#n += 1;
 	
+
+func settheme():
+	var alt: bool = (pos.x + pos.y) as int % 2;
+	$scale/square.modulate = Global.theme.cover1 if alt else Global.theme.cover2;
+	$scale/click.modulate = Global.theme.cover1 if alt else Global.theme.cover2;
+	$scale/back.modulate = Global.theme.back1 if alt else Global.theme.back2;
+	$mines.modulate = Global.theme.number1 if alt else Global.theme.number2;
+	$flag.modulate = Global.theme.flag;
+	$mine.modulate = Global.theme.mine;
+
+
+func _process(delta):
+	if Engine.is_editor_hint():
+		settheme();
+
 
 func calcneighbours():
 	var tiles := board.gettileneighbours(pos.x, pos.y);
@@ -83,7 +98,7 @@ func reveal():
 				
 			board.checkwin();
 			
-			board.timer.addtime(Global.timegain);
+			if !Engine.is_editor_hint(): board.timer.addtime(Global.timegain);
 			
 			if mines == 0:
 				var tiles := board.getnodeneighbours(pos.x, pos.y);

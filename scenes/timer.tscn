@@ -8,5 +8,5 @@
 script = ExtResource("1_srplv")
 
 [node name="bar" type="MeshInstance2D" parent="." unique_id=1066008286]
-scale = Vector2(500, 8)
+scale = Vector2(250, 4)
 mesh = SubResource("QuadMesh_bhunq")

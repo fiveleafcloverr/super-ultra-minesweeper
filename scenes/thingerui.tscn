@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b0bgo017pgito" path="res://scripts/thingerui.gd" id="1_tgblm"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font_size = 12
+
 [node name="thinger" type="Button" unique_id=684836950]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 20)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,6 +26,7 @@ offset_top = -11.5
 offset_right = 97.04001
 offset_bottom = 11.5
 grow_vertical = 2
+label_settings = SubResource("LabelSettings_tefeu")
 
 [connection signal="button_down" from="." to="." method="clicked"]
 [connection signal="mouse_entered" from="." to="." method="mouseenter"]

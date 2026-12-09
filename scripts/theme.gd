@@ -8,3 +8,5 @@ class_name UITheme extends Resource
 @export var number2: Color;
 @export var flag: Color;
 @export var mine: Color;
+@export var bg: Color;
+@export var border: Color;

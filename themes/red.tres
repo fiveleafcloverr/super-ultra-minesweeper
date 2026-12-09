@@ -4,4 +4,14 @@
 
 [resource]
 script = ExtResource("1_02tvg")
+cover1 = Color(0.64, 0.08319999, 0.21311988, 1)
+cover2 = Color(0.8, 0.13600002, 0.2577334, 1)
+back1 = Color(1, 0.5, 0.5666666, 1)
+back2 = Color(1, 0.66999996, 0.69750005, 1)
+number1 = Color(1, 0.67058825, 0.69803923, 1)
+number2 = Color(1, 0.5019608, 0.5647059, 1)
+flag = Color(0.75576, 0.94, 0.47939998, 1)
+mine = Color(0.29, 0.0522, 0.15920995, 1)
+bg = Color(0.4, 0.031999994, 0.17306662, 1)
+border = Color(0.25, 0, 0.10416663, 1)
 metadata/_custom_type_script = "uid://c5w0dd4vwso8x"

@@ -21,6 +21,9 @@ func genBoard(w: int, h: int, m: int):
 	mines = min(m, w * h - 9);
 	placed = false;
 	won = false;
+	$border.scale.x = Global.GRIDSIZE * w + 6;
+	$border.scale.y = Global.GRIDSIZE * h + 6;
+	$border.modulate = Global.theme.border;
 	
 	for tile: Tile in $tiles.get_children():
 		tile.queue_free();
@@ -148,9 +151,16 @@ func blowup():
 		tile.reveal();
 
 
+func _process(delta: float) -> void:
+	$border.modulate = Global.theme.border;
+
+
 func _ready() -> void:
 	timer = find_parent("main").find_child("timer");
 	genBoard(9, 9, 10);
 	Global.nextround.connect(func():
 		genBoard(9, 9, 10);
 		);
+	
+	if Engine.is_editor_hint():
+		getnode(width / 2, height / 2).reveal();

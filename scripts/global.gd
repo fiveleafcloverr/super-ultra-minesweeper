@@ -2,14 +2,13 @@
 extends Node
 
 
-var GRIDSIZE: int = 24;
+var GRIDSIZE: int = 12;
 var lost: bool = false;
 var maxtime: int = 600;
 var timegain: int = 30;
 var round: int = 0;
 var hitlag: float = 0.07;
 var started: bool = false;
-var colour: Color = Color.RED;
 
 signal nextround;
 
@@ -29,6 +28,7 @@ var THEMES := {
 }
 
 var theme: UITheme = THEMES.RED;
+
 
 var thingerpool: Array[Thinger] = THINGERS.values();
 var thingersihave: Array[Thinger] = [];
