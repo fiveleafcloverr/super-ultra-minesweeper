@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dmgsxqx140igk"]
 
 [ext_resource type="Script" uid="uid://fwml60j7rxfo" path="res://scripts/tile.gd" id="1_3dk36"]
-[ext_resource type="AudioStream" uid="uid://cbcfj6ahewava" path="res://sounds/sweepdingless.wav" id="2_ywnoi"]
+[ext_resource type="AudioStream" uid="uid://du0kaxfsh4xok" path="res://sounds/kabloo2.wav" id="2_6p3j2"]
+[ext_resource type="AudioStream" uid="uid://df5kriux2jg00" path="res://sounds/sweep2.wav" id="2_jy7pm"]
+[ext_resource type="AudioStream" uid="uid://dajd0wfcsbkxy" path="res://sounds/kabloo.wav" id="2_q7utx"]
 [ext_resource type="AudioStream" uid="uid://b3mm7ifiw70pi" path="res://sounds/flag.wav" id="3_jy7pm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
@@ -109,19 +111,111 @@ tracks/2/keys = {
 "values": [true, false]
 }
 
+[sub_resource type="Animation" id="Animation_6p3j2"]
+resource_name = "kabloo"
+length = 0.1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.016666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(1.34, 1.34), Vector2(1.735, 1.735)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.016666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.9494591130849154, -1.2461650859239517]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_gtpg2"]
+resource_name = "kabloo2"
+length = 0.3
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(2.03, 2.03), Vector2(3.045, 3.045)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.1571532940722402, 1.4014993893514462]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jy7pm"]
 _data = {
 &"RESET": SubResource("Animation_3dk36"),
-&"hit": SubResource("Animation_ywnoi")
+&"hit": SubResource("Animation_ywnoi"),
+&"kabloo": SubResource("Animation_6p3j2"),
+&"kabloo2": SubResource("Animation_gtpg2")
 }
 
 [node name="tile" type="Node2D" unique_id=447072472]
 script = ExtResource("1_3dk36")
 
+[node name="minesfx2" type="AudioStreamPlayer" parent="." unique_id=993595521]
+stream = ExtResource("2_6p3j2")
+
+[node name="minesfx" type="AudioStreamPlayer" parent="." unique_id=480842609]
+stream = ExtResource("2_q7utx")
+
 [node name="hitsound" type="AudioStreamPlayer" parent="." unique_id=1877437058]
-stream = ExtResource("2_ywnoi")
+stream = ExtResource("2_jy7pm")
+volume_db = 2.737
 
 [node name="mines" type="Label" parent="." unique_id=1598066349]
+texture_filter = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

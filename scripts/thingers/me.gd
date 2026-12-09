@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 		cooldown -= 1;
 		if inarea and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			happiness = min(200, happiness + (get_viewport().get_mouse_position() - oldpos).length() * 0.1);
-		if randf_range(0, happiness) <= 0.3 and cooldown <= 0:
+		if randf_range(0, happiness) <= 0.6 and cooldown <= 0 and happiness <= 150:
 			$paws.add_child(pawscn.instantiate());
 			cooldown = 30;
 	$colon3/bar.scale.y = happiness;

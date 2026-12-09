@@ -9,6 +9,7 @@ var timegain: int = 30;
 var round: int = 0;
 var hitlag: float = 0.07;
 var started: bool = false;
+var colour: Color = Color.RED;
 
 signal nextround;
 

@@ -40,6 +40,13 @@ func genBoard(w: int, h: int, m: int):
 			scn.position = Vector2(i - (w) / 2 + 0.5 * ((w + 1) % 2), j - (h) / 2 + 0.5 * ((h + 1) % 2)) * Global.GRIDSIZE;
 			scn.find_child("scale").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
 			scn.find_child("mines").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
+			#var s: Node = scn.find_child("scale");
+			#var l: Node = scn.find_child("mines");
+			#s.modulate = Global.colour;
+			#l.modulate = Global.colour;
+			#if (i + j) % 2:
+				#s.modulate = s.modulate.lerp(Color.BLACK, 1.0);
+				#l.modulate = l.modulate.lerp(Color.BLACK, 0.2);
 			scn.pos = Vector2(i, j);
 
 
@@ -129,17 +136,21 @@ func blowup():
 	Global.lost = true;
 	if !placed:
 		placemines();
+	var mines: Array[Tile];
 	for row in nodegrid:
 		for tile: Tile in row:
 			if tile.ismine and !tile.revealed:
-				if tile.flagged: tile.flag();
-				await get_tree().create_timer(0.05).timeout;
-				tile.reveal();
+				mines.append(tile);
+	mines.shuffle();
+	for tile: Tile in mines:
+		if tile.flagged: tile.flag();
+		await get_tree().create_timer(0.09).timeout;
+		tile.reveal();
 
 
 func _ready() -> void:
 	timer = find_parent("main").find_child("timer");
-	genBoard(10, 10, 10);
+	genBoard(9, 9, 10);
 	Global.nextround.connect(func():
-		genBoard(10, 10, 10);
+		genBoard(9, 9, 10);
 		);

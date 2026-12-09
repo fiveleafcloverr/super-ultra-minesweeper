@@ -52,7 +52,7 @@ func clicked(event: InputEvent) -> void:
 				if revealed: chord();
 				else:
 					reveal();
-					if !flagged:
+					if !flagged and !ismine:
 						hitfx();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT:
 				flag();
@@ -65,8 +65,6 @@ func flag():
 	if !revealed:
 		flagged = !flagged;
 		$scale/flag.visible = flagged;
-		$flagsfx.pitch_scale = randf_range(0.8, 1.2);
-		$flagsfx.play();
 
 
 func reveal():
@@ -91,14 +89,16 @@ func reveal():
 						tile.reveal();
 		else:
 			if !Global.lost:
+				await minefx();
 				Global.lost = true;
 				find_parent("main").get_node("board").blowup();
+				return;
+			minefx();
 		
 		# visual stuff
 		$scale/square.modulate = Color.WHITE;
 		var oldmod: Color = $scale.modulate;
 		$scale.modulate = Color.WHITE;
-		(find_parent("main").find_child("shake") as Shake).shake(1);
 		await get_tree().create_timer(Global.hitlag).timeout;
 		$scale.modulate = oldmod;
 		$scale/square.visible = false;
@@ -127,7 +127,8 @@ func chord():
 
 
 func flagfx():
-	pass;
+	$flagsfx.pitch_scale = randf_range(0.8, 1.2);
+	$flagsfx.play();
 	#(find_parent("main").find_child("shake") as Shake).shake(1);
 	#var oldcol: Color =  $scale/flag.modulate;
 	#$scale/flag.modulate = Color.WHITE;
@@ -135,11 +136,36 @@ func flagfx():
 	#$scale/flag.modulate = oldcol;
 
 
+func minefx():
+	
+	# normal effects
+	if Global.lost:
+		$minesfx.pitch_scale = randf_range(0.8, 1.2);
+		$minesfx.play();
+		(find_parent("main").find_child("shake") as Shake).shake(3);
+		$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+		$hitsparkscale/hitspark/animator.play("hit");
+	else:
+		Global.lost = true;
+		$minesfx2.pitch_scale = randf_range(0.8, 1.2);
+		$minesfx2.play();
+		$scale/square.modulate = Color.WHITE;
+		var oldmod: Color = $scale.modulate;
+		$scale.modulate = Color.WHITE;
+		$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+		$hitsparkscale/hitspark/animator.play("kabloo2");
+		await get_tree().create_timer(0.22).timeout;
+		$scale.modulate = oldmod;
+		$scale/square.visible = false;
+		$scale/click.emitting = true;
+
+
 func hitfx():
 	$hitsound.pitch_scale = randf_range(0.8, 1.2);
 	$hitsound.play();
 	$hitsparkscale/hitspark.rotation = randf_range(0, 360);
 	$hitsparkscale/hitspark/animator.play("hit");
+	(find_parent("main").find_child("shake") as Shake).shake(1);
 
 
 func enter() -> void:
