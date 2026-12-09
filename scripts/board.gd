@@ -21,8 +21,8 @@ func genBoard(w: int, h: int, m: int):
 	mines = min(m, w * h - 9);
 	placed = false;
 	won = false;
-	$border.scale.x = Global.GRIDSIZE * w + 6;
-	$border.scale.y = Global.GRIDSIZE * h + 6;
+	$border.scale.x = Global.GRIDSIZE * w + Global.borderw;
+	$border.scale.y = Global.GRIDSIZE * h + Global.borderw;
 	$border.modulate = Global.theme.border;
 	
 	for tile: Tile in $tiles.get_children():

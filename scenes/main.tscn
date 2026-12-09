@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thingerui.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://j28j7g13tf8u" path="res://scripts/shake.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://8bviql02fcwi" path="res://scripts/bg.gd" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://kgvrrxm2yl1n" path="res://scenes/sidebar.tscn" id="7_o6xl0"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -28,7 +29,7 @@ font_size = 12
 [node name="main" type="Node2D" unique_id=1180731726]
 
 [node name="board" parent="." unique_id=766819238 instance=ExtResource("1_o5qli")]
-position = Vector2(160, 90)
+position = Vector2(200, 90)
 
 [node name="center" type="MeshInstance2D" parent="." unique_id=1742158689]
 visible = false
@@ -38,14 +39,14 @@ mesh = SubResource("QuadMesh_bhunq")
 
 [node name="timer" parent="." unique_id=1561405698 node_paths=PackedStringArray("board") instance=ExtResource("2_0wfyh")]
 z_index = 10
-position = Vector2(160, 16)
+position = Vector2(200, 16)
 board = NodePath("../board")
 
 [node name="evils" type="Node2D" parent="." unique_id=488422573]
 
 [node name="menu" type="Control" parent="." unique_id=1062632484]
 visible = false
-z_index = 15
+z_index = 1000
 layout_mode = 3
 anchors_preset = 0
 offset_right = 320.0
@@ -102,3 +103,6 @@ scale = Vector2(405.03, 227.832)
 mesh = SubResource("QuadMesh_riqys")
 script = ExtResource("6_tefeu")
 metadata/_edit_lock_ = true
+
+[node name="sidebar" parent="." unique_id=974470095 instance=ExtResource("7_o6xl0")]
+z_index = 200

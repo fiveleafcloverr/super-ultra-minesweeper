@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://kgvrrxm2yl1n"]
+
+[ext_resource type="Script" uid="uid://8c1kvtiq3lve" path="res://scripts/sidebar.gd" id="1_iqt6p"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[node name="sidebar" type="Node2D" unique_id=974470095]
+script = ExtResource("1_iqt6p")
+
+[node name="back" type="MeshInstance2D" parent="." unique_id=154005722]
+position = Vector2(40, 90)
+scale = Vector2(80, 180)
+mesh = SubResource("QuadMesh_bhunq")
+
+[node name="border" type="MeshInstance2D" parent="." unique_id=1863847837]
+z_index = -1
+position = Vector2(40, 90)
+scale = Vector2(80, 180)
+mesh = SubResource("QuadMesh_bhunq")

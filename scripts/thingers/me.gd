@@ -26,7 +26,8 @@ func _process(delta: float) -> void:
 		if randf_range(0, happiness) <= 0.6 and cooldown <= 0 and happiness <= 150:
 			$paws.add_child(pawscn.instantiate());
 			cooldown = 30;
-	$colon3/bar.scale.y = happiness;
+	$colon3/bar.scale.y = happiness / 2;
+	$colon3/bar.position.y = 115 + (200 - happiness) / 4;
 	oldpos = get_viewport().get_mouse_position();
 
 

@@ -10,5 +10,6 @@ script = ExtResource("1_bw3vb")
 [node name="tiles" type="Node2D" parent="." unique_id=335249177]
 
 [node name="border" type="MeshInstance2D" parent="." unique_id=1863108578]
+modulate = Color(0.25, 0, 0.10416663, 1)
 z_index = -500
 mesh = SubResource("QuadMesh_bhunq")
