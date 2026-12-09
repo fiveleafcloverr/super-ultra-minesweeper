@@ -19,8 +19,8 @@ func _ready():
 
 func _process(delta: float) -> void:
 	if !Global.lost:
-		happiness = max(0, happiness - 0.2);
-		cooldown -= 1;
+		happiness = max(0, happiness - 0.2 * 60 * delta);
+		cooldown -= 60 * delta;
 		if inarea and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			happiness = min(200, happiness + (get_viewport().get_mouse_position() - oldpos).length() * 0.1);
 		if randf_range(0, happiness) <= 0.6 and cooldown <= 0 and happiness <= 150:

@@ -34,12 +34,10 @@ func genBoard(w: int, h: int, m: int):
 		for j in range(h):
 			tilegrid[i].append(Global.TILETYPES.EMPTY);
 			var scn: Tile = tilescn.instantiate();
-			$tiles.add_child(scn);
-			nodegrid[i].append(scn);
 			# change some tile stuff
 			scn.position = Vector2(i - (w) / 2 + 0.5 * ((w + 1) % 2), j - (h) / 2 + 0.5 * ((h + 1) % 2)) * Global.GRIDSIZE;
-			scn.find_child("scale").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
-			scn.find_child("mines").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
+			#scn.find_child("scale").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
+			#scn.find_child("mines").modulate = Color.WHITE if (i + j) % 2 else Color(0.8, 0.8, 0.8, 1.0);
 			#var s: Node = scn.find_child("scale");
 			#var l: Node = scn.find_child("mines");
 			#s.modulate = Global.colour;
@@ -48,6 +46,8 @@ func genBoard(w: int, h: int, m: int):
 				#s.modulate = s.modulate.lerp(Color.BLACK, 1.0);
 				#l.modulate = l.modulate.lerp(Color.BLACK, 0.2);
 			scn.pos = Vector2(i, j);
+			$tiles.add_child(scn);
+			nodegrid[i].append(scn);
 
 
 func placemines():

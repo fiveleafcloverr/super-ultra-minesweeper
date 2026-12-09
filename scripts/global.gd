@@ -24,6 +24,12 @@ var THINGERS: Dictionary[String, Thinger] = {
 	BULBY = load("res://thingers/bulby.tres"),
 };
 
+var THEMES := {
+	RED = load("res://themes/red.tres"),
+}
+
+var theme: UITheme = THEMES.RED;
+
 var thingerpool: Array[Thinger] = THINGERS.values();
 var thingersihave: Array[Thinger] = [];
 

@@ -18,6 +18,10 @@ func _ready() -> void:
 		$mines.frame_coords.y = Global.GRIDSIZE / 8 - 1;
 		$flag.frame_coords.y = Global.GRIDSIZE / 8 - 1;
 		$mine.frame_coords.y = Global.GRIDSIZE / 8 - 1;
+		
+		var alt: bool = (pos.x + pos.y) as int % 2;
+		
+		
 	board = find_parent("board");
 	
 	#var tiles := board.gettileneighbours(pos.x, pos.y);
@@ -53,7 +57,7 @@ func clicked(event: InputEvent) -> void:
 					reveal();
 					if !flagged and !ismine:
 						hitfx();
-			if event.button_index == MOUSE_BUTTON_MASK_RIGHT:
+			if event.button_index == MOUSE_BUTTON_MASK_RIGHT or event.button_index == MOUSE_BUTTON_MASK_MIDDLE:
 				flag();
 				if !revealed:
 					flagfx();

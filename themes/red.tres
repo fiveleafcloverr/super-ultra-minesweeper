@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="UITheme" format=3 uid="uid://ch23atcwir2fj"]
+
+[ext_resource type="Script" uid="uid://c5w0dd4vwso8x" path="res://scripts/theme.gd" id="1_02tvg"]
+
+[resource]
+script = ExtResource("1_02tvg")
+metadata/_custom_type_script = "uid://c5w0dd4vwso8x"

@@ -212,6 +212,7 @@ texture_filter = 1
 texture = ExtResource("5_gtpg2")
 hframes = 12
 vframes = 3
+frame = 24
 
 [node name="flag" type="Sprite2D" parent="." unique_id=1836514321]
 visible = false
@@ -220,7 +221,7 @@ z_index = 2
 texture = ExtResource("5_gtpg2")
 hframes = 12
 vframes = 3
-frame = 10
+frame = 34
 
 [node name="mine" type="Sprite2D" parent="." unique_id=822137696]
 visible = false
@@ -229,7 +230,7 @@ z_index = -1
 texture = ExtResource("5_gtpg2")
 hframes = 12
 vframes = 3
-frame = 11
+frame = 35
 
 [node name="scale" type="Node2D" parent="." unique_id=48734438]
 
