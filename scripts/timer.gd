@@ -9,9 +9,10 @@ var stime: float = Global.maxtime;
 
 
 func _ready():
+	setbar();
 	Global.nextround.connect(func():
 		time = Global.maxtime;
-		$bar.scale.x = (time / Global.maxtime) * width;
+		setbar();
 		);
 
 
@@ -22,11 +23,14 @@ func _process(delta: float) -> void:
 			find_parent("main").get_node("board").blowup();
 	
 	stime += (time - stime) / 25;
+	setbar();
+	#$bar.scale.x = (time / Global.maxtime) * 250;
+
+func setbar():
 	$bar.modulate = Global.theme.back2;
 	$back.modulate = Global.theme.cover2;
 	$bar.scale.x = (min(time, stime) / Global.maxtime) * width;
 	$back.scale.x = (max(time, stime) / Global.maxtime) * width;
-	#$bar.scale.x = (time / Global.maxtime) * 250;
 
 func addtime(amount: int):
 	time = min(Global.maxtime, time + amount);
