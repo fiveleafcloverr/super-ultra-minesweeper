@@ -15,4 +15,5 @@ mine = Color(0.29, 0.0522, 0.15920995, 1)
 bg = Color(0.4, 0.031999994, 0.17306662, 1)
 border = Color(0.25, 0, 0.10416663, 1)
 uimain = Color(0.8, 0.13725491, 0.25882354, 1)
+uialt = Color(0.6392157, 0.08235294, 0.21176471, 1)
 metadata/_custom_type_script = "uid://c5w0dd4vwso8x"

@@ -46,37 +46,39 @@ label_settings = SubResource("LabelSettings_bhunq")
 [node name="time" type="Label" parent="ui" unique_id=1253594627]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 120.0
+offset_top = 118.0
 offset_right = 76.0
-offset_bottom = 128.0
+offset_bottom = 126.0
 text = "TIME"
 label_settings = SubResource("LabelSettings_bhunq")
 
 [node name="round" type="Label" parent="ui" unique_id=1887775008]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 168.0
+offset_top = 166.0
 offset_right = 76.0
-offset_bottom = 176.0
+offset_bottom = 174.0
 text = "ROUND"
 label_settings = SubResource("LabelSettings_bhunq")
 
 [node name="roundn" type="Label" parent="ui" unique_id=1043075165]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 168.0
+offset_top = 166.0
 offset_right = 76.0
-offset_bottom = 176.0
+offset_bottom = 174.0
 text = "1/11"
 label_settings = SubResource("LabelSettings_bhunq")
 horizontal_alignment = 2
 
 [node name="minesback" type="MeshInstance2D" parent="." unique_id=1239953888]
+modulate = Color(0.6392157, 0.08235294, 0.21176471, 1)
 position = Vector2(40, 96)
 scale = Vector2(72, 32)
 mesh = SubResource("QuadMesh_riqys")
 
 [node name="timeback" type="MeshInstance2D" parent="." unique_id=1115300141]
-position = Vector2(40, 144)
+modulate = Color(0.6392157, 0.08235294, 0.21176471, 1)
+position = Vector2(40, 142)
 scale = Vector2(72, 32)
 mesh = SubResource("QuadMesh_riqys")

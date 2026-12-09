@@ -11,3 +11,4 @@ class_name UITheme extends Resource
 @export var bg: Color;
 @export var border: Color;
 @export var uimain: Color;
+@export var uialt: Color;
