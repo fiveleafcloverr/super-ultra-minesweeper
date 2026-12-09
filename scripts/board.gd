@@ -139,15 +139,15 @@ func blowup():
 	Global.lost = true;
 	if !placed:
 		placemines();
-	var mines: Array[Tile];
+	var minelist: Array[Tile];
 	for row in nodegrid:
 		for tile: Tile in row:
 			if tile.ismine and !tile.revealed:
-				mines.append(tile);
-	mines.shuffle();
-	for tile: Tile in mines:
+				minelist.append(tile);
+	minelist.shuffle();
+	for tile: Tile in minelist:
 		if tile.flagged: tile.flag();
-		await get_tree().create_timer(0.09).timeout;
+		await get_tree().create_timer(max(0.9 / mines, 0.02)).timeout;
 		tile.reveal();
 
 
