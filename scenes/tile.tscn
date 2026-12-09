@@ -5,10 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://df5kriux2jg00" path="res://sounds/sweep2.wav" id="2_jy7pm"]
 [ext_resource type="AudioStream" uid="uid://dajd0wfcsbkxy" path="res://sounds/kabloo.wav" id="2_q7utx"]
 [ext_resource type="AudioStream" uid="uid://b3mm7ifiw70pi" path="res://sounds/flag.wav" id="3_jy7pm"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
-line_spacing = 0.0
-font_size = 1
+[ext_resource type="Texture2D" uid="uid://bhm8ogs0gqlog" path="res://sprites/tile.png" id="5_gtpg2"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6f8o3"]
 particle_flag_rotate_y = true
@@ -21,15 +18,11 @@ angular_velocity_min = -140.77002
 angular_velocity_max = 140.76997
 gravity = Vector3(0, 70.755, 0)
 
-[sub_resource type="PrismMesh" id="PrismMesh_3dk36"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3dk36"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ywnoi"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_bhunq"]
 
 [sub_resource type="Animation" id="Animation_3dk36"]
 length = 0.001
@@ -214,24 +207,29 @@ stream = ExtResource("2_q7utx")
 stream = ExtResource("2_jy7pm")
 volume_db = 2.737
 
-[node name="mines" type="Label" parent="." unique_id=1598066349]
+[node name="mines" type="Sprite2D" parent="." unique_id=953328967]
 texture_filter = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -0.5000005
-offset_top = -1.5
-offset_right = 0.49999952
-offset_bottom = 1.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 16
-text = "0"
-label_settings = SubResource("LabelSettings_bhunq")
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("5_gtpg2")
+hframes = 12
+vframes = 3
+
+[node name="flag" type="Sprite2D" parent="." unique_id=1836514321]
+visible = false
+modulate = Color(0.930124, 0.33523214, 0.3830866, 1)
+z_index = 2
+texture = ExtResource("5_gtpg2")
+hframes = 12
+vframes = 3
+frame = 10
+
+[node name="mine" type="Sprite2D" parent="." unique_id=822137696]
+visible = false
+modulate = Color(0.26657534, 0.2665751, 0.26657525, 1)
+z_index = -1
+texture = ExtResource("5_gtpg2")
+hframes = 12
+vframes = 3
+frame = 11
 
 [node name="scale" type="Node2D" parent="." unique_id=48734438]
 
@@ -245,14 +243,6 @@ one_shot = true
 fixed_fps = 60
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_6f8o3")
-
-[node name="flag" type="MeshInstance2D" parent="scale" unique_id=654908246]
-visible = false
-modulate = Color(0.930124, 0.33523214, 0.3830866, 1)
-z_index = 2
-rotation = -1.5707964
-scale = Vector2(0.7, 0.7)
-mesh = SubResource("PrismMesh_3dk36")
 
 [node name="button" type="Button" parent="scale" unique_id=687062481]
 z_index = 1
@@ -283,13 +273,6 @@ mesh = SubResource("QuadMesh_bhunq")
 modulate = Color(0.73, 0.73, 0.73, 1)
 z_index = -2
 mesh = SubResource("QuadMesh_bhunq")
-
-[node name="mine" type="MeshInstance2D" parent="scale" unique_id=1124335223]
-visible = false
-modulate = Color(0.26657534, 0.2665751, 0.26657525, 1)
-z_index = -1
-scale = Vector2(0.7, 0.7)
-mesh = SubResource("SphereMesh_bhunq")
 
 [node name="hover" type="MeshInstance2D" parent="scale" unique_id=807307850]
 visible = false

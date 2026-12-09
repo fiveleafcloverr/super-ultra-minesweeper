@@ -15,7 +15,9 @@ func _ready() -> void:
 		$scale.scale.y = Global.GRIDSIZE;
 		$hitsparkscale.scale.x = Global.GRIDSIZE;
 		$hitsparkscale.scale.y = Global.GRIDSIZE;
-		($mines.label_settings as LabelSettings).font_size = Global.GRIDSIZE;
+		$mines.frame_coords.y = Global.GRIDSIZE / 8 - 1;
+		$flag.frame_coords.y = Global.GRIDSIZE / 8 - 1;
+		$mine.frame_coords.y = Global.GRIDSIZE / 8 - 1;
 	board = find_parent("board");
 	
 	#var tiles := board.gettileneighbours(pos.x, pos.y);
@@ -30,14 +32,11 @@ func calcneighbours():
 	for tile in tiles:
 		if tile == Global.TILETYPES.MINE:
 			mines += 1;
-	if mines == 0:
-		$mines.visible = false;
-	else:
-		$mines.text = str(mines);
+	$mines.frame_coords.x = mines;
 	
 	if board.gettile(pos.x, pos.y) == Global.TILETYPES.MINE:
-		$mines.visible = false;
-		$scale/mine.visible = true;
+		$mines.frame_coords.x = 0;
+		$mine.visible = true;
 		ismine = true;
 	
 	#if board.gettile(pos.x, pos.y) == Global.TILETYPES.MINE:
@@ -64,7 +63,7 @@ func clicked(event: InputEvent) -> void:
 func flag():
 	if !revealed:
 		flagged = !flagged;
-		$scale/flag.visible = flagged;
+		$flag.visible = flagged;
 
 
 func reveal():
