@@ -21,7 +21,7 @@ func _ready() -> void:
 func timeout() -> void:
 	if !Global.lost and Global.started:
 		$animator.play("teleport");
-	$cooldown.wait_time = randf_range(3.6, 5.4);
+	$cooldown.wait_time = randf_range(4.8, 7.2);
 	$cooldown.start();
 
 

@@ -16,6 +16,8 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wvwwm"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f6f7k"]
+
 [sub_resource type="Animation" id="Animation_ieckm"]
 length = 0.001
 tracks/0/type = "value"
@@ -182,6 +184,14 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_hrx74")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_tuve5")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_vsy8i")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_wvwwm")
+
+[node name="catcher" type="Panel" parent="." unique_id=1754854816]
+z_index = -1
+offset_left = -32.0
+offset_top = -24.0
+offset_right = 32.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_f6f7k")
 
 [node name="animator" type="AnimationPlayer" parent="." unique_id=20741525]
 libraries/ = SubResource("AnimationLibrary_f88il")

@@ -24,5 +24,5 @@ func timeout() -> void:
 		scn.global_position.x = clamp(scn.position.x, 48, 320 - 48);
 		scn.global_position.y = clamp(scn.position.y, 32, 180 - 32);
 		pass;
-	$cooldown.wait_time = randf_range(4.8, 6.2);
+	$cooldown.wait_time = randf_range(5.6, 8.4);
 	$cooldown.start();
