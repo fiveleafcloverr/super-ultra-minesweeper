@@ -92,7 +92,7 @@ z_index = 1
 position = Vector2(19, 96)
 
 [node name="back" type="Node2D" parent="mines" unique_id=1515179597]
-modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+modulate = Color(0.61, 0.0793, 0.22081985, 1)
 
 [node name="1" type="Sprite2D" parent="mines/back" unique_id=653320737]
 texture = ExtResource("3_26ftg")
@@ -139,7 +139,7 @@ z_index = 1
 position = Vector2(19, 142)
 
 [node name="back" type="Node2D" parent="time" unique_id=81697253]
-modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+modulate = Color(0.61, 0.0793, 0.22081985, 1)
 
 [node name="1" type="Sprite2D" parent="time/back" unique_id=1090498956]
 texture = ExtResource("3_26ftg")

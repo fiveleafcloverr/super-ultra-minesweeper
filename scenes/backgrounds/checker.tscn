@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bd7monm1vlota"]
+
+[ext_resource type="Script" uid="uid://cmebjn36panwe" path="res://scripts/backgrounds/scroll.gd" id="1_deadj"]
+[ext_resource type="Texture2D" uid="uid://buykapm5icdub" path="res://sprites/checker.png" id="1_ua0uu"]
+
+[node name="front" type="Node2D" unique_id=277359917]
+
+[node name="parent" type="Node2D" parent="." unique_id=449567479]
+position = Vector2(160, 90)
+rotation = 0.7853982
+
+[node name="tile" type="Sprite2D" parent="parent" unique_id=2014356139]
+texture_repeat = 2
+position = Vector2(0.45219028, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_ua0uu")
+region_enabled = true
+region_rect = Rect2(0, 0, 1600, 1440)
+script = ExtResource("1_deadj")
+width = 16.0
