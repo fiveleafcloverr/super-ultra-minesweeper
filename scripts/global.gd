@@ -32,6 +32,9 @@ var THEMES := {
 var theme: UITheme = THEMES.RED;
 
 
+func getcol(index: int):
+	return theme.palette[index];
+
 var thingerpool: Array[Thinger] = THINGERS.values();
 var thingersihave: Array[Thinger] = [];
 
@@ -61,4 +64,5 @@ func _process(delta: float) -> void:
 		thingersihave = [];
 		maxtime = 600;
 		round = 1;
+		started = false;
 	

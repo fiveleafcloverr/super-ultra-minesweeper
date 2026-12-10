@@ -4,16 +4,18 @@
 
 [resource]
 script = ExtResource("1_02tvg")
-cover1 = Color(0.64, 0.08319999, 0.21311988, 1)
-cover2 = Color(0.8, 0.13600002, 0.2577334, 1)
-back1 = Color(1, 0.5, 0.5666666, 1)
-back2 = Color(1, 0.66999996, 0.69750005, 1)
-number1 = Color(1, 0.67058825, 0.69803923, 1)
-number2 = Color(1, 0.5019608, 0.5647059, 1)
-flag = Color(0.75576, 0.94, 0.47939998, 1)
-mine = Color(0.29, 0.0522, 0.15920995, 1)
-bg = Color(0.4, 0.031999994, 0.17306662, 1)
-border = Color(0.25, 0, 0.10416663, 1)
-uimain = Color(0.8, 0.13725491, 0.25882354, 1)
-uialt = Color(0.6392157, 0.08235294, 0.21176471, 1)
+palette = Array[Color]([Color(0.61, 0.0793, 0.22081985, 1), Color(0.8, 0.13600002, 0.26880023, 1), Color(1, 0.5019608, 0.5647059, 1), Color(1, 0.67058825, 0.69803923, 1), Color(0.75686276, 0.9411765, 0.47843137, 1), Color(0.2509804, 0, 0.105882354, 1), Color(0.4, 0.03137255, 0.17254902, 1), Color(1, 1, 1, 1)])
+cover2 = 1
+back1 = 2
+back2 = 3
+number1 = 3
+number2 = 2
+flag = 4
+mine = 5
+bg = 6
+border = 5
+uimain = 1
+uialt = 6
+counterback = 1
+counterfront = 7
 metadata/_custom_type_script = "uid://c5w0dd4vwso8x"

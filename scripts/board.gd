@@ -11,6 +11,8 @@ var placed: bool = false;
 var won: bool = false;
 var timer: MineTimer;
 var sfxcooldown: float = 0;
+var flags: int = 0;
+var blowingup: bool = false;
 
 var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
@@ -20,11 +22,12 @@ func genBoard(w: int, h: int, m: int):
 	width = w;
 	height = h;
 	mines = min(m, w * h - 9);
+	flags = mines;
 	placed = false;
 	won = false;
 	$border.scale.x = Global.GRIDSIZE * w + Global.borderw;
 	$border.scale.y = Global.GRIDSIZE * h + Global.borderw;
-	$border.modulate = Global.theme.border;
+	$border.modulate = Global.getcol(Global.theme.border);
 	
 	for tile: Tile in $tiles.get_children():
 		tile.queue_free();
@@ -137,6 +140,7 @@ func checkwin():
 
 
 func blowup():
+	blowingup = true;
 	Global.lost = true;
 	if !placed:
 		placemines();
@@ -150,10 +154,11 @@ func blowup():
 		if tile.flagged: tile.flag();
 		await get_tree().create_timer(max(0.9 / mines, 0.01)).timeout;
 		tile.reveal();
+	blowingup = false;
 
 
 func _process(delta: float) -> void:
-	$border.modulate = Global.theme.border;
+	$border.modulate = Global.getcol(Global.theme.border);
 	sfxcooldown -= 60 * delta;
 
 

@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://8c1kvtiq3lve" path="res://scripts/sidebar.gd" id="1_iqt6p"]
 [ext_resource type="FontFile" uid="uid://dg6kbo0a7wevl" path="res://fonts/font.ttf" id="2_rx5q4"]
+[ext_resource type="Texture2D" uid="uid://7026yswa7mm" path="res://sprites/counter.png" id="3_26ftg"]
+[ext_resource type="Texture2D" uid="uid://b2asjb142bekj" path="res://sprites/counter2.png" id="4_nexdq"]
+[ext_resource type="Script" uid="uid://rg6bm7ct8dud" path="res://scripts/sweeper.gd" id="5_l54f8"]
+[ext_resource type="Texture2D" uid="uid://dxt1arv50oxtt" path="res://sprites/sweeper.png" id="5_pu38c"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -11,17 +15,22 @@ font_size = 8
 
 [sub_resource type="QuadMesh" id="QuadMesh_riqys"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_glm8p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_glm8p"]
+radius = 24.0
+
 [node name="sidebar" type="Node2D" unique_id=974470095]
 script = ExtResource("1_iqt6p")
 
 [node name="back" type="MeshInstance2D" parent="." unique_id=154005722]
-modulate = Color(0.8, 0.13725491, 0.25882354, 1)
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 position = Vector2(30, 90)
 scale = Vector2(100, 200)
 mesh = SubResource("QuadMesh_bhunq")
 
 [node name="border" type="MeshInstance2D" parent="." unique_id=1863847837]
-modulate = Color(0.25, 0, 0.10416663, 1)
+modulate = Color(0.2509804, 0, 0.105882354, 1)
 z_index = -1
 position = Vector2(30, 90)
 scale = Vector2(106, 200)
@@ -32,53 +41,175 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 80.0
 offset_bottom = 180.0
+mouse_filter = 2
 metadata/_edit_lock_ = true
 
 [node name="mines" type="Label" parent="ui" unique_id=900714600]
 layout_mode = 0
-offset_left = 4.0
+offset_left = 8.0
 offset_top = 72.0
-offset_right = 76.0
+offset_right = 72.0
 offset_bottom = 80.0
-text = "MINES"
+text = "FLAGS"
 label_settings = SubResource("LabelSettings_bhunq")
 
 [node name="time" type="Label" parent="ui" unique_id=1253594627]
 layout_mode = 0
-offset_left = 4.0
+offset_left = 8.0
 offset_top = 118.0
-offset_right = 76.0
+offset_right = 72.0
 offset_bottom = 126.0
-text = "TIME"
+text = "TIME LEFT"
 label_settings = SubResource("LabelSettings_bhunq")
 
 [node name="round" type="Label" parent="ui" unique_id=1887775008]
 layout_mode = 0
-offset_left = 4.0
+offset_left = 8.0
 offset_top = 166.0
-offset_right = 76.0
+offset_right = 72.0
 offset_bottom = 174.0
 text = "ROUND"
 label_settings = SubResource("LabelSettings_bhunq")
 
 [node name="roundn" type="Label" parent="ui" unique_id=1043075165]
 layout_mode = 0
-offset_left = 4.0
+offset_left = 8.0
 offset_top = 166.0
-offset_right = 76.0
+offset_right = 72.0
 offset_bottom = 174.0
 text = "1/11"
 label_settings = SubResource("LabelSettings_bhunq")
 horizontal_alignment = 2
 
-[node name="minesback" type="MeshInstance2D" parent="." unique_id=1239953888]
-modulate = Color(0.6392157, 0.08235294, 0.21176471, 1)
-position = Vector2(40, 96)
-scale = Vector2(72, 32)
+[node name="timeback" type="MeshInstance2D" parent="." unique_id=1115300141]
+modulate = Color(0.4, 0.03137255, 0.17254902, 1)
+position = Vector2(40, 142)
+scale = Vector2(64, 32)
 mesh = SubResource("QuadMesh_riqys")
 
-[node name="timeback" type="MeshInstance2D" parent="." unique_id=1115300141]
-modulate = Color(0.6392157, 0.08235294, 0.21176471, 1)
-position = Vector2(40, 142)
-scale = Vector2(72, 32)
+[node name="mines" type="Node2D" parent="." unique_id=147276426]
+z_index = 1
+position = Vector2(19, 96)
+
+[node name="back" type="Node2D" parent="mines" unique_id=1515179597]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+
+[node name="1" type="Sprite2D" parent="mines/back" unique_id=653320737]
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 8
+
+[node name="2" type="Sprite2D" parent="mines/back" unique_id=747977580]
+position = Vector2(21, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 8
+
+[node name="3" type="Sprite2D" parent="mines/back" unique_id=1082569134]
+position = Vector2(42, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 8
+
+[node name="front" type="Node2D" parent="mines" unique_id=2126988410]
+z_index = 1
+
+[node name="1" type="Sprite2D" parent="mines/front" unique_id=849355239]
+texture = ExtResource("3_26ftg")
+hframes = 11
+
+[node name="2" type="Sprite2D" parent="mines/front" unique_id=1816859848]
+position = Vector2(21, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+
+[node name="3" type="Sprite2D" parent="mines/front" unique_id=1028059933]
+position = Vector2(42, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+
+[node name="minesback" type="MeshInstance2D" parent="." unique_id=1239953888]
+modulate = Color(0.4, 0.03137255, 0.17254902, 1)
+position = Vector2(40, 96)
+scale = Vector2(64, 32)
 mesh = SubResource("QuadMesh_riqys")
+
+[node name="time" type="Node2D" parent="." unique_id=76891561]
+z_index = 1
+position = Vector2(19, 142)
+
+[node name="back" type="Node2D" parent="time" unique_id=81697253]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+
+[node name="1" type="Sprite2D" parent="time/back" unique_id=1090498956]
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 8
+
+[node name="2" type="Sprite2D" parent="time/back" unique_id=1667130725]
+position = Vector2(21, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 8
+
+[node name="dot" type="Sprite2D" parent="time/back" unique_id=2032770140]
+position = Vector2(42, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 10
+
+[node name="3" type="Sprite2D" parent="time/back" unique_id=1685166424]
+position = Vector2(45, 4)
+texture = ExtResource("4_nexdq")
+hframes = 10
+frame = 8
+
+[node name="4" type="Sprite2D" parent="time/back" unique_id=961667134]
+visible = false
+position = Vector2(42, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 8
+
+[node name="front" type="Node2D" parent="time" unique_id=361462426]
+
+[node name="1" type="Sprite2D" parent="time/front" unique_id=286785521]
+texture = ExtResource("3_26ftg")
+hframes = 11
+
+[node name="2" type="Sprite2D" parent="time/front" unique_id=1530267924]
+position = Vector2(21, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+
+[node name="dot" type="Sprite2D" parent="time/front" unique_id=953900258]
+position = Vector2(42, 0)
+texture = ExtResource("3_26ftg")
+hframes = 11
+frame = 10
+
+[node name="3" type="Sprite2D" parent="time/front" unique_id=371969595]
+position = Vector2(45, 4)
+texture = ExtResource("4_nexdq")
+hframes = 10
+
+[node name="sweeper" type="Node2D" parent="." unique_id=714061656]
+z_index = 10
+position = Vector2(40, 38)
+script = ExtResource("5_l54f8")
+
+[node name="face" type="Sprite2D" parent="sweeper" unique_id=643493563]
+z_index = 1
+texture = ExtResource("5_pu38c")
+
+[node name="circle" type="MeshInstance2D" parent="sweeper" unique_id=1572897369]
+modulate = Color(0.4, 0.03137255, 0.17254902, 1)
+scale = Vector2(54, 54)
+mesh = SubResource("SphereMesh_glm8p")
+
+[node name="click" type="Area2D" parent="sweeper" unique_id=2064489650]
+
+[node name="circle" type="CollisionShape2D" parent="sweeper/click" unique_id=1138427942]
+shape = SubResource("CircleShape2D_glm8p")
+
+[connection signal="input_event" from="sweeper/click" to="sweeper" method="clicked"]

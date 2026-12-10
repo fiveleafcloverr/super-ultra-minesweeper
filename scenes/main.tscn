@@ -97,7 +97,7 @@ position = Vector2(160, 90)
 script = ExtResource("6_o6xl0")
 
 [node name="bg" type="MeshInstance2D" parent="." unique_id=340643448]
-modulate = Color(0.4, 0.031999994, 0.17306662, 1)
+modulate = Color(0.4, 0.03137255, 0.17254902, 1)
 z_index = -1000
 position = Vector2(160, 90)
 scale = Vector2(405.03, 227.832)

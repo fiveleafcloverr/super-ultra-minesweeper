@@ -33,12 +33,12 @@ func _ready() -> void:
 
 func settheme():
 	var alt: bool = (pos.x + pos.y) as int % 2;
-	$scale/square.modulate = Global.theme.cover1 if alt else Global.theme.cover2;
-	$scale/click.modulate = Global.theme.cover1 if alt else Global.theme.cover2;
-	$scale/back.modulate = Global.theme.back1 if alt else Global.theme.back2;
-	$mines.modulate = Global.theme.number1 if alt else Global.theme.number2;
-	$flag.modulate = Global.theme.flag;
-	$mine.modulate = Global.theme.mine;
+	$scale/square.modulate = Global.getcol(Global.theme.cover1) if alt else Global.getcol(Global.theme.cover2);
+	$scale/click.modulate = Global.getcol(Global.theme.cover1) if alt else Global.getcol(Global.theme.cover2);
+	$scale/back.modulate = Global.getcol(Global.theme.back1) if alt else Global.getcol(Global.theme.back2);
+	$mines.modulate = Global.getcol(Global.theme.number1) if alt else Global.getcol(Global.theme.number2);
+	$flag.modulate = Global.getcol(Global.theme.flag);
+	$mine.modulate = Global.getcol(Global.theme.mine);
 
 
 func _process(delta):
@@ -74,15 +74,21 @@ func clicked(event: InputEvent) -> void:
 						hitfx();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT or event.button_index == MOUSE_BUTTON_MASK_MIDDLE:
 				flag();
-				if !revealed:
-					flagfx();
+				if board.flags > 0:
+					if !revealed:
+						flagfx();
 			
 
 
 func flag():
 	if !revealed:
+		if !flagged and board.flags <= 0: return;
 		flagged = !flagged;
 		$flag.visible = flagged;
+		if flagged:
+			board.flags -= 1;
+		else:
+			board.flags += 1;
 
 
 func reveal():
