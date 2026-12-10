@@ -13,6 +13,7 @@ var borderw: float = 6;
 
 signal nextround;
 signal endround;
+signal lose;
 
 enum TILETYPES {
 	EMPTY,

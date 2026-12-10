@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://fi630whdkko5"]
 
+[ext_resource type="PackedScene" uid="uid://7k4cap17l6u2" path="res://scenes/thingers/bulby.tscn" id="1_m40uw"]
 [ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="1_xdnfl"]
 
 [resource]
 script = ExtResource("1_xdnfl")
 name = "bulby"
 desc = "plays another game of minesweeper (poorly)"
+scn = ExtResource("1_m40uw")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

@@ -12,6 +12,10 @@ func _ready() -> void:
 		$animator.stop();
 		$animator.play("end");
 		);
+	Global.lose.connect(func():
+		$animator.stop();
+		$animator.play("end");
+		);
 
 
 func timeout() -> void:

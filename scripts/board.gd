@@ -147,6 +147,7 @@ func checkwin():
 
 
 func blowup():
+	Global.lose.emit();
 	blowingup = true;
 	Global.lost = true;
 	if !placed:
