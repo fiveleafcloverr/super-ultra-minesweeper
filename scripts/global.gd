@@ -46,9 +46,9 @@ func hasthinger(thinger: Thinger):
 
 func win():
 	lost = true;
-	var menu: Menu = get_parent().get_child(1).find_child("menu");
-	menu.visible = true;
-	menu.reroll();
+	#var menu: Menu = get_parent().get_child(1).find_child("menu");
+	#menu.visible = true;
+	#menu.reroll();
 	round += 1;
 	started = false;
 	endround.emit();

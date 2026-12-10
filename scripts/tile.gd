@@ -191,7 +191,7 @@ func hitfx():
 	$hitsound.play();
 	$hitsparkscale/hitspark.rotation = randf_range(0, 360);
 	$hitsparkscale/hitspark/animator.play("hit");
-	(find_parent("main").find_child("shake") as Shake).shake(1);
+	(find_parent("main").find_child("shake") as Shake).shake(1.5);
 
 
 func enter() -> void:

@@ -2,14 +2,49 @@
 extends Node2D
 
 
+var tween: Tween;
+
+enum MENU {
+	GP,
+	THINGER
+};
+var menu: MENU = MENU.GP;
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$border.scale.x = $back.scale.x + Global.borderw;
 	settheme();
 	setnum();
+	
 	Global.endround.connect(func():
-		$ui/roundn.text = str(Global.round) + "/11";
-		)
+		$roundn.text = str(Global.round) + "/11";
+		menu = MENU.THINGER;
+		swapmenu($gp, $pick);
+		tween.parallel().tween_property($info, "position", Vector2(176, 30), 0.4);
+		
+		Global.thingerpool.shuffle();
+		for i: int in range($pick/thingers.get_child_count()):
+			var t: ThingerUI = $pick/thingers.get_child(i);
+			if i < Global.thingerpool.size():
+				t.thinger = Global.thingerpool[i];
+			else:
+				t.visible = false;
+		
+		);
+	
+	Global.nextround.connect(func():
+		menu = MENU.GP;
+		swapmenu($pick, $gp);
+		tween.parallel().tween_property($info, "position", Vector2(360, 30), 0.4);
+		);
+
+
+func swapmenu(from: Control, to: Control):
+	if tween: tween.kill();
+	tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT);
+	tween.tween_property(from, "position", Vector2(-80, 0), 0.4);
+	tween.tween_property(to, "position", Vector2(0, 0), 0.4);
 
 
 func _process(delta: float) -> void:
@@ -21,29 +56,40 @@ func setnum():
 	if Engine.is_editor_hint(): return;
 	var board: Board = find_parent("main").get_node("board");
 	# mines
-	$"mines/front/3".frame = board.flags % 10;
-	$"mines/front/2".visible = board.flags >= 10;
-	$"mines/front/2".frame = floor(board.flags / 10) % 10;
-	$"mines/front/1".visible = board.flags >= 100;
-	$"mines/front/1".frame = floor(board.flags / 100) % 10;
+	$"gp/mines/front/3".frame = board.flags % 10;
+	$"gp/mines/front/2".visible = board.flags >= 10;
+	$"gp/mines/front/2".frame = floor(board.flags / 10) % 10;
+	$"gp/mines/front/1".visible = board.flags >= 100;
+	$"gp/mines/front/1".frame = floor(board.flags / 100) % 10;
 	
 	# timer
 	var seconds: float = board.timer.time / 60;
-	$"time/front/3".frame = (seconds * 10 as int) % 10;
-	$"time/front/2".frame = seconds as int % 10;
-	$"time/front/1".visible = seconds >= 10;
-	$"time/front/1".frame = floor(seconds / 10 as int) % 10;
+	$"gp/time/front/3".frame = (seconds * 10 as int) % 10;
+	$"gp/time/front/2".frame = seconds as int % 10;
+	$"gp/time/front/1".visible = seconds >= 10;
+	$"gp/time/front/1".frame = floor(seconds / 10 as int) % 10;
 
 
 func settheme():
 	$border.modulate = Global.getcol(Global.theme.border);
 	$back.modulate = Global.getcol(Global.theme.uimain);
-	$minesback.modulate = Global.getcol(Global.theme.uialt);
-	$timeback.modulate = Global.getcol(Global.theme.uialt);
-	$mines/back.modulate = Global.getcol(Global.theme.counterback);
-	$mines/front.modulate = Global.getcol(Global.theme.counterfront);
-	$time/back.modulate = Global.getcol(Global.theme.counterback);
-	$time/front.modulate = Global.getcol(Global.theme.counterfront);
+	$gp/minesback.modulate = Global.getcol(Global.theme.uialt);
+	$gp/timeback.modulate = Global.getcol(Global.theme.uialt);
+	$gp/mines/back.modulate = Global.getcol(Global.theme.counterback);
+	$gp/mines/front.modulate = Global.getcol(Global.theme.counterfront);
+	$gp/time/back.modulate = Global.getcol(Global.theme.counterback);
+	$gp/time/front.modulate = Global.getcol(Global.theme.counterfront);
 	$sweeper/circle.scale.x = 48 + Global.borderw;
 	$sweeper/circle.scale.y = 48 + Global.borderw;
 	$sweeper/circle.modulate = Global.getcol(Global.theme.uialt);
+	$info/back.modulate = Global.getcol(Global.theme.border);
+	$info/nameplate.modulate = Global.getcol(Global.theme.uimain);
+	$info/nameplate.position = Vector2(Global.borderw / 2, Global.borderw / 2);
+	$info/descplate.modulate = Global.getcol(Global.theme.uimain);
+	$info/descplate.position = Vector2(Global.borderw / 2, $info/nameplate.position.y + $info/nameplate.scale.y + Global.borderw / 2);
+	$info/descplate.scale.y = $info/back.scale.y - $info/descplate.position.y - Global.borderw / 2;
+	#$info/name.position.y = ($info/nameplate.scale.y - 8) / 2 + $info/nameplate.position.y;
+	#$info/name.position.x = $info/name.position.y;
+	#var off: float = $info/name.position.y - $info/nameplate.position.y;
+	#$info/desc.position.x = $info.name.position.x;
+	#$info
