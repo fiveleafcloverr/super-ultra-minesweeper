@@ -19,6 +19,13 @@ var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
 func genBoard(w: int, h: int, m: int):
 	
+	Global.GRIDSIZE = 12;
+	if h > 10 or w > 16:
+		Global.GRIDSIZE = 8;
+		if h > 16 or w > 24:
+			Global.GRIDSIZE = 6;
+		
+	
 	width = w;
 	height = h;
 	mines = min(m, w * h - 9);
