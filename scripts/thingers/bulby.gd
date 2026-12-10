@@ -6,6 +6,9 @@ var winscn: PackedScene = preload("res://scenes/thingers/window.tscn");
 
 func _ready() -> void:
 	Global.maxtime *= 1.1;
+	#Global.nextround.connect(func():
+		#get_parent().move_child(self, 0);
+		#);
 
 
 func timeout() -> void:

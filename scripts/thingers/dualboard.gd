@@ -53,7 +53,7 @@ func swapboards():
 	#swapping time!!
 	var b1: Board;
 	var b2: Board;
-	if get_child(1) == myboard:
+	if get_node("board") == myboard:
 		b1 = myboard;
 		b2 = mainboard;
 	else:
@@ -62,4 +62,7 @@ func swapboards():
 	b1.get_parent().remove_child(b1);
 	b2.get_parent().remove_child(b2);
 	find_parent("main").add_child(b1);
+	find_parent("main").move_child(b1, 0);
 	add_child(b2);
+	b1.visible = true;
+	b2.visible = false;
