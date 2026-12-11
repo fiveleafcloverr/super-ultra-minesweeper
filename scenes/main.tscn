@@ -2,28 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cmij0jyqiqcnr" path="res://scenes/board.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://d0ciwyl8i82kn" path="res://scenes/timer.tscn" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thingerui.tscn" id="3_sugp2"]
-[ext_resource type="FontFile" uid="uid://dg6kbo0a7wevl" path="res://fonts/font.ttf" id="4_tipki"]
 [ext_resource type="Script" uid="uid://j28j7g13tf8u" path="res://scripts/shake.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://8bviql02fcwi" path="res://scripts/bg.gd" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://kgvrrxm2yl1n" path="res://scenes/sidebar.tscn" id="7_o6xl0"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
-content_margin_left = 7.0
-content_margin_top = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="LabelSettings" id="LabelSettings_m5hpc"]
-font = ExtResource("4_tipki")
-font_size = 8
 
 [sub_resource type="QuadMesh" id="QuadMesh_glm8p"]
 
@@ -44,52 +27,6 @@ position = Vector2(200, 16)
 board = NodePath("../board")
 
 [node name="evils" type="Node2D" parent="." unique_id=488422573]
-
-[node name="menu" type="Control" parent="." unique_id=1062632484]
-visible = false
-z_index = 1000
-layout_mode = 3
-anchors_preset = 0
-offset_right = 320.0
-offset_bottom = 180.0
-
-[node name="name" type="Label" parent="menu" unique_id=1923001059]
-layout_mode = 0
-offset_left = 176.0
-offset_top = 30.0
-offset_right = 296.0
-offset_bottom = 53.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
-label_settings = SubResource("LabelSettings_m5hpc")
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="desc" type="Label" parent="menu" unique_id=1488864538]
-layout_mode = 0
-offset_left = 176.0
-offset_top = 59.0
-offset_right = 296.0
-offset_bottom = 148.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_jyhfs")
-label_settings = SubResource("LabelSettings_m5hpc")
-autowrap_mode = 2
-
-[node name="thingers" type="VBoxContainer" parent="menu" unique_id=1616918198]
-layout_mode = 0
-offset_left = 21.0
-offset_top = 41.0
-offset_right = 159.0
-offset_bottom = 136.0
-alignment = 1
-
-[node name="thinger" parent="menu/thingers" unique_id=684836950 instance=ExtResource("3_sugp2")]
-layout_mode = 2
-
-[node name="thinger2" parent="menu/thingers" unique_id=832158757 instance=ExtResource("3_sugp2")]
-layout_mode = 2
-
-[node name="thinger3" parent="menu/thingers" unique_id=553519806 instance=ExtResource("3_sugp2")]
-layout_mode = 2
 
 [node name="shake" type="Camera2D" parent="." unique_id=1876958614]
 position = Vector2(160, 90)

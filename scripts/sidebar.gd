@@ -3,6 +3,7 @@ extends Node2D
 
 
 var tween: Tween;
+var mentween: Tween;
 
 enum MENU {
 	GP,
@@ -21,7 +22,11 @@ func _ready() -> void:
 		$roundn.text = str(Global.round) + "/11";
 		menu = MENU.THINGER;
 		swapmenu($gp, $pick);
-		tween.parallel().tween_property($info, "position", Vector2(176, 30), 0.4);
+		tween.parallel().tween_property($info, "position", Vector2(140, 34), 0.6);
+		#if mentween: mentween.kill();
+		#mentween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT);
+		#mentween.tween_interval(0.4);
+		#mentween.tween_property($info, "position", Vector2(140, 34), 0.6);
 		
 		Global.thingerpool.shuffle();
 		for i: int in range($pick/thingers.get_child_count()):
@@ -36,15 +41,18 @@ func _ready() -> void:
 	Global.nextround.connect(func():
 		menu = MENU.GP;
 		swapmenu($pick, $gp);
-		tween.parallel().tween_property($info, "position", Vector2(360, 30), 0.4);
+		tween.parallel().tween_property($info, "position", Vector2(360, 34), 1.2);
+		#if mentween: mentween.kill();
+		#mentween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT);
+		#mentween.tween_property($info, "position", Vector2(360, 34), 1.2);
 		);
 
 
 func swapmenu(from: Control, to: Control):
 	if tween: tween.kill();
 	tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT);
-	tween.tween_property(from, "position", Vector2(-80, 0), 0.4);
-	tween.tween_property(to, "position", Vector2(0, 0), 0.4);
+	tween.tween_property(from, "position", Vector2(-80, 0), 0.6);
+	tween.parallel().tween_property(to, "position", Vector2(0, 0), 0.6);
 
 
 func _process(delta: float) -> void:

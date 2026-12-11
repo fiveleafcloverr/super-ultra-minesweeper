@@ -51,6 +51,7 @@ func win():
 	#menu.reroll();
 	round += 1;
 	started = false;
+	await get_tree().create_timer(1).timeout;
 	endround.emit();
 
 

@@ -251,32 +251,32 @@ layout_mode = 2
 layout_mode = 3
 anchors_preset = 0
 offset_left = 360.0
-offset_top = 30.0
-offset_right = 520.00024
-offset_bottom = 150.0
+offset_top = 34.0
+offset_right = 520.00006
+offset_bottom = 154.0
 
 [node name="back" type="MeshInstance2D" parent="info" unique_id=1524656871]
 modulate = Color(0.2509804, 0, 0.105882354, 1)
-scale = Vector2(160, 120)
+scale = Vector2(200, 120)
 mesh = SubResource("QuadMesh_glm8p")
 
 [node name="nameplate" type="MeshInstance2D" parent="info" unique_id=392520693]
 modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 position = Vector2(3, 3)
-scale = Vector2(154, 16)
+scale = Vector2(193.99998, 16)
 mesh = SubResource("QuadMesh_hrx74")
 
 [node name="descplate" type="MeshInstance2D" parent="info" unique_id=412009602]
 modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 position = Vector2(3, 22)
-scale = Vector2(154, 95)
+scale = Vector2(194.00002, 95)
 mesh = SubResource("QuadMesh_hrx74")
 
 [node name="name" type="Label" parent="info" unique_id=445496936]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 7.0
-offset_right = 153.0
+offset_right = 192.0
 offset_bottom = 15.0
 label_settings = SubResource("LabelSettings_glm8p")
 
@@ -284,7 +284,7 @@ label_settings = SubResource("LabelSettings_glm8p")
 layout_mode = 0
 offset_left = 7.0
 offset_top = 26.0
-offset_right = 139.0
+offset_right = 176.0
 offset_bottom = 113.0
 label_settings = SubResource("LabelSettings_glm8p")
 autowrap_mode = 2
