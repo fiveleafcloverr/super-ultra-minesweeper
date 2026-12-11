@@ -7,7 +7,7 @@ func _process(delta: float) -> void:
 
 
 func _ready() -> void:
-	Global.maxtime *= 1.2;
+	#Global.maxtime *= 1.2;
 	Global.endround.connect(func():
 		$animator.stop();
 		$animator.play("end");

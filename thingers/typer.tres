@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://cpmglw1ujmw8"]
 
-[ext_resource type="PackedScene" uid="uid://uetd3275qoem" path="res://scenes/thingers/teleporter.tscn" id="1_p6tew"]
+[ext_resource type="PackedScene" uid="uid://cpu12ximqqrcv" path="res://scenes/thingers/typer.tscn" id="1_p6tew"]
 [ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_dayr0"]
 
 [resource]

@@ -70,6 +70,7 @@ func calcneighbours():
 
 
 func clicked(event: InputEvent) -> void:
+	if Global.mlock: return;
 	if event is InputEventMouseButton and !Global.lost:
 		if event.pressed:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:

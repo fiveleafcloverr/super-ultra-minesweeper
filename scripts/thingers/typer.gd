@@ -13,16 +13,45 @@ var text: int = 0;
 var letterscn: PackedScene = preload("res://scenes/thingers/letter.tscn");
 
 
+var tween: Tween;
+
+
 func _ready():
-	text = randi_range(0, strings.size() - 1);
-	starttext();
+	Global.maxtime *= 1.6;
 	settheme();
+	Global.endround.connect(func():
+		down();
+		);
+	Global.lose.connect(func():
+		down();
+		);
+
 
 func _process(delta: float) -> void:
 	settheme();
 
 
+func down():
+	if tween:
+		tween.kill();
+	Global.mlock = false;
+	tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);
+	tween.tween_property(self, "position", Vector2(200, 200), 0.6);
+	$cooldown.start();
+
+
+func up():
+	if tween:
+		tween.kill();
+	Global.mlock = true;
+	tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);
+	tween.tween_property(self, "position", Vector2(200, 164), 0.6);
+	starttext();
+
+
 func starttext():
+	offset = 0;
+	text = randi_range(0, strings.size() - 1);
 	for letter in $letters.get_children():
 		letter.queue_free();
 	for i in strings[text].length():
@@ -40,6 +69,8 @@ func typeletter():
 	l.reparent($fx);
 	l.dofx();
 	offset += 1;
+	if offset >= strings[text].length():
+		down();
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -60,3 +91,11 @@ func settheme():
 		var l: Node2D = $letters.get_child(i);
 		l.visible = true if (i < length and i >= 0) else false;
 		l.position.x = (i) * lscale;
+
+
+func timeout() -> void:
+	$cooldown.wait_time = randf_range(9.4, 14.2);
+	if !Global.lost and Global.started:
+		up();
+	else:
+		$cooldown.start();

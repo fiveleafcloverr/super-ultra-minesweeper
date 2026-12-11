@@ -10,6 +10,7 @@ var round: int = 1;
 var hitlag: float = 0.07;
 var started: bool = false;
 var borderw: float = 6;
+var mlock: bool = false;
 
 signal nextround;
 signal endround;
@@ -34,7 +35,6 @@ var THEMES := {
 }
 
 var theme: UITheme = THEMES.RED;
-
 
 func getcol(index: int):
 	return theme.palette[index];
