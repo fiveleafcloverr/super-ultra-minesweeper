@@ -44,6 +44,12 @@ func settheme():
 func _process(delta):
 	if Engine.is_editor_hint():
 		settheme();
+	else:
+		if Global.hasthinger(Global.THINGERS.MEMORY):
+			if $scale/hover.visible:
+				$mines.modulate.a = 1;
+			else:
+				$mines.modulate.a = max(0, $mines.modulate.a - 0.004);
 
 
 func calcneighbours():
@@ -108,6 +114,8 @@ func reveal():
 			board.checkwin();
 			
 			if !Engine.is_editor_hint(): board.timer.addtime(Global.timegain);
+			
+			$mines.modulate.a = 1;
 			
 			if mines == 0:
 				var tiles := board.getnodeneighbours(pos.x, pos.y);

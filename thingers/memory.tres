@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://ceflmr8mwxprs"]
+
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_xldvk"]
+
+[resource]
+script = ExtResource("2_xldvk")
+name = "memory tiles"
+desc = "numbers slowly fade away and you gotta hover your mouse over them to make them appear again"
+metadata/_custom_type_script = "uid://c18bonj33ilwx"

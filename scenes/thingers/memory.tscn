@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bn3dfcamvmtwr"]
+
+[ext_resource type="Script" uid="uid://c47ivehe8cunp" path="res://scripts/thingers/memory.gd" id="1_mupej"]
+
+[node name="memory" type="Node2D" unique_id=1693360260]
+script = ExtResource("1_mupej")

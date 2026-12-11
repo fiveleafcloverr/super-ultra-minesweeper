@@ -25,6 +25,7 @@ var THINGERS: Dictionary[String, Thinger] = {
 	ME = load("res://thingers/me.tres"),
 	BULBY = load("res://thingers/bulby.tres"),
 	TELEPORTER = load("res://thingers/teleporter.tres"),
+	MEMORY = load("res://thingers/memory.tres"),
 };
 
 var THEMES := {
