@@ -17,7 +17,7 @@ var tween: Tween;
 
 
 func _ready():
-	Global.maxtime *= 1.6;
+	Global.maxtime *= 1.8;
 	settheme();
 	Global.endround.connect(func():
 		down();
