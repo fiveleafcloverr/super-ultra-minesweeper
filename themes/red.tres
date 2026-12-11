@@ -19,4 +19,6 @@ border = 5
 uimain = 1
 uialt = 6
 counterfront = 7
+gimmickmain = 3
+gimmickalt = 1
 metadata/_custom_type_script = "uid://c5w0dd4vwso8x"

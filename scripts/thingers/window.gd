@@ -1,7 +1,9 @@
+@tool
 extends Node2D
 
 
 func _ready() -> void:
+	settheme();
 	$animator.play("open");
 	Global.endround.connect(func():
 		$animator.stop();
@@ -11,6 +13,15 @@ func _ready() -> void:
 		$animator.stop();
 		$animator.play("close");
 		);
+
+
+func settheme():
+	$back.modulate = Global.getcol(Global.theme.gimmickalt);
+	$close.modulate = Global.getcol(Global.theme.gimmickmain);
+
+
+func _process(delta: float) -> void:
+	settheme();
 
 
 func open() -> void:

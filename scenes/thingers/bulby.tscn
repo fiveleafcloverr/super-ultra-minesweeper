@@ -7,6 +7,7 @@ z_index = 1500
 script = ExtResource("1_bp6th")
 
 [node name="cooldown" type="Timer" parent="." unique_id=2118101131]
+wait_time = 5.0
 one_shot = true
 autostart = true
 

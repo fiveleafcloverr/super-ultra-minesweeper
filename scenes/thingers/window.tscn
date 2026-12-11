@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://c6by7yv60mpjd"]
 
 [ext_resource type="Script" uid="uid://bqyg17kal46fk" path="res://scripts/thingers/window.gd" id="1_ieckm"]
+[ext_resource type="Texture2D" uid="uid://3ab4hhmulkgu" path="res://sprites/window.png" id="2_1oyfo"]
+[ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="3_f88il"]
+[ext_resource type="Texture2D" uid="uid://dfwo1xdludnn" path="res://sprites/bulbyblack.png" id="4_ychud"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_glm8p"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hrx74"]
+center_offset = Vector3(0.5, 0.5, 0)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f6f7k"]
 
@@ -146,19 +150,50 @@ _data = {
 &"open": SubResource("Animation_1oyfo")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_glm8p"]
+font = ExtResource("3_f88il")
+font_size = 8
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_athd5"]
+atlas = ExtResource("4_ychud")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3v2q"]
+atlas = ExtResource("4_ychud")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_glm8p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_athd5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3v2q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
 [node name="window" type="Node2D" unique_id=10970825]
 script = ExtResource("1_ieckm")
 
-[node name="sprite" type="MeshInstance2D" parent="." unique_id=1734149172]
+[node name="back" type="MeshInstance2D" parent="." unique_id=1734149172]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 scale = Vector2(64, 48)
 mesh = SubResource("QuadMesh_glm8p")
 
 [node name="close" type="MeshInstance2D" parent="." unique_id=1781385040]
-modulate = Color(1, 0.22000003, 0.37600023, 1)
+modulate = Color(1, 0.67058825, 0.69803923, 1)
 z_index = 1
-position = Vector2(26, -18)
-scale = Vector2(8, 8)
+position = Vector2(23, -22)
+scale = Vector2(7, 7)
 mesh = SubResource("QuadMesh_hrx74")
+
+[node name="window" type="Sprite2D" parent="." unique_id=611320933]
+position = Vector2(0, 4.5)
+texture = ExtResource("2_1oyfo")
 
 [node name="catcher" type="Panel" parent="." unique_id=1754854816]
 z_index = -1
@@ -171,7 +206,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_f6f7k")
 [node name="open" type="Button" parent="." unique_id=818600472]
 visible = false
 offset_left = -30.0
-offset_top = -12.0
+offset_top = -13.0
 offset_right = 30.0
 offset_bottom = 22.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_glm8p")
@@ -195,6 +230,29 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_wvwwm")
 
 [node name="animator" type="AnimationPlayer" parent="." unique_id=20741525]
 libraries/ = SubResource("AnimationLibrary_f88il")
+
+[node name="title" type="Label" parent="." unique_id=498860254]
+offset_left = -30.0
+offset_top = -22.0
+offset_right = 21.0
+offset_bottom = -14.0
+text = "bulby.exe"
+label_settings = SubResource("LabelSettings_glm8p")
+
+[node name="button" type="Label" parent="." unique_id=319867499]
+z_index = 1
+offset_left = 24.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = -14.0
+text = "x"
+label_settings = SubResource("LabelSettings_glm8p")
+
+[node name="bulby" type="AnimatedSprite2D" parent="." unique_id=1655564197]
+z_index = 1
+position = Vector2(-27, 2)
+sprite_frames = SubResource("SpriteFrames_glm8p")
+autoplay = "default"
 
 [connection signal="pressed" from="open" to="." method="open"]
 [connection signal="pressed" from="closebutton" to="." method="close"]
