@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_02tvg")
-palette = Array[Color]([Color(0.61, 0.0793, 0.22081985, 1), Color(0.8, 0.13600002, 0.26880023, 1), Color(1, 0.5019608, 0.5647059, 1), Color(1, 0.67058825, 0.69803923, 1), Color(0.75686276, 0.9411765, 0.47843137, 1), Color(0.2509804, 0, 0.105882354, 1), Color(0.4, 0.03137255, 0.17254902, 1), Color(1, 1, 1, 1)])
+palette = Array[Color]([Color(0.61, 0.0793, 0.22081985, 1), Color(0.8, 0.13600002, 0.26880023, 1), Color(1, 0.5, 0.5833335, 1), Color(1, 0.67058825, 0.69803923, 1), Color(0.75686276, 0.9411765, 0.47843137, 1), Color(0.2509804, 0, 0.105882354, 1), Color(0.4, 0.03137255, 0.17254902, 1), Color(1, 1, 1, 1), Color(1, 0.39999998, 0.52000016, 1)])
 background = ExtResource("1_enh1k")
 cover2 = 1
 back1 = 2
@@ -21,4 +21,5 @@ uialt = 6
 counterfront = 7
 gimmickmain = 3
 gimmickalt = 1
+gimmick3 = 8
 metadata/_custom_type_script = "uid://c5w0dd4vwso8x"

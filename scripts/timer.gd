@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 
 func setbar():
 	$bar.modulate = Global.getcol(Global.theme.gimmickmain);
-	$back.modulate = Global.getcol(Global.theme.gimmickalt);
+	$back.modulate = Global.getcol(Global.theme.gimmick3);
 	$bar.scale.x = (min(time, stime) / Global.maxtime) * width;
 	$back.scale.x = (max(time, stime) / Global.maxtime) * width;
 

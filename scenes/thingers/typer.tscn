@@ -9,7 +9,7 @@ position = Vector2(200, 200)
 script = ExtResource("1_e8v23")
 length = 12
 lscale = 10
-strings = Array[String](["i made the o and 0 look identical", "i made the 0 and o look identical", "1234567987653421", "do you like my game are you having fun", "am i annoying you yet is this annoying", "oh thats... thats gore. thats gore of my comfort tile.", ":3 :3 :3 :3 :3 :3 :3 :3", "sigh hurry it up pal im getting bored", "i was crazy once. they locked me in a rubber. a rat rubber. a rat rubber with rooms. and rooms make me crazy!", "my friend and i put each others ocs in our games", "its kinda pord outside today huh", "sweeper waz here :)", "according to all known laws of aviation, there is no way a bee should be able to fly.", "im running out of ideas for these help"])
+strings = Array[String](["i made the o and 0 look identical", "i made the 0 and o look identical", "1234567987653421", "do you like my game are you having fun", "am i annoying you yet is this annoying", "oh thats... thats gore. thats gore of my comfort tile.", ":3 :3 :3 :3 :3 :3 :3 :3", "sigh hurry it up pal im getting bored", "i was crazy once. they locked me in a rubber. a rat rubber. a rat rubber with rooms. and rooms make me crazy!", "my friend and i put each others ocs in our games", "its kinda pord outside today huh", "smiley waz here :)", "according to all known laws of aviation, there is no way a bee should be able to fly.", "im running out of ideas for these help", "go check out purple checker's game!", "hewwo, princess. i hope this man isn't... bothewing you."])
 
 [node name="letters" type="Node2D" parent="." unique_id=1670924142]
 position = Vector2(-55, 0)

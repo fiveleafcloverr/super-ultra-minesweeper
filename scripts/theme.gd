@@ -22,3 +22,4 @@ class_name UITheme extends Resource
 @export var counterfront: int;
 @export var gimmickmain: int;
 @export var gimmickalt: int;
+@export var gimmick3: int;

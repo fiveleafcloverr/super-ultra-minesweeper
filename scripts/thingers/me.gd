@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 	$colon3/bar.scale.x = (min(happiness, display) / 200) * 48;
 	$colon3/back.scale.x = (max(happiness, display) / 200) * 48;
 	$colon3/bar.modulate = Global.getcol(Global.theme.gimmickmain);
-	$colon3/back.modulate = Global.getcol(Global.theme.gimmickalt);
+	$colon3/back.modulate = Global.getcol(Global.theme.gimmick3);
 	#$colon3/bar.position.y = 115 + (200 - happiness) / 4;
 	oldpos = get_viewport().get_mouse_position();
 	#tryanim("happy");
