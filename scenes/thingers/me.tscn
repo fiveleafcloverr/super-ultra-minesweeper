@@ -1,35 +1,120 @@
 [gd_scene format=3 uid="uid://r6a1u2f6ey8v"]
 
 [ext_resource type="Script" uid="uid://clgdvoua0xj1o" path="res://scripts/thingers/me.gd" id="1_gaxov"]
+[ext_resource type="Texture2D" uid="uid://vmcltjuqt44q" path="res://sprites/me.png" id="2_h08o0"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_bhunq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_h08o0"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mocpr"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(240, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ov15t"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3673q"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdn0i"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(288, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82lon"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mnuu"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m620m"]
+atlas = ExtResource("2_h08o0")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gaxov"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h08o0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mocpr")
+}],
+"loop": 1,
+"name": &"angry",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ov15t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3673q")
+}],
+"loop": 1,
+"name": &"happy",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdn0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82lon")
+}],
+"loop": 1,
+"name": &"joy!!",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mnuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m620m")
+}],
+"loop": 1,
+"name": &"sad",
+"speed": 20.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(56, 22)
+size = Vector2(47.5, 23.375)
 
 [node name="me" type="Node2D" unique_id=340111577]
+z_index = 600
 script = ExtResource("1_gaxov")
 
 [node name="colon3" type="Node2D" parent="." unique_id=1898128875]
 
 [node name="bar" type="MeshInstance2D" parent="colon3" unique_id=1581689425]
-position = Vector2(305, 114.99999)
-scale = Vector2(4, 100)
+position = Vector2(288, 116)
+scale = Vector2(48, 4)
 mesh = SubResource("QuadMesh_bhunq")
 
-[node name="circle" type="MeshInstance2D" parent="colon3" unique_id=163797464]
-modulate = Color(1, 0.9568661, 0.812186, 1)
-position = Vector2(264.97736, 148)
-scale = Vector2(40, 40)
-mesh = SubResource("SphereMesh_bhunq")
+[node name="back" type="MeshInstance2D" parent="colon3" unique_id=1996596629]
+z_index = -1
+position = Vector2(288, 116)
+scale = Vector2(48, 4)
+mesh = SubResource("QuadMesh_bhunq")
+
+[node name="me" type="AnimatedSprite2D" parent="colon3" unique_id=989733149]
+position = Vector2(288, 152)
+sprite_frames = SubResource("SpriteFrames_gaxov")
+animation = &"happy"
+autoplay = "happy"
 
 [node name="pat" type="Area2D" parent="colon3" unique_id=756639704]
 position = Vector2(264.9774, 148.00002)
 
 [node name="shape" type="CollisionShape2D" parent="colon3/pat" unique_id=37234191]
-position = Vector2(-0.269989, -15)
+position = Vector2(22.772614, -16.312515)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="paws" type="Node2D" parent="." unique_id=378202509]

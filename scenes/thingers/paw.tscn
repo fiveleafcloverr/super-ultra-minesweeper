@@ -1,29 +1,139 @@
 [gd_scene format=3 uid="uid://cmi51ok4i0mlg"]
 
 [ext_resource type="Script" uid="uid://begoy0rkcllkx" path="res://scripts/thingers/paw.gd" id="1_dfgib"]
+[ext_resource type="Texture2D" uid="uid://cayesf0nfni4q" path="res://sprites/paw.png" id="2_r55ts"]
 
-[sub_resource type="PrismMesh" id="PrismMesh_bhunq"]
+[sub_resource type="Animation" id="Animation_r55ts"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ghost1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(24, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-24, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hmf1v"]
+resource_name = "kill"
+length = 0.19999999999999998
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.29730234, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_otodj"]
+resource_name = "paw"
+length = 1.5
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.16493863, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ghost1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.37892944, 1),
+"update": 0,
+"values": [Vector2(24, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.37892944, 1),
+"update": 0,
+"values": [Vector2(-24, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hmf1v"]
+_data = {
+&"RESET": SubResource("Animation_r55ts"),
+&"kill": SubResource("Animation_hmf1v"),
+&"paw": SubResource("Animation_otodj")
+}
 
 [node name="paw" type="Node2D" unique_id=453788430]
 script = ExtResource("1_dfgib")
 
-[node name="ghost1" type="MeshInstance2D" parent="." unique_id=127302353]
-modulate = Color(1, 0.8352941, 0.3372549, 0.2627451)
+[node name="warning" type="Sprite2D" parent="." unique_id=227070122]
 z_index = 1
-rotation = 3.1415927
-scale = Vector2(0.7, 0.7)
-mesh = SubResource("PrismMesh_bhunq")
+texture = ExtResource("2_r55ts")
+hframes = 4
+vframes = 3
 
-[node name="warning" type="MeshInstance2D" parent="." unique_id=2078857157]
-modulate = Color(1, 0.83410865, 0.33788988, 1)
+[node name="ghost1" type="Sprite2D" parent="." unique_id=2105784747]
 z_index = 1
-rotation = 3.1415927
-scale = Vector2(0.7, 0.7)
-mesh = SubResource("PrismMesh_bhunq")
+position = Vector2(24, 0)
+texture = ExtResource("2_r55ts")
+hframes = 4
+vframes = 3
+frame = 1
 
-[node name="ghost2" type="MeshInstance2D" parent="." unique_id=723601043]
-modulate = Color(1, 0.8352941, 0.3372549, 0.2627451)
+[node name="ghost2" type="Sprite2D" parent="." unique_id=1065655777]
 z_index = 1
-rotation = 3.1415927
-scale = Vector2(0.7, 0.7)
-mesh = SubResource("PrismMesh_bhunq")
+position = Vector2(-24, 0)
+texture = ExtResource("2_r55ts")
+hframes = 4
+vframes = 3
+frame = 1
+
+[node name="animator" type="AnimationPlayer" parent="." unique_id=919102137]
+root_node = NodePath("../ghost2")
+libraries/ = SubResource("AnimationLibrary_hmf1v")
+
+[connection signal="animation_finished" from="animator" to="." method="finished"]
