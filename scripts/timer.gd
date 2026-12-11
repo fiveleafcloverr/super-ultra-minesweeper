@@ -14,6 +14,10 @@ func _ready():
 		time = Global.maxtime;
 		setbar();
 		);
+	Global.endround.connect(func():
+		time = Global.maxtime;
+		setbar();
+		);
 
 
 func _process(delta: float) -> void:

@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://dn62k0jwn24ie"]
+
+[ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="1_nju1r"]
+[ext_resource type="Script" uid="uid://dryygffpfxdkb" path="res://scripts/thingers/letter.gd" id="2_6kn4s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_glm8p"]
+font = ExtResource("1_nju1r")
+font_size = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6f8o3"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 23.823
+initial_velocity_min = 17.23
+initial_velocity_max = 22.23
+angular_velocity_min = -140.77002
+angular_velocity_max = 140.76997
+gravity = Vector3(0, 70.755, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+
+[sub_resource type="Animation" id="Animation_3dk36"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.64, 3.64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.4433873]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ywnoi"]
+resource_name = "hit"
+length = 0.1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.016666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(2.03, 2.03), Vector2(3.045, 3.045)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.016666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.1571532940722402, 1.4014993893514462]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_6p3j2"]
+resource_name = "kabloo"
+length = 0.1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.016666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(1.34, 1.34), Vector2(1.735, 1.735)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.016666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0.9494591130849154, -1.2461650859239517]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_gtpg2"]
+resource_name = "kabloo2"
+length = 0.3
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(2.03, 2.03), Vector2(3.045, 3.045)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1.1571532940722402, 1.4014993893514462]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jy7pm"]
+_data = {
+&"RESET": SubResource("Animation_3dk36"),
+&"hit": SubResource("Animation_ywnoi"),
+&"kabloo": SubResource("Animation_6p3j2"),
+&"kabloo2": SubResource("Animation_gtpg2")
+}
+
+[node name="letter" type="Node2D" unique_id=447072472]
+script = ExtResource("2_6kn4s")
+
+[node name="letter" type="Label" parent="." unique_id=1173952410]
+z_index = 1
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+text = "a"
+label_settings = SubResource("LabelSettings_glm8p")
+horizontal_alignment = 1
+
+[node name="scale" type="Node2D" parent="." unique_id=48734438]
+scale = Vector2(10, 10)
+
+[node name="click" type="GPUParticles2D" parent="scale" unique_id=5292167]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+z_index = 10
+emitting = false
+amount = 1
+lifetime = 5.0
+one_shot = true
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_6f8o3")
+
+[node name="square" type="MeshInstance2D" parent="scale" unique_id=1612243016]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+mesh = SubResource("QuadMesh_bhunq")
+
+[node name="hitsparkscale" type="Node2D" parent="." unique_id=1500757196]
+z_index = 20
+scale = Vector2(10, 10)
+
+[node name="hitspark" type="MeshInstance2D" parent="hitsparkscale" unique_id=1202021705]
+visible = false
+z_index = 20
+rotation = -0.34906584
+scale = Vector2(3.64, 3.64)
+skew = 1.4433873
+mesh = SubResource("QuadMesh_bhunq")
+
+[node name="animator" type="AnimationPlayer" parent="hitsparkscale/hitspark" unique_id=1663542681]
+libraries/ = SubResource("AnimationLibrary_jy7pm")

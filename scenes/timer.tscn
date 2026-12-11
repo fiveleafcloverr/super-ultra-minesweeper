@@ -8,10 +8,12 @@
 script = ExtResource("1_srplv")
 
 [node name="bar" type="MeshInstance2D" parent="." unique_id=1066008286]
-scale = Vector2(250, 4)
+modulate = Color(1, 0.67058825, 0.69803923, 1)
+scale = Vector2(200, 4)
 mesh = SubResource("QuadMesh_bhunq")
 
 [node name="back" type="MeshInstance2D" parent="." unique_id=749224314]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 z_index = -1
-scale = Vector2(250, 4)
+scale = Vector2(200, 4)
 mesh = SubResource("QuadMesh_bhunq")

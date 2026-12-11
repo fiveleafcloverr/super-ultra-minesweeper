@@ -26,6 +26,7 @@ var THINGERS: Dictionary[String, Thinger] = {
 	BULBY = load("res://thingers/bulby.tres"),
 	TELEPORTER = load("res://thingers/teleporter.tres"),
 	MEMORY = load("res://thingers/memory.tres"),
+	TYPER = load("res://thingers/typer.tres"),
 };
 
 var THEMES := {
@@ -61,7 +62,7 @@ func _process(delta: float) -> void:
 	
 	if Input.is_key_pressed(KEY_ESCAPE):
 		get_tree().quit();
-	if !Engine.is_editor_hint() and Input.is_key_pressed(KEY_R):
+	if !Engine.is_editor_hint() and Input.is_key_pressed(KEY_TAB):
 		lost = false;
 		get_tree().reload_current_scene();
 		thingerpool = THINGERS.values();
