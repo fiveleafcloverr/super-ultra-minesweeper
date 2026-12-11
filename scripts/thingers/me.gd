@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 				petting = 20;
 		if randf_range(0, happiness) <= 0.3 and cooldown <= 0 and happiness <= 150:
 			$paws.add_child(pawscn.instantiate());
-			cooldown = 30;
+			cooldown = 60;
 	display += (happiness - display) / 35;
 	$colon3/bar.scale.x = (min(happiness, display) / 200) * 48;
 	$colon3/back.scale.x = (max(happiness, display) / 200) * 48;

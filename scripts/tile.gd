@@ -67,17 +67,20 @@ func clicked(event: InputEvent) -> void:
 	if event is InputEventMouseButton and !Global.lost:
 		if event.pressed:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
-				if revealed: chord();
-				else:
-					reveal();
-					if !flagged and !ismine:
-						hitfx();
+				clickthing();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT or event.button_index == MOUSE_BUTTON_MASK_MIDDLE:
 				flag();
 				if board.flags > 0:
 					if !revealed:
 						flagfx();
 			
+
+func clickthing():
+	if revealed: chord();
+	else:
+		reveal();
+		if !flagged and !ismine:
+			hitfx();
 
 
 func flag():

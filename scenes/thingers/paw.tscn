@@ -107,6 +107,8 @@ _data = {
 &"paw": SubResource("Animation_otodj")
 }
 
+[sub_resource type="QuadMesh" id="QuadMesh_glm8p"]
+
 [node name="paw" type="Node2D" unique_id=453788430]
 script = ExtResource("1_dfgib")
 
@@ -135,5 +137,9 @@ frame = 1
 [node name="animator" type="AnimationPlayer" parent="." unique_id=919102137]
 root_node = NodePath("../ghost2")
 libraries/ = SubResource("AnimationLibrary_hmf1v")
+
+[node name="flash" type="MeshInstance2D" parent="." unique_id=527018641]
+visible = false
+mesh = SubResource("QuadMesh_glm8p")
 
 [connection signal="animation_finished" from="animator" to="." method="finished"]

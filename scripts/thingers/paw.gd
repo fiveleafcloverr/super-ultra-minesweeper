@@ -20,7 +20,13 @@ func _ready():
 		$animator.stop();
 		$animator.play("kill");
 		);
+	Global.lose.connect(func():
+		$animator.stop();
+		$animator.play("kill");
+		);
 	$animator.play("paw");
+	$flash.scale.x = Global.GRIDSIZE;
+	$flash.scale.y = Global.GRIDSIZE;
 
 #func _process(delta):
 	#if !Global.lost:
@@ -34,5 +40,16 @@ func _ready():
 
 
 func finished(anim_name: StringName) -> void:
-	
+	if anim_name == "paw":
+		var board: Board = find_parent("main").get_node("board");
+		if !board.blowingup and !Global.lost:
+			var tile: Tile = board.getnode(pos.x, pos.y);
+			if tile.flagged:
+				$flash.visible = true;
+				(find_parent("main").get_node("shake") as Shake).shake(1);
+				await get_tree().create_timer(Global.hitlag * 2).timeout;
+				$flash.visible = false;
+			else:
+				tile.clickthing();
+		
 	queue_free();

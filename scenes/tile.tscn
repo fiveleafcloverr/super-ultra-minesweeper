@@ -208,6 +208,7 @@ stream = ExtResource("2_jy7pm")
 volume_db = 2.737
 
 [node name="mines" type="Sprite2D" parent="." unique_id=953328967]
+modulate = Color(1, 0.5019608, 0.5647059, 1)
 texture_filter = 1
 texture = ExtResource("5_gtpg2")
 hframes = 12
@@ -216,7 +217,7 @@ frame = 24
 
 [node name="flag" type="Sprite2D" parent="." unique_id=1836514321]
 visible = false
-modulate = Color(0.930124, 0.33523214, 0.3830866, 1)
+modulate = Color(0.75686276, 0.9411765, 0.47843137, 1)
 z_index = 2
 texture = ExtResource("5_gtpg2")
 hframes = 12
@@ -225,7 +226,7 @@ frame = 34
 
 [node name="mine" type="Sprite2D" parent="." unique_id=822137696]
 visible = false
-modulate = Color(0.26657534, 0.2665751, 0.26657525, 1)
+modulate = Color(0.2509804, 0, 0.105882354, 1)
 z_index = -1
 texture = ExtResource("5_gtpg2")
 hframes = 12
@@ -235,7 +236,7 @@ frame = 35
 [node name="scale" type="Node2D" parent="." unique_id=48734438]
 
 [node name="click" type="GPUParticles2D" parent="scale" unique_id=5292167]
-modulate = Color(0.29, 0.29, 0.29, 1)
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 z_index = 10
 emitting = false
 amount = 1
@@ -267,11 +268,11 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_3dk36")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_3dk36")
 
 [node name="square" type="MeshInstance2D" parent="scale" unique_id=1612243016]
-modulate = Color(0.29, 0.29, 0.29, 1)
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
 mesh = SubResource("QuadMesh_bhunq")
 
 [node name="back" type="MeshInstance2D" parent="scale" unique_id=1576730364]
-modulate = Color(0.73, 0.73, 0.73, 1)
+modulate = Color(1, 0.67058825, 0.69803923, 1)
 z_index = -2
 mesh = SubResource("QuadMesh_bhunq")
 
