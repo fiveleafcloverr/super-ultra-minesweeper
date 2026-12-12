@@ -136,6 +136,7 @@ _data = {
 }
 
 [node name="fishing" type="Node2D" unique_id=1920329809]
+z_index = 50
 script = ExtResource("1_jttbm")
 dist = 12.0
 barheight = 92.0
@@ -215,6 +216,7 @@ scale = Vector2(4, 92)
 mesh = SubResource("QuadMesh_hrx74")
 
 [node name="fish" type="Node2D" parent="." unique_id=1933312588]
+z_index = 150
 position = Vector2(200, 90)
 
 [node name="arrow" type="Sprite2D" parent="fish" unique_id=816969881]

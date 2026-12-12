@@ -26,7 +26,7 @@ func _ready():
 func _process(delta: float) -> void:
 	petting -= 60 * delta;
 	if !Global.lost and Global.started:
-		happiness = max(0, happiness - 0.2 * 60 * delta);
+		happiness = max(0, happiness - 0.1 * 60 * delta);
 		cooldown -= 60 * delta;
 		if inarea and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var change: float = (get_viewport().get_mouse_position() - oldpos).length();
@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 			if change > 0:
 				$colon3/me.play("joy!!");
 				petting = 20;
-		if randf_range(0, happiness) <= 0.3 and cooldown <= 0 and happiness <= 150:
+		if randf_range(0, happiness) <= 0.3 and cooldown <= 0 and happiness <= 120:
 			$paws.add_child(pawscn.instantiate());
 			cooldown = 60;
 	display += (happiness - display) / 35;
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	if petting <= 0:
 		if happiness <= 50:
 			$colon3/me.play("angry");
-		elif happiness <= 150:
+		elif happiness <= 120:
 			$colon3/me.play("sad");
 		else:
 			$colon3/me.play("happy");

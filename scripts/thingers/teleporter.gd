@@ -21,19 +21,19 @@ func _ready() -> void:
 func timeout() -> void:
 	if !Global.lost and Global.started:
 		$animator.play("teleport");
-	$cooldown.wait_time = randf_range(4.8, 7.2);
+	$cooldown.wait_time = randf_range(7.4, 10.6);
 	$cooldown.start();
 
 
 func finished(anim_name: StringName) -> void:
 	if anim_name == "teleport":
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN;
+		#Input.mouse_mode = Input.MOUSE_MODE_HIDDEN;
 		var board: Board = find_parent("main").get_node("board");
 		var xpos: float = board.global_position.x;
 		var ypos: float = board.global_position.y;
 		xpos += randf_range(-board.find_child("border").global_scale.x / 2 + Global.borderw, board.find_child("border").global_scale.x / 2 - Global.borderw);
 		ypos += randf_range(-board.find_child("border").global_scale.y / 2 + Global.borderw, board.find_child("border").global_scale.y / 2 - Global.borderw);
-		get_viewport().warp_mouse(Vector2(xpos, ypos));
-		Input.mouse_mode = Input.MOUSE_MODE_CONFINED;
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE;
+		get_window().warp_mouse(Vector2(xpos, ypos));
+		#Input.mouse_mode = Input.MOUSE_MODE_CONFINED;
+		#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE;
 		$animator.play("end");

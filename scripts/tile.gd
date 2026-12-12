@@ -84,7 +84,7 @@ func clicked(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
 				clickthing();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT or event.button_index == MOUSE_BUTTON_MASK_MIDDLE:
-				if Global.hasthinger(Global.THINGERS.FLAGS) and randf_range(0, 1) <= 0.4: return;
+				if Global.hasthinger(Global.THINGERS.FLAGS) and randf_range(0, 1) <= 0.7: return;
 				flag();
 				if board.flags > 0:
 					if !revealed:
@@ -116,18 +116,19 @@ func reveal():
 		
 		if clicks > 0:
 			clicks -= 1;
-			var oldmod: Color = $scale.modulate;
-			var oldsqrmod: Color = $scale/square.modulate;
+			#var oldmod: Color = $scale.modulate;
+			#var oldsqrmod: Color = $scale/square.modulate;
 			$scale/square.modulate = Color.WHITE;
 			$scale.modulate = Color.WHITE;
-			$hitsound.pitch_scale = randf_range(0.8, 1.2);
-			$hitsound.play();
-			$hitsparkscale/hitspark.rotation = randf_range(0, 360);
-			$hitsparkscale/hitspark/animator.play("hit");
-			(find_parent("main").find_child("shake") as Shake).shake(1.5);
+			#$hitsound.pitch_scale = randf_range(0.8, 1.2);
+			#$hitsound.play();
+			#$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+			#$hitsparkscale/hitspark/animator.play("hit");
+			#(find_parent("main").find_child("shake") as Shake).shake(1.5);
 			await get_tree().create_timer(Global.hitlag).timeout;
-			$scale.modulate = oldmod;
-			$scale/square.modulate = oldsqrmod;
+			#$scale.modulate = oldmod;
+			#$scale/square.modulate = oldsqrmod;
+			settheme();
 			return;
 		
 		revealed = true;

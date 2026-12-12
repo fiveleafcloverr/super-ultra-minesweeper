@@ -208,7 +208,7 @@ stream = ExtResource("2_jy7pm")
 volume_db = 2.737
 
 [node name="mines" type="Sprite2D" parent="." unique_id=953328967]
-modulate = Color(1, 0.5019608, 0.5647059, 1)
+modulate = Color(1, 0.5, 0.5833335, 1)
 texture_filter = 1
 texture = ExtResource("5_gtpg2")
 hframes = 12

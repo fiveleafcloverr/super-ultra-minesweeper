@@ -3,7 +3,7 @@ extends Node
 
 
 var GRIDSIZE: int = 12;
-var lost: bool = false;
+var lost: bool = true;
 var maxtime: int = 600;
 var timegain: int = 30;
 var round: int = 1;
@@ -23,13 +23,13 @@ enum TILETYPES {
 
 var THINGERS: Dictionary[String, Thinger] = {
 	DUALBOARD = load("res://thingers/dualboard.tres"),
-	#ME = load("res://thingers/me.tres"),
-	#BULBY = load("res://thingers/bulby.tres"),
-	#TELEPORTER = load("res://thingers/teleporter.tres"),
+	ME = load("res://thingers/me.tres"),
+	BULBY = load("res://thingers/bulby.tres"),
+	TELEPORTER = load("res://thingers/teleporter.tres"),
 	MEMORY = load("res://thingers/memory.tres"),
-	#TYPER = load("res://thingers/typer.tres"),
-	#FISHING = load("res://thingers/fishing.tres"),
-	#FLAGS = load("res://thingers/flags.tres"),
+	TYPER = load("res://thingers/typer.tres"),
+	FISHING = load("res://thingers/fishing.tres"),
+	FLAGS = load("res://thingers/flags.tres"),
 	BRUSH = load("res://thingers/brush.tres"),
 };
 
@@ -73,4 +73,3 @@ func _process(delta: float) -> void:
 		maxtime = 600;
 		round = 1;
 		started = false;
-	

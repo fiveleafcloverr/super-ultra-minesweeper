@@ -16,6 +16,9 @@ var blowingup: bool = false;
 
 var tilescn: PackedScene = preload("res://scenes/tile.tscn");
 
+var dir: int = 0;
+var tween: Tween;
+
 
 func genBoard(w: int, h: int, m: int):
 	
@@ -160,6 +163,7 @@ func blowup():
 	minelist.shuffle();
 	for tile: Tile in minelist:
 		if tile.flagged: tile.flag();
+		tile.clicks = 0;
 		await get_tree().create_timer(max(0.9 / mines, 0.01)).timeout;
 		tile.reveal();
 	blowingup = false;

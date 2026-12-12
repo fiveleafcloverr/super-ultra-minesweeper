@@ -69,6 +69,9 @@ func typeletter():
 	l.reparent($fx);
 	l.dofx();
 	offset += 1;
+	if !Engine.is_editor_hint():
+		var timer: MineTimer = find_parent("main").get_node("board").timer;
+		timer.time = min(Global.maxtime, timer.time + 8);
 	if offset >= strings[text].length():
 		down();
 
@@ -94,7 +97,7 @@ func settheme():
 
 
 func timeout() -> void:
-	$cooldown.wait_time = randf_range(9.4, 14.2);
+	$cooldown.wait_time = randf_range(16.4, 22.2);
 	if !Global.lost and Global.started:
 		up();
 	else:

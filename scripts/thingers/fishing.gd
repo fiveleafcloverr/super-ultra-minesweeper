@@ -13,7 +13,7 @@ var time: float = 0;
 var stime: float = 0;
 
 var fishing: bool = false;
-var maxfish: float = 180;
+var maxfish: float = 45;
 var fishamount: float = maxfish;
 @export var circrad: float = 0;
 var fishx: float = 0;
@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 		var mangle = ($rod.global_position as Vector2).angle_to_point(get_viewport().get_mouse_position());
 		mangle = rad_to_deg(mangle);
 		mangle += 90;
-		fishamount = min(maxfish, fishamount + max(angle_difference(angle, mangle), 0));
+		fishamount = min(maxfish, fishamount + max(abs(angle_difference(deg_to_rad(angle), deg_to_rad(mangle))), 0));
 		angle = mangle;
 	
 	stime += (time - stime) / 25;
