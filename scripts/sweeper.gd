@@ -11,3 +11,4 @@ func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 				Global.started = false;
 				Global.lost = false;
 				Global.nextround.emit();
+				(find_parent("main").get_node("shake") as Shake).shake(2);

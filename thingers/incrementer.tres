@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://10wb6yh8eo75"]
+
+[ext_resource type="PackedScene" uid="uid://cjypjiwvlby8a" path="res://scenes/thingers/incrementer.tscn" id="1_2tjgv"]
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_rstfh"]
+
+[resource]
+script = ExtResource("2_rstfh")
+name = "incrementer"
+desc = "+1"
+scn = ExtResource("1_2tjgv")
+metadata/_custom_type_script = "uid://c18bonj33ilwx"

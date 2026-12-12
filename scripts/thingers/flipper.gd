@@ -27,12 +27,16 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	if Global.started and $timer.is_stopped() and !Engine.is_editor_hint():
+	if Global.started and $timer.is_stopped() and !Engine.is_editor_hint() and !Global.lost:
 		$timer.start();
 	
 	if flipped and !Engine.is_editor_hint():
 		var change: Vector2 = get_viewport().get_mouse_position() - oldpos;
-		get_window().warp_mouse(oldpos + Vector2(-change.x, -change.y));
+		var pos: Vector2 = get_viewport().get_mouse_position();
+		pos = oldpos - change;
+		var pad: float = 0;
+		if pos.x > pad and pos.x < 320 - pad and pos.y > pad and pos.y < 180 - pad:
+			get_window().warp_mouse(oldpos + Vector2(-change.x, -change.y));
 	
 	oldpos = get_viewport().get_mouse_position();
 	setbar();
@@ -48,5 +52,6 @@ func setbar():
 
 
 func timeout() -> void:
-	$timer.start();
-	flipped = !flipped;
+	if !Global.lost:
+		$timer.start();
+		flipped = !flipped;

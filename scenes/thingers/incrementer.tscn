@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cjypjiwvlby8a"]
+
+[ext_resource type="Script" uid="uid://b45w12jkv233s" path="res://scripts/thingers/incrementer.gd" id="1_tf6j7"]
+
+[node name="incrementer" type="Node2D" unique_id=2007573134]
+script = ExtResource("1_tf6j7")

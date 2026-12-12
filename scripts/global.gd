@@ -32,7 +32,8 @@ var THINGERS: Dictionary[String, Thinger] = {
 	FLAGS = load("res://thingers/flags.tres"),
 	BRUSH = load("res://thingers/brush.tres"),
 	FLIPPER = load("res://thingers/flipper.tres"),
-	CLOUD = load("res://thingers/cloud.tres"),
+	#CLOUD = load("res://thingers/cloud.tres"),
+	INCREMENTER = load("res://thingers/incrementer.tres"),
 };
 
 var THEMES := {
@@ -49,6 +50,11 @@ var thingersihave: Array[Thinger] = [];
 
 func hasthinger(thinger: Thinger):
 	return thingersihave.has(thinger);
+
+
+func playsound(snd: AudioStreamPlayer):
+	snd.pitch_scale = randf_range(0.8, 1.2);
+	snd.play();
 
 
 func win():

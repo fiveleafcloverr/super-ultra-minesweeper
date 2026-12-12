@@ -66,6 +66,8 @@ func calcneighbours():
 		if tile == Global.TILETYPES.MINE:
 			mines += 1;
 	$mines.frame_coords.x = mines;
+	if Global.hasthinger(Global.THINGERS.INCREMENTER) and mines != 0:
+		$mines.frame_coords.x += 1;
 	
 	if board.gettile(pos.x, pos.y) == Global.TILETYPES.MINE:
 		$mines.frame_coords.x = 0;
