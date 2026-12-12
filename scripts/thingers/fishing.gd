@@ -15,16 +15,36 @@ var stime: float = 0;
 var fishing: bool = false;
 var maxfish: float = 180;
 var fishamount: float = maxfish;
-@export var circrad: float = 12;
+@export var circrad: float = 0;
+var fishx: float = 0;
+var fishy: float = 0;
 
 
 func _ready() -> void:
 	settheme();
 	setbar();
 	#fishing = true;
-	Global.maxtime *= 1.3;
+	Global.maxtime *= 1.4;
 	time = maxtime;
 	fishamount = 0;
+	#startfish();
+	Global.lose.connect(func():
+		kill();
+		);
+	Global.endround.connect(func():
+		kill();
+		);
+	Global.nextround.connect(func():
+		kill();
+		);
+
+
+func kill():
+	if fishing:
+		$fish/animator.play("kill");
+		fishing = false;
+		$cooldown.start();
+		time = maxtime;
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,6 +56,8 @@ func _process(delta: float) -> void:
 	
 	if fishing:
 		time = max(0, time - 60 * delta);
+		if time == 0 and !Engine.is_editor_hint():
+			(find_parent("main").get_node("board") as Board).timer.tick(delta);
 	
 	if dragging:
 		var mangle = ($rod.global_position as Vector2).angle_to_point(get_viewport().get_mouse_position());
@@ -44,13 +66,74 @@ func _process(delta: float) -> void:
 		fishamount = min(maxfish, fishamount + max(angle_difference(angle, mangle), 0));
 		angle = mangle;
 	
-	if time == 0 and !Engine.is_editor_hint():
-		(find_parent("main").get_node("board") as Board).timer.time -= 60 * delta;
-	
 	stime += (time - stime) / 25;
+	
+	if !Engine.is_editor_hint() and fishing:
+		$fish.position.x += fishx;
+		$fish.position.y += fishy;
+		
+		if $fish.position.x <= boardl() or $fish.position.x >= boardr():
+			fishx = -fishx;
+			$fish.position.x = clamp($fish.position.x, boardl(), boardr());
+			(find_parent("main").get_node("shake") as Shake).shake(1);
+		if $fish.position.y <= boardu() or $fish.position.y >= boardd():
+			fishy = -fishy;
+			$fish.position.y = clamp($fish.position.y, boardu(), boardd());
+			(find_parent("main").get_node("shake") as Shake).shake(1);
+		
+		if fishamount >= maxfish:
+			var board: Board = find_parent("main").get_node("board");
+			var corner: Vector2 = board.getnode(0, 0).global_position - Vector2(Global.GRIDSIZE / 2, Global.GRIDSIZE / 2);
+			var pos: Vector2;
+			pos.x = floor(($fish.position.x - corner.x) / Global.GRIDSIZE);
+			pos.y = floor(($fish.position.y - corner.y) / Global.GRIDSIZE);
+			pos.x = clamp(pos.x, 0, board.width - 1);
+			pos.y = clamp(pos.y, 0, board.height - 1);
+			var tile: Tile = board.getnode(pos.x, pos.y);
+			if tile.flagged:
+				tile.flag();
+			tile.reveal();
+			$fish/animator.play("kill2");
+			fishamount = 0;
+			fishing = false;
+			time = maxtime;
+			$cooldown.start();
 	
 	setbar();
 	queue_redraw();
+
+
+func startfish():
+	fishing = true;
+	$fish/animator.play("spawn");
+	var dir: float = 45 + randf_range(-20, 20);
+	dir += randi_range(0, 3) * 90;
+	var sp: float = 0.3;
+	fishx = sin(deg_to_rad(dir)) * sp;
+	fishy = cos(deg_to_rad(dir)) * sp;
+	if !Engine.is_editor_hint():
+		$fish.global_position = find_parent("main").get_node("board").position;
+
+
+func boardl():
+	var board: Board = find_parent("main").get_node("board");
+	return board.position.x - (board.width * Global.GRIDSIZE) / 2;
+
+func boardr():
+	var board: Board = find_parent("main").get_node("board");
+	return board.position.x + (board.width * Global.GRIDSIZE) / 2;
+
+func boardu():
+	var board: Board = find_parent("main").get_node("board");
+	return board.position.y - (board.height * Global.GRIDSIZE) / 2;
+
+func boardd():
+	var board: Board = find_parent("main").get_node("board");
+	return board.position.y + (board.height * Global.GRIDSIZE) / 2;
+
+func boardbounds():
+	var board: Board = find_parent("main").get_node("board");
+	return Vector2(board.width * Global.GRIDSIZE / 2, board.height * Global.GRIDSIZE / 2);
 
 
 func setbar():
@@ -86,4 +169,13 @@ func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			dragging = true;
 
 func _draw():
+	if circrad <= 0: return;
 	draw_circle($fish.position, ((maxfish - fishamount) / maxfish) * circrad, Color.WHITE, false, 1);
+
+
+func timeout() -> void:
+	$cooldown.wait_time = randf_range(8.2, 14.2);
+	if !Global.lost and Global.started:
+		startfish();
+	else:
+		$cooldown.start();

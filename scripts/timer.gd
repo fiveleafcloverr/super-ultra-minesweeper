@@ -22,13 +22,16 @@ func _ready():
 
 func _process(delta: float) -> void:
 	if !Global.lost and Global.started and !Engine.is_editor_hint():
-		time -= 60 * delta;
-		if time <= 0:
-			find_parent("main").get_node("board").blowup();
+		tick(delta);
 	
 	stime += (time - stime) / 25;
 	setbar();
 	#$bar.scale.x = (time / Global.maxtime) * 250;
+
+func tick(delta: float):
+	time -= 60 * delta;
+	if time <= 0:
+		find_parent("main").get_node("board").blowup();
 
 func setbar():
 	$bar.modulate = Global.getcol(Global.theme.gimmickmain);

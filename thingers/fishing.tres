@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://cn5oj8te7hl7n"]
+
+[ext_resource type="PackedScene" uid="uid://im67bwdtd0f2" path="res://scenes/thingers/fishing.tscn" id="1_mg3oy"]
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_glful"]
+
+[resource]
+script = ExtResource("2_glful")
+name = "fishing rod"
+desc = "fish"
+scn = ExtResource("1_mg3oy")
+metadata/_custom_type_script = "uid://c18bonj33ilwx"

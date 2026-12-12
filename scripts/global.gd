@@ -28,6 +28,7 @@ var THINGERS: Dictionary[String, Thinger] = {
 	TELEPORTER = load("res://thingers/teleporter.tres"),
 	MEMORY = load("res://thingers/memory.tres"),
 	TYPER = load("res://thingers/typer.tres"),
+	FISHING = load("res://thingers/fishing.tres"),
 };
 
 var THEMES := {
