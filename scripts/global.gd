@@ -23,12 +23,14 @@ enum TILETYPES {
 
 var THINGERS: Dictionary[String, Thinger] = {
 	DUALBOARD = load("res://thingers/dualboard.tres"),
-	ME = load("res://thingers/me.tres"),
-	BULBY = load("res://thingers/bulby.tres"),
-	TELEPORTER = load("res://thingers/teleporter.tres"),
+	#ME = load("res://thingers/me.tres"),
+	#BULBY = load("res://thingers/bulby.tres"),
+	#TELEPORTER = load("res://thingers/teleporter.tres"),
 	MEMORY = load("res://thingers/memory.tres"),
-	TYPER = load("res://thingers/typer.tres"),
-	FISHING = load("res://thingers/fishing.tres"),
+	#TYPER = load("res://thingers/typer.tres"),
+	#FISHING = load("res://thingers/fishing.tres"),
+	#FLAGS = load("res://thingers/flags.tres"),
+	BRUSH = load("res://thingers/brush.tres"),
 };
 
 var THEMES := {

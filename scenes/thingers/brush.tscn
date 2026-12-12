@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://df7p2lnw4y7h7"]
+
+[ext_resource type="Script" uid="uid://bg4uqmb7qomcp" path="res://scripts/thingers/brush.gd" id="1_hkb57"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_glm8p"]
+
+[node name="brush" type="Node2D" unique_id=713935456]
+script = ExtResource("1_hkb57")
+
+[node name="brush" type="Node2D" parent="." unique_id=26381956]
+visible = false
+position = Vector2(288, 56)
+
+[node name="brush" type="MeshInstance2D" parent="brush" unique_id=1011523188]
+modulate = Color(1, 0.67058825, 0.69803923, 1)
+scale = Vector2(20, 20)
+mesh = SubResource("SphereMesh_glm8p")
+
+[node name="handle" type="MeshInstance2D" parent="brush" unique_id=1711321209]
+modulate = Color(0.8, 0.13600002, 0.26880023, 1)
+z_index = 2
+scale = Vector2(8, 8)
+mesh = SubResource("SphereMesh_glm8p")
+
+[node name="border2" type="MeshInstance2D" parent="brush" unique_id=556387172]
+visible = false
+modulate = Color(0.2509804, 0, 0.105882354, 1)
+z_index = 1
+scale = Vector2(14, 14)
+mesh = SubResource("SphereMesh_glm8p")
+
+[node name="border1" type="MeshInstance2D" parent="brush" unique_id=1857611867]
+visible = false
+modulate = Color(0.2509804, 0, 0.105882354, 1)
+z_index = -1
+scale = Vector2(26, 26)
+mesh = SubResource("SphereMesh_glm8p")

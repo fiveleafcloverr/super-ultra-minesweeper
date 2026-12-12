@@ -38,6 +38,11 @@ func _ready():
 			#board.getnode(pos.x, pos.y).reveal();
 			#queue_free();
 
+func _process(delta):
+	if Engine.is_editor_hint(): return;
+	var board: Board = find_parent("main").get_node("board");
+	global_position = board.getnode(pos.x, pos.y).global_position;
+
 
 func finished(anim_name: StringName) -> void:
 	if anim_name == "paw":

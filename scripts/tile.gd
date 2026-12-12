@@ -8,6 +8,9 @@ var mines: int = 0;
 var flagged: bool = false;
 var ismine: bool = false;
 
+var clicks: int = 0;
+var sus: bool = false;
+
 
 func _ready() -> void:
 	if !Engine.is_editor_hint() or (Engine.is_editor_hint() and get_tree().edited_scene_root != self):
@@ -18,6 +21,10 @@ func _ready() -> void:
 		$mines.frame_coords.y = max(1, Global.GRIDSIZE / 8) - 1;
 		$flag.frame_coords.y  = max(1, Global.GRIDSIZE / 8) - 1;
 		$mine.frame_coords.y  = max(1, Global.GRIDSIZE / 8) - 1;
+		
+		if Global.hasthinger(Global.THINGERS.BRUSH) and randf_range(0, 1) <= 0.1:
+			sus = true;
+			clicks = 2;
 		
 		settheme();
 		
@@ -33,6 +40,7 @@ func _ready() -> void:
 
 func settheme():
 	var alt: bool = (pos.x + pos.y) as int % 2;
+	if sus: alt = !alt;
 	$scale/square.modulate = Global.getcol(Global.theme.cover1) if alt else Global.getcol(Global.theme.cover2);
 	$scale/click.modulate = Global.getcol(Global.theme.cover1) if alt else Global.getcol(Global.theme.cover2);
 	$scale/back.modulate = Global.getcol(Global.theme.back1) if alt else Global.getcol(Global.theme.back2);
@@ -76,6 +84,7 @@ func clicked(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
 				clickthing();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT or event.button_index == MOUSE_BUTTON_MASK_MIDDLE:
+				if Global.hasthinger(Global.THINGERS.FLAGS) and randf_range(0, 1) <= 0.4: return;
 				flag();
 				if board.flags > 0:
 					if !revealed:
@@ -104,6 +113,22 @@ func flag():
 func reveal():
 	# reveal normally
 	if !flagged and !revealed:
+		
+		if clicks > 0:
+			clicks -= 1;
+			var oldmod: Color = $scale.modulate;
+			var oldsqrmod: Color = $scale/square.modulate;
+			$scale/square.modulate = Color.WHITE;
+			$scale.modulate = Color.WHITE;
+			$hitsound.pitch_scale = randf_range(0.8, 1.2);
+			$hitsound.play();
+			$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+			$hitsparkscale/hitspark/animator.play("hit");
+			(find_parent("main").find_child("shake") as Shake).shake(1.5);
+			await get_tree().create_timer(Global.hitlag).timeout;
+			$scale.modulate = oldmod;
+			$scale/square.modulate = oldsqrmod;
+			return;
 		
 		revealed = true;
 		

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://bwcowldjuvy5y"]
+
+[ext_resource type="PackedScene" uid="uid://df7p2lnw4y7h7" path="res://scenes/thingers/brush.tscn" id="1_sw887"]
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_dsadg"]
+
+[resource]
+script = ExtResource("2_dsadg")
+name = "strange tiles"
+desc = "some tiles need to be clicked multiple times"
+scn = ExtResource("1_sw887")
+metadata/_custom_type_script = "uid://c18bonj33ilwx"

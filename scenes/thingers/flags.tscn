@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccrdukbwop55o"]
+
+[ext_resource type="Script" uid="uid://b3kijsfhhxyjy" path="res://scripts/thingers/flags.gd" id="1_pbyk8"]
+
+[node name="flags" type="Node2D" unique_id=666601660]
+script = ExtResource("1_pbyk8")

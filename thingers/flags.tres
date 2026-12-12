@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://cnmfmwlcp3xe2"]
+
+[ext_resource type="PackedScene" uid="uid://ccrdukbwop55o" path="res://scenes/thingers/flags.tscn" id="1_ayk76"]
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_7c5a1"]
+
+[resource]
+script = ExtResource("2_7c5a1")
+name = "faulty flags"
+desc = "60% chance flags wont place when clicked"
+scn = ExtResource("1_ayk76")
+metadata/_custom_type_script = "uid://c18bonj33ilwx"
