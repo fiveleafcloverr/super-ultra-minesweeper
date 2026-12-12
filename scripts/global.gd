@@ -31,6 +31,7 @@ var THINGERS: Dictionary[String, Thinger] = {
 	FISHING = load("res://thingers/fishing.tres"),
 	FLAGS = load("res://thingers/flags.tres"),
 	BRUSH = load("res://thingers/brush.tres"),
+	FLIPPER = load("res://thingers/flipper.tres"),
 };
 
 var THEMES := {

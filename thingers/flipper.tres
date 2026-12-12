@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://6gq4epv2h4e7"]
+
+[ext_resource type="PackedScene" uid="uid://7shbtvrnuo77" path="res://scenes/thingers/flipper.tscn" id="1_0rd7v"]
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_1a4y2"]
+
+[resource]
+script = ExtResource("2_1a4y2")
+name = "flipper"
+desc = "flippererer"
+scn = ExtResource("1_0rd7v")
+metadata/_custom_type_script = "uid://c18bonj33ilwx"

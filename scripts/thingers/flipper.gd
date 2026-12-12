@@ -1,0 +1,52 @@
+@tool
+extends Node2D
+
+
+var flipped: bool = false;
+var oldpos: Vector2 = Vector2(160, 90);
+
+@export var height: float = 24;
+
+
+func _ready() -> void:
+	Global.maxtime *= 1.6;
+	oldpos = get_viewport().get_mouse_position();
+	Global.endround.connect(func():
+		$timer.stop();
+		flipped = false;
+		);
+	Global.nextround.connect(func():
+		$timer.stop();
+		flipped = false;
+		);
+	Global.lose.connect(func():
+		$timer.stop();
+		flipped = false;
+		);
+
+
+func _physics_process(delta: float) -> void:
+	
+	if Global.started and $timer.is_stopped() and !Engine.is_editor_hint():
+		$timer.start();
+	
+	if flipped and !Engine.is_editor_hint():
+		var change: Vector2 = get_viewport().get_mouse_position() - oldpos;
+		get_window().warp_mouse(oldpos + Vector2(-change.x, -change.y));
+	
+	oldpos = get_viewport().get_mouse_position();
+	setbar();
+
+
+func setbar():
+	$bar/bar.modulate = Global.getcol(Global.theme.gimmickmain);
+	$bar/back.modulate = Global.getcol(Global.theme.gimmick3);
+	$bar/back.scale.y = height;
+	$bar/bar.scale.y = ($timer.time_left / $timer.wait_time) * height;
+	if $timer.is_stopped():
+		$bar/bar.scale.y = height;
+
+
+func timeout() -> void:
+	$timer.start();
+	flipped = !flipped;

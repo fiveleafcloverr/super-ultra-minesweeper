@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://7shbtvrnuo77"]
+
+[ext_resource type="Script" uid="uid://d082j2w3sk42d" path="res://scripts/thingers/flipper.gd" id="1_0ivha"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+center_offset = Vector3(0, -0.5, 0)
+
+[node name="flipper" type="Node2D" unique_id=1721405381]
+script = ExtResource("1_0ivha")
+height = 48.0
+
+[node name="timer" type="Timer" parent="." unique_id=823359547]
+wait_time = 15.0
+one_shot = true
+
+[node name="bar" type="Node2D" parent="." unique_id=178447482]
+position = Vector2(312, 48)
+rotation = 4.712389
+
+[node name="bar" type="MeshInstance2D" parent="bar" unique_id=960770344]
+modulate = Color(1, 0.67058825, 0.69803923, 1)
+scale = Vector2(4, 48)
+mesh = SubResource("QuadMesh_bhunq")
+metadata/_edit_lock_ = true
+
+[node name="back" type="MeshInstance2D" parent="bar" unique_id=1690028560]
+modulate = Color(1, 0.39999998, 0.52000016, 1)
+z_index = -1
+scale = Vector2(4, 48)
+mesh = SubResource("QuadMesh_bhunq")
+metadata/_edit_lock_ = true
+
+[connection signal="timeout" from="timer" to="." method="timeout"]
