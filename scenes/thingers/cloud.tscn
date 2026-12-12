@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b44vhyvqepxya"]
+
+[ext_resource type="Script" uid="uid://dsqns5u6voupn" path="res://scripts/thingers/cloud.gd" id="1_muvx8"]
+
+[node name="cloud" type="Node2D" unique_id=41068119]
+script = ExtResource("1_muvx8")
+
+[node name="rain" type="Node2D" parent="." unique_id=1751670878]
+z_index = 4096

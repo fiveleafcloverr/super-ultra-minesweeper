@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Thinger" format=3 uid="uid://buv0rkv5wt56s"]
+
+[ext_resource type="PackedScene" uid="uid://b44vhyvqepxya" path="res://scenes/thingers/cloud.tscn" id="1_ik7m1"]
+[ext_resource type="Script" uid="uid://c18bonj33ilwx" path="res://scripts/thinger.gd" id="2_0fc4m"]
+
+[resource]
+script = ExtResource("2_0fc4m")
+name = "cloud"
+desc = "evil cloud that takes away time if you touch it"
+scn = ExtResource("1_ik7m1")
+metadata/_custom_type_script = "uid://c18bonj33ilwx"
