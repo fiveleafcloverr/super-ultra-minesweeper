@@ -5,8 +5,9 @@
 
 [resource]
 script = ExtResource("1_x20lx")
-name = "me (the dev)"
-desc = "i too am in this episode
-im gonna start poking stuff if you dont feed me"
+name = "clover (dev)"
+desc = "i sit in the corner of the screen and i guess watch you play. if you dont give me headpats regularly im gonna start poking the board. yeah im in the game i thought it would be funny
+
+- 1.3X time"
 scn = ExtResource("1_4vnky")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

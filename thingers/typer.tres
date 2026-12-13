@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("2_dayr0")
-name = "typer"
-desc = "like monkeytype lwk"
+name = "typewriter"
+desc = "a typing minigame will occasionally appear at the bottom of your screen, blocking input from the board. type out the message shown to make it go away. typing a letter grants a bit of time
+
+- 1.6X time"
 scn = ExtResource("1_p6tew")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

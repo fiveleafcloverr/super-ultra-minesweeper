@@ -1,6 +1,11 @@
 extends Node2D
 
 
+var hitsparkscn: PackedScene = preload("");
+
+
+func blowup():
+	pass;
 
 
 func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:

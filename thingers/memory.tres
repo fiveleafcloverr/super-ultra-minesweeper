@@ -4,6 +4,9 @@
 
 [resource]
 script = ExtResource("2_xldvk")
-name = "memory tiles"
-desc = "numbers slowly fade away and you gotta hover your mouse over them to make them appear again"
+name = "ghost tiles"
+desc = "numbers on tiles slowly fade away over time. hover over them to make them reappear
+
+- 1.1X time
+"
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("2_rstfh")
-name = "incrementer"
-desc = "+1"
+name = "plus one"
+desc = "every number tile is off by one mine
+
+- 1.3X time"
 scn = ExtResource("1_2tjgv")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

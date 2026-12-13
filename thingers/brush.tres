@@ -5,7 +5,10 @@
 
 [resource]
 script = ExtResource("2_dsadg")
-name = "strange tiles"
-desc = "some tiles need to be clicked multiple times"
+name = "weird tiles"
+desc = "some tiles look kinda weird and have to be clicked on multiple times to reveal them
+
+- 1.1X time
+"
 scn = ExtResource("1_sw887")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

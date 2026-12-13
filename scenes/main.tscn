@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://8bviql02fcwi" path="res://scripts/bg.gd" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://cd1oyedl1nw0g" path="res://sounds/muffled breakcore.wav" id="6_tipki"]
 [ext_resource type="PackedScene" uid="uid://kgvrrxm2yl1n" path="res://scenes/sidebar.tscn" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://d1owwlmq7fay" path="res://sounds/hooray.wav" id="7_tipki"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -50,3 +51,7 @@ z_index = 200
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=196263027]
 stream = ExtResource("6_tipki")
 volume_db = -30.0
+
+[node name="hooray" type="AudioStreamPlayer" parent="." unique_id=1811738330]
+stream = ExtResource("7_tipki")
+volume_db = -4.0

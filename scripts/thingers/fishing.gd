@@ -24,7 +24,7 @@ func _ready() -> void:
 	settheme();
 	setbar();
 	#fishing = true;
-	Global.maxtime *= 1.3;
+	Global.maxtime *= 1.4;
 	time = maxtime;
 	fishamount = 0;
 	#startfish();

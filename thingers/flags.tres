@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("2_7c5a1")
-name = "faulty flags"
-desc = "60% chance flags wont place when clicked"
+name = "trick flags"
+desc = "whenever you try to place a flag, there is a 30% chance it will fail
+
+- 1.2X time"
 scn = ExtResource("1_ayk76")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

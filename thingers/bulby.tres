@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("1_xdnfl")
 name = "bulby"
-desc = "plays another game of minesweeper (poorly)"
+desc = "spawns window popups from time to time. click the X to make them go away. or click on them to see what theyre advertising maybe its pretty cool
+
+- 1.1X time"
 scn = ExtResource("1_m40uw")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

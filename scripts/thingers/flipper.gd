@@ -11,7 +11,7 @@ var stime: float = 0;
 
 
 func _ready() -> void:
-	Global.maxtime *= 1.3;
+	Global.maxtime *= 1.2;
 	oldpos = get_viewport().get_mouse_position();
 	Global.endround.connect(func():
 		$timer.stop();

@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("2_1a4y2")
 name = "flipper"
-desc = "flippererer"
+desc = "every 20 seconds, mouse input will be reversed for 5 seconds
+
+- 1.2X time"
 scn = ExtResource("1_0rd7v")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

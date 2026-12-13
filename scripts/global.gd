@@ -6,7 +6,7 @@ var GRIDSIZE: int = 12;
 var lost: bool = true;
 var maxtime: int = 600;
 var timegain: int = 30;
-var round: int = 1;
+var round: int = 11;
 var hitlag: float = 0.07;
 var started: bool = false;
 var borderw: float = 6;
@@ -15,6 +15,7 @@ var mlock: bool = false;
 signal nextround;
 signal endround;
 signal lose;
+signal hooray;
 
 enum TILETYPES {
 	EMPTY,
@@ -62,10 +63,21 @@ func win():
 	#var menu: Menu = get_parent().get_child(1).find_child("menu");
 	#menu.visible = true;
 	#menu.reroll();
-	round += 1;
-	started = false;
-	await get_tree().create_timer(0.5).timeout;
-	endround.emit();
+	if round == 11:
+		started = false;
+		endround.emit();
+		Engine.time_scale = 0.05;
+		get_node("/root/main/evils").process_mode = Node.PROCESS_MODE_DISABLED;
+		playsound(get_node("/root/main/hooray"), 0);
+		await get_tree().create_timer(0.1).timeout;
+		Engine.time_scale = 1;
+		RenderingServer.viewport_set_clear_mode(get_viewport().get_viewport_rid(), RenderingServer.VIEWPORT_CLEAR_NEVER);
+		get_node("/root/main/bg").visible = false;
+	else:
+		round += 1;
+		started = false;
+		await get_tree().create_timer(0.5).timeout;
+		endround.emit();
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

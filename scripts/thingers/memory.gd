@@ -3,4 +3,4 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.maxtime *= 1.15;
+	Global.maxtime *= 1.1;

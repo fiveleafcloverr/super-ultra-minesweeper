@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("2_glful")
 name = "fishing rod"
-desc = "fish"
+desc = "a fish will occasionally appear and swim under the board. reel it in quick or your timer will start to decrease faster.  when catching a fish, the fish will reveal whatever tile its currently under
+
+- 1.4X  times"
 scn = ExtResource("1_mg3oy")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("1_ixhld")
-name = "dual board"
-desc = "adds a second board yeah you gotta do 2 of them now"
+name = "board 2"
+desc = "there are now 2 boards back to back, each with their own timer. press shift to flip the board over
+
+- 1.8X time"
 scn = ExtResource("1_i7crl")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

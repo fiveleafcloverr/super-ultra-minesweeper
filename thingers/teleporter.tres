@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("2_xc23e")
 name = "teleporter"
-desc = "teleports the cursor to a random position every so often"
+desc = "occasionally teleports the mouse cursor to a random position on the screen"
 scn = ExtResource("1_yxm5c")
 metadata/_custom_type_script = "uid://c18bonj33ilwx"

@@ -94,6 +94,8 @@ stream = ExtResource("5_nl1gb")
 [node name="reset" type="AudioStreamPlayer" parent="sweeper" unique_id=220822946]
 stream = ExtResource("6_72vlf")
 
+[node name="kabloo" type="Node2D" parent="sweeper" unique_id=1949867281]
+
 [node name="gp" type="Control" parent="." unique_id=1217972364]
 layout_mode = 3
 anchors_preset = 0
@@ -302,7 +304,7 @@ autowrap_mode = 2
 [node name="endsfx" type="AudioStreamPlayer" parent="." unique_id=2125196659]
 stream = ExtResource("9_lueqk")
 volume_db = -3.888
-pitch_scale = 0.9531833
+pitch_scale = 1.001054
 
 [node name="clicksfx" type="AudioStreamPlayer" parent="." unique_id=1022683356]
 stream = ExtResource("12_72vlf")
