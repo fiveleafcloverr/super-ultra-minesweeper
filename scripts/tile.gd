@@ -89,8 +89,9 @@ func clicked(event: InputEvent) -> void:
 				if Global.hasthinger(Global.THINGERS.FLAGS) and randf_range(0, 1) <= 0.3:
 					Global.playsound($failsfx);
 					return;
+				var oldf = board.flags;
 				flag();
-				if board.flags > 0:
+				if oldf > 0 or board.flags > 0:
 					if !revealed:
 						flagfx();
 			

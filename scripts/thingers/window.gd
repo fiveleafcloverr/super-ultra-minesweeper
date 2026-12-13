@@ -5,13 +5,21 @@ extends Node2D
 func _ready() -> void:
 	settheme();
 	$animator.play("open");
+	Global.playsound($spawn, 0.1);
 	Global.endround.connect(func():
 		$animator.stop();
 		$animator.play("close");
+		Global.playsound($closesfx2, 0.1);
 		);
 	Global.lose.connect(func():
 		$animator.stop();
 		$animator.play("close");
+		Global.playsound($closesfx2, 0.1);
+		);
+	Global.nextround.connect(func():
+		$animator.stop();
+		$animator.play("close");
+		Global.playsound($closesfx2, 0.1);
 		);
 
 
@@ -29,6 +37,7 @@ func open() -> void:
 
 func close() -> void:
 	$animator.play("close");
+	Global.playsound($closesfx, 0.1);
 
 
 func finished(anim_name: StringName) -> void:

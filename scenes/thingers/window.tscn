@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://3ab4hhmulkgu" path="res://sprites/window.png" id="2_1oyfo"]
 [ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="3_f88il"]
 [ext_resource type="Texture2D" uid="uid://dfwo1xdludnn" path="res://sprites/bulbyblack.png" id="4_ychud"]
+[ext_resource type="AudioStream" uid="uid://cupbvxdriyxi4" path="res://sounds/bulbyspawn2.wav" id="5_athd5"]
+[ext_resource type="AudioStream" uid="uid://b72feagagrrw" path="res://sounds/bulbyclose2.wav" id="6_t3v2q"]
+[ext_resource type="AudioStream" uid="uid://6n2k4dk7t6gp" path="res://sounds/bulbyclose3.wav" id="7_khf8a"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_glm8p"]
 
@@ -253,6 +256,15 @@ z_index = 1
 position = Vector2(-27, 2)
 sprite_frames = SubResource("SpriteFrames_glm8p")
 autoplay = "default"
+
+[node name="spawn" type="AudioStreamPlayer" parent="." unique_id=1149526139]
+stream = ExtResource("5_athd5")
+
+[node name="closesfx" type="AudioStreamPlayer" parent="." unique_id=446773426]
+stream = ExtResource("6_t3v2q")
+
+[node name="closesfx2" type="AudioStreamPlayer" parent="." unique_id=1185252172]
+stream = ExtResource("7_khf8a")
 
 [connection signal="pressed" from="open" to="." method="open"]
 [connection signal="pressed" from="closebutton" to="." method="close"]
