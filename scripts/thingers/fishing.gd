@@ -8,12 +8,12 @@ extends Node2D
 
 var dragging: bool = false;
 
-var maxtime: float = 360;
+var maxtime: float = 420;
 var time: float = 0;
 var stime: float = 0;
 
 var fishing: bool = false;
-var maxfish: float = 45;
+var maxfish: float = 30;
 var fishamount: float = maxfish;
 @export var circrad: float = 0;
 var fishx: float = 0;
@@ -24,7 +24,7 @@ func _ready() -> void:
 	settheme();
 	setbar();
 	#fishing = true;
-	Global.maxtime *= 1.4;
+	Global.maxtime *= 1.3;
 	time = maxtime;
 	fishamount = 0;
 	#startfish();
@@ -186,7 +186,7 @@ func _draw():
 
 
 func timeout() -> void:
-	$cooldown.wait_time = randf_range(8.2, 14.2);
+	$cooldown.wait_time = randf_range(9.6, 16.4);
 	if !Global.lost and Global.started:
 		startfish();
 	else:

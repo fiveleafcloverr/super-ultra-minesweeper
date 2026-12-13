@@ -11,7 +11,7 @@ var stime: float = 0;
 
 
 func _ready() -> void:
-	Global.maxtime *= 1.6;
+	Global.maxtime *= 1.3;
 	oldpos = get_viewport().get_mouse_position();
 	Global.endround.connect(func():
 		$timer.stop();
@@ -69,5 +69,5 @@ func timeout() -> void:
 		if flipped:
 			$timer.wait_time = 5;
 		else:
-			$timer.wait_time = 15;
+			$timer.wait_time = 20;
 		$timer.start();

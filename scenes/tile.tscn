@@ -308,6 +308,7 @@ volume_db = -10.0
 
 [node name="failsfx" type="AudioStreamPlayer" parent="." unique_id=1754172136]
 stream = ExtResource("8_284l3")
+volume_db = -2.0
 
 [connection signal="gui_input" from="scale/button" to="." method="clicked"]
 [connection signal="mouse_entered" from="scale/button" to="." method="enter"]

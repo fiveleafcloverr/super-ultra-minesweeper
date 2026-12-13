@@ -57,7 +57,7 @@ func _process(delta):
 			if $scale/hover.visible:
 				$mines.modulate.a = 1;
 			else:
-				$mines.modulate.a = max(0, $mines.modulate.a - 0.004);
+				$mines.modulate.a = max(0, $mines.modulate.a - 0.0016);
 
 
 func calcneighbours():

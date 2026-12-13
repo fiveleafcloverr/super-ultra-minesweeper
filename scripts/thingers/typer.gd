@@ -18,7 +18,7 @@ var isup: bool = false;
 
 
 func _ready():
-	Global.maxtime *= 1.8;
+	Global.maxtime *= 1.6;
 	settheme();
 	Global.endround.connect(func():
 		down();
@@ -78,7 +78,7 @@ func typeletter():
 	offset += 1;
 	if !Engine.is_editor_hint():
 		var timer: MineTimer = find_parent("main").get_node("board").timer;
-		timer.time = min(Global.maxtime, timer.time + 8);
+		timer.time = min(Global.maxtime, timer.time + 5);
 	if offset >= strings[text].length():
 		down();
 

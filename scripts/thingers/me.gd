@@ -14,7 +14,7 @@ var display: float = 200;
 
 
 func _ready():
-	Global.maxtime *= 1.2;
+	Global.maxtime *= 1.3;
 	Global.endround.connect(func():
 		happiness = 200;
 		);
@@ -26,7 +26,7 @@ func _ready():
 func _process(delta: float) -> void:
 	petting -= 60 * delta;
 	if !Global.lost and Global.started:
-		happiness = max(0, happiness - 0.1 * 60 * delta);
+		happiness = max(0, happiness - 0.07 * 60 * delta);
 		cooldown -= 60 * delta;
 		if inarea and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			var change: float = (get_viewport().get_mouse_position() - oldpos).length();
@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 				petting = 20;
 		if randf_range(0, happiness) <= 0.3 and cooldown <= 0 and happiness <= 120:
 			$paws.add_child(pawscn.instantiate());
-			cooldown = 40;
+			cooldown = 80;
 	display += (happiness - display) / 35;
 	$colon3/bar.scale.x = (min(happiness, display) / 200) * 48;
 	$colon3/back.scale.x = (max(happiness, display) / 200) * 48;

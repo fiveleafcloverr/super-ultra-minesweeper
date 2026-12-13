@@ -29,7 +29,12 @@ func _ready() -> void:
 	timer2.board = myboard;
 	myboard.timer = timer2;
 	
-	Global.maxtime *= 1.9;
+	Global.maxtime *= 1.8;
+	
+	Global.nextround.connect(func():
+		myboard.won = false;
+		mainboard.won = false;
+		);
 	
 
 func _process(delta):
@@ -50,7 +55,8 @@ func _process(delta):
 		await get_tree().create_timer(time / 2).timeout;
 		swapboards();
 	
-	if myboard.won and mainboard.won and !Global.lost:
+	if myboard.won and mainboard.won and !Global.lost and Global.started:
+		Global.playsound(myboard.find_child("win"), 0);
 		Global.win();
 		
 
