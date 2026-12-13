@@ -47,10 +47,19 @@ func clicked(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and !board.blowingup and Global.started:
 			if event.is_released():
+				$face.modulate = Color.GRAY;
 				Global.started = false;
 				Global.lost = false;
 				Global.nextround.emit();
 				Global.playsound($reset);
 				(find_parent("main").get_node("shake") as Shake).shake(2);
 			else:
+				$face.modulate = Color.WEB_GRAY;
 				Global.playsound($tap);
+
+
+func enter() -> void:
+	$face.modulate = Color.GRAY;
+
+func exit() -> void:
+	$face.modulate = Color.WHITE;

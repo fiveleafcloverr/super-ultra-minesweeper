@@ -239,4 +239,4 @@ libraries/ = SubResource("AnimationLibrary_jy7pm")
 
 [node name="typesfx" type="AudioStreamPlayer" parent="." unique_id=1140316332]
 stream = ExtResource("3_c5pq1")
-volume_db = -4.0
+volume_db = -6.0

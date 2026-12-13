@@ -394,3 +394,5 @@ pitch_scale = 1.061207
 stream = ExtResource("12_72vlf")
 
 [connection signal="input_event" from="sweeper/click" to="sweeper" method="clicked"]
+[connection signal="mouse_entered" from="sweeper/click" to="sweeper" method="enter"]
+[connection signal="mouse_exited" from="sweeper/click" to="sweeper" method="exit"]

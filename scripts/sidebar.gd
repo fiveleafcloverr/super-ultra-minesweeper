@@ -32,7 +32,7 @@ func _ready() -> void:
 	#startshop();
 	
 	$pause/thingers/resume/name.text = "resume";
-	$pause/thingers/restart/name.text = "restart";
+	$pause/thingers/restart/name.text = "menu";
 	$pause/thingers/quit/name.text = "quit";
 	
 	$mm/thingers/new/name.text = "new run";

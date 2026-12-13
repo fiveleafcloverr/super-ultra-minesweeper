@@ -28,7 +28,7 @@ func clicked():
 	Global.thingerpool.erase(thinger);
 	Global.thingersihave.append(thinger);
 	
-	Global.playsound($selectsfx, 0);
+	Global.playsound($selectsfx, 0.05);
 	$flash.visible = true;
 	(find_parent("main").get_node("shake") as Shake).shake(2);
 	await get_tree().create_timer(Global.hitlag).timeout;

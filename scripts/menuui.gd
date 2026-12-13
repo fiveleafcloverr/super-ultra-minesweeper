@@ -22,7 +22,7 @@ func clicked():
 	Global.lost = false;
 	#var board: Board = find_parent("main").get_node("board");
 	
-	Global.playsound($selectsfx, 0);
+	Global.playsound($selectsfx, 0.05);
 	$flash.visible = true;
 	#if find_parent("main").get_node("shake") != null:
 	(find_parent("main").get_node("shake") as Shake).shake(2);
