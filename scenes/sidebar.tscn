@@ -5,9 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://7026yswa7mm" path="res://sprites/counter.png" id="3_26ftg"]
 [ext_resource type="Texture2D" uid="uid://b2asjb142bekj" path="res://sprites/counter2.png" id="4_nexdq"]
 [ext_resource type="Script" uid="uid://rg6bm7ct8dud" path="res://scripts/sweeper.gd" id="5_l54f8"]
+[ext_resource type="AudioStream" uid="uid://t6735qmqb60e" path="res://sounds/tap.wav" id="5_nl1gb"]
 [ext_resource type="Texture2D" uid="uid://dxt1arv50oxtt" path="res://sprites/sweeper.png" id="5_pu38c"]
+[ext_resource type="AudioStream" uid="uid://b1t6syyofw1hl" path="res://sounds/reset.wav" id="6_72vlf"]
 [ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thingerui.tscn" id="7_s0ffo"]
 [ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="8_hdh5q"]
+[ext_resource type="AudioStream" uid="uid://diflqtp6o67i1" path="res://sounds/endslide3.wav" id="9_lueqk"]
+[ext_resource type="AudioStream" uid="uid://be75kxnxtfgjy" path="res://sounds/click.wav" id="12_72vlf"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -84,10 +88,16 @@ mesh = SubResource("SphereMesh_glm8p")
 [node name="circle" type="CollisionShape2D" parent="sweeper/click" unique_id=1138427942]
 shape = SubResource("CircleShape2D_glm8p")
 
+[node name="tap" type="AudioStreamPlayer" parent="sweeper" unique_id=675374724]
+stream = ExtResource("5_nl1gb")
+
+[node name="reset" type="AudioStreamPlayer" parent="sweeper" unique_id=220822946]
+stream = ExtResource("6_72vlf")
+
 [node name="gp" type="Control" parent="." unique_id=1217972364]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 80.0
+offset_left = -80.0
 offset_bottom = 180.0
 mouse_filter = 2
 
@@ -225,7 +235,7 @@ hframes = 10
 z_index = 10
 layout_mode = 3
 anchors_preset = 0
-offset_left = -80.0
+offset_right = 80.0
 offset_bottom = 180.0
 mouse_filter = 2
 
@@ -250,9 +260,9 @@ layout_mode = 2
 [node name="info" type="Control" parent="." unique_id=1502947701]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 360.0
+offset_left = 140.0
 offset_top = 34.0
-offset_right = 520.00006
+offset_right = 300.00003
 offset_bottom = 154.0
 
 [node name="back" type="MeshInstance2D" parent="info" unique_id=1524656871]
@@ -288,5 +298,13 @@ offset_right = 176.0
 offset_bottom = 113.0
 label_settings = SubResource("LabelSettings_glm8p")
 autowrap_mode = 2
+
+[node name="endsfx" type="AudioStreamPlayer" parent="." unique_id=2125196659]
+stream = ExtResource("9_lueqk")
+volume_db = -3.888
+pitch_scale = 0.9531833
+
+[node name="clicksfx" type="AudioStreamPlayer" parent="." unique_id=1022683356]
+stream = ExtResource("12_72vlf")
 
 [connection signal="input_event" from="sweeper/click" to="sweeper" method="clicked"]

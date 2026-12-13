@@ -36,7 +36,12 @@ func _process(delta):
 	
 	if Input.is_action_just_pressed("boardflip") and (!tween or !tween.is_running()) and !Global.lost:
 		
+		if Global.hasthinger(Global.THINGERS.TYPER):
+			var typer: Typer = find_parent("main").get_node("evils/typer");
+			if typer.isup: return;
+		
 		flipped = -flipped;
+		Global.playsound($swapsfx);
 		var time: float = 0.3;
 		if tween: tween.kill();
 		tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO);

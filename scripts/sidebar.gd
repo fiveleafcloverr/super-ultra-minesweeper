@@ -25,6 +25,8 @@ func _ready() -> void:
 		);
 	
 	Global.nextround.connect(func():
+		#if menu == MENU.THINGER:
+			#Global.playsound($endsfx, 0.2);
 		menu = MENU.GP;
 		swapmenu($pick, $gp);
 		tween.parallel().tween_property($info, "position", Vector2(360, 34), 1.2);
@@ -39,6 +41,7 @@ func startshop():
 	menu = MENU.THINGER;
 	swapmenu($gp, $pick);
 	tween.parallel().tween_property($info, "position", Vector2(140, 34), 0.6);
+	Global.playsound($endsfx, 0.2);
 	#if mentween: mentween.kill();
 	#mentween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT);
 	#mentween.tween_interval(0.4);
@@ -81,6 +84,8 @@ func setnum():
 	$"gp/time/front/2".frame = seconds as int % 10;
 	$"gp/time/front/1".visible = seconds >= 10;
 	$"gp/time/front/1".frame = floor(seconds / 10 as int) % 10;
+	#if $"gp/time/front/3".frame == 0 and !$clicksfx.playing:
+		#Global.playsound($clicksfx);
 
 
 func settheme():

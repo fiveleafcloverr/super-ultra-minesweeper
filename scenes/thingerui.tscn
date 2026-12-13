@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b0bgo017pgito" path="res://scripts/thingerui.gd" id="1_tgblm"]
 [ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="2_tq03j"]
+[ext_resource type="AudioStream" uid="uid://0mjbuemw2g05" path="res://sounds/hover.wav" id="3_vp4jt"]
+[ext_resource type="AudioStream" uid="uid://btu5hulimg4kx" path="res://sounds/select.wav" id="4_rfi4y"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tq03j"]
 
@@ -18,6 +20,9 @@ font = ExtResource("2_tq03j")
 font_size = 8
 
 [sub_resource type="QuadMesh" id="QuadMesh_tq03j"]
+center_offset = Vector3(0.5, 0.5, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 center_offset = Vector3(0.5, 0.5, 0)
 
 [node name="thinger" type="Button" unique_id=684836950]
@@ -54,6 +59,19 @@ label_settings = SubResource("LabelSettings_tefeu")
 position = Vector2(4, 11)
 scale = Vector2(1e-05, 1)
 mesh = SubResource("QuadMesh_tq03j")
+
+[node name="hoversfx" type="AudioStreamPlayer" parent="." unique_id=1465525948]
+stream = ExtResource("3_vp4jt")
+volume_db = 2.0
+
+[node name="selectsfx" type="AudioStreamPlayer" parent="." unique_id=775598545]
+stream = ExtResource("4_rfi4y")
+volume_db = 1.0
+
+[node name="flash" type="MeshInstance2D" parent="." unique_id=202193810]
+visible = false
+scale = Vector2(72, 16)
+mesh = SubResource("QuadMesh_bhunq")
 
 [connection signal="button_down" from="." to="." method="clicked"]
 [connection signal="mouse_entered" from="." to="." method="mouseenter"]

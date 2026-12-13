@@ -1,5 +1,5 @@
 @tool
-extends Node2D
+class_name Typer extends Node2D
 
 
 @export var length: int = 8;
@@ -14,6 +14,7 @@ var letterscn: PackedScene = preload("res://scenes/thingers/letter.tscn");
 
 
 var tween: Tween;
+var isup: bool = false;
 
 
 func _ready():
@@ -37,7 +38,9 @@ func down():
 	Global.mlock = false;
 	tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);
 	tween.tween_property(self, "position", Vector2(200, 200), 0.6);
+	Global.playsound($slide);
 	$cooldown.start();
+	isup = false;
 
 
 func up():
@@ -46,6 +49,8 @@ func up():
 	Global.mlock = true;
 	tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);
 	tween.tween_property(self, "position", Vector2(200, 164), 0.6);
+	Global.playsound($slide);
+	isup = true;
 	starttext();
 
 

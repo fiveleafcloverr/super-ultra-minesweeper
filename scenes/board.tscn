@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmij0jyqiqcnr"]
 
 [ext_resource type="Script" uid="uid://ccjaheqnfp5ur" path="res://scripts/board.gd" id="1_bw3vb"]
+[ext_resource type="AudioStream" uid="uid://yw3wqmt7vcmj" path="res://sounds/win.wav" id="2_tx6nw"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -10,6 +11,10 @@ script = ExtResource("1_bw3vb")
 [node name="tiles" type="Node2D" parent="." unique_id=335249177]
 
 [node name="border" type="MeshInstance2D" parent="." unique_id=1863108578]
-modulate = Color(0.25, 0, 0.10416663, 1)
+modulate = Color(0.2509804, 0, 0.105882354, 1)
 z_index = -500
 mesh = SubResource("QuadMesh_bhunq")
+
+[node name="win" type="AudioStreamPlayer" parent="." unique_id=466089038]
+stream = ExtResource("2_tx6nw")
+volume_db = 4.0

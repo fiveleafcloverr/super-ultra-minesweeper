@@ -53,5 +53,9 @@ func setbar():
 
 func timeout() -> void:
 	if !Global.lost:
-		$timer.start();
 		flipped = !flipped;
+		if flipped:
+			$timer.wait_time = 5;
+		else:
+			$timer.wait_time = 15;
+		$timer.start();

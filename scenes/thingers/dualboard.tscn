@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmsqqfttqq10y"]
 
 [ext_resource type="Script" uid="uid://lnd1nvpxsfll" path="res://scripts/thingers/dualboard.gd" id="1_ysoqy"]
+[ext_resource type="AudioStream" uid="uid://cqmb8u2agxv7o" path="res://sounds/boardswap.wav" id="2_sfqm6"]
 
 [node name="dualboard" type="Node2D" unique_id=1029891793]
 z_index = -100
@@ -14,3 +15,7 @@ offset_left = -15.0
 offset_top = -10.0
 offset_right = 649.0
 offset_bottom = 368.0
+
+[node name="swapsfx" type="AudioStreamPlayer" parent="." unique_id=1718500163]
+stream = ExtResource("2_sfqm6")
+volume_db = -1.825

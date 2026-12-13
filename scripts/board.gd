@@ -146,6 +146,7 @@ func checkwin():
 	
 	if won:
 		if !Global.hasthinger(Global.THINGERS.DUALBOARD):
+			Global.playsound($win, 0);
 			Global.win();
 
 

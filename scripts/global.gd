@@ -52,8 +52,8 @@ func hasthinger(thinger: Thinger):
 	return thingersihave.has(thinger);
 
 
-func playsound(snd: AudioStreamPlayer):
-	snd.pitch_scale = randf_range(0.8, 1.2);
+func playsound(snd: AudioStreamPlayer, range: float = 0.4, offset: float = 1):
+	snd.pitch_scale = randf_range(offset - range / 2, offset + range / 2);
 	snd.play();
 
 

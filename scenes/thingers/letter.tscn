@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="1_nju1r"]
 [ext_resource type="Script" uid="uid://dryygffpfxdkb" path="res://scripts/thingers/letter.gd" id="2_6kn4s"]
+[ext_resource type="AudioStream" uid="uid://c12qbuyk32cp4" path="res://sounds/type.wav" id="3_c5pq1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_glm8p"]
 font = ExtResource("1_nju1r")
@@ -235,3 +236,7 @@ mesh = SubResource("QuadMesh_bhunq")
 
 [node name="animator" type="AnimationPlayer" parent="hitsparkscale/hitspark" unique_id=1663542681]
 libraries/ = SubResource("AnimationLibrary_jy7pm")
+
+[node name="typesfx" type="AudioStreamPlayer" parent="." unique_id=1140316332]
+stream = ExtResource("3_c5pq1")
+volume_db = -4.0

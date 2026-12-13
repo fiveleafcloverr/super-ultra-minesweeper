@@ -19,6 +19,7 @@ func _ready():
 
 func clicked():
 	
+	#if !Global.lost: return;
 	#find_parent("menu").visible = false;
 	Global.lost = false;
 	#var board: Board = find_parent("main").get_node("board");
@@ -26,6 +27,13 @@ func clicked():
 		find_parent("main").get_node("evils").add_child(thinger.scn.instantiate());
 	Global.thingerpool.erase(thinger);
 	Global.thingersihave.append(thinger);
+	
+	Global.playsound($selectsfx, 0);
+	$flash.visible = true;
+	(find_parent("main").get_node("shake") as Shake).shake(2);
+	await get_tree().create_timer(Global.hitlag).timeout;
+	$flash.visible = false;
+	
 	Global.nextround.emit();
 	
 
@@ -38,6 +46,7 @@ func mouseenter() -> void:
 	#(find_parent("menu").find_child("desc") as Label).text = thinger.desc;
 	nameplate.text = thinger.name;
 	descplate.text = thinger.desc;
+	Global.playsound($hoversfx, 0.3);
 
 func mouseexit() -> void:
 	if tween:

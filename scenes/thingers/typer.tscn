@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpu12ximqqrcv"]
 
 [ext_resource type="Script" uid="uid://b82f3u61bb482" path="res://scripts/thingers/typer.gd" id="1_e8v23"]
+[ext_resource type="AudioStream" uid="uid://21p84hcc1fh3" path="res://sounds/typeslide2.wav" id="2_mc664"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_glm8p"]
 
@@ -9,7 +10,7 @@ position = Vector2(200, 200)
 script = ExtResource("1_e8v23")
 length = 12
 lscale = 10
-strings = Array[String](["i made the o and 0 look identical", "i made the 0 and o look identical", "1234567987653421", "do you like my game are you having fun", "am i annoying you yet is this annoying", "oh thats... thats gore. thats gore of my comfort tile.", ":3 :3 :3 :3 :3 :3 :3 :3", "sigh hurry it up pal im getting bored", "i was crazy once. they locked me in a rubber. a rat rubber. a rat rubber with rooms. and rooms make me crazy!", "my friend and i put each others ocs in our games", "its kinda pord outside today huh", "smiley waz here :)", "according to all known laws of aviation, there is no way a bee should be able to fly.", "im running out of ideas for these help", "go check out purple checker's game!", "hewwo, pwincess. i hope this man isn't... bothewing you."])
+strings = Array[String](["i made the o and 0 look identical", "i made the 0 and o look identical", "1234567987653421", "do you like my game are you having fun", "am i annoying you yet is this annoying", "oh thats... thats gore. thats gore of my comfort tile.", ":3 :3 :3 :3 :3 :3 :3 :3", "sigh hurry it up pal im getting bored", "i was crazy once. they locked me in a room.", "my friend and i put each others ocs in our games", "its kinda pord outside today huh", "smiley waz here :)", "im running out of ideas for these help", "go check out purple checker's game!", "hewwo, pwincess. i hope this man isn't... bothewing you."])
 
 [node name="letters" type="Node2D" parent="." unique_id=1670924142]
 position = Vector2(-55, 0)
@@ -26,5 +27,8 @@ mesh = SubResource("QuadMesh_glm8p")
 wait_time = 10.0
 one_shot = true
 autostart = true
+
+[node name="slide" type="AudioStreamPlayer" parent="." unique_id=508331216]
+stream = ExtResource("2_mc664")
 
 [connection signal="timeout" from="cooldown" to="." method="timeout"]

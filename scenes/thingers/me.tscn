@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://clgdvoua0xj1o" path="res://scripts/thingers/me.gd" id="1_gaxov"]
 [ext_resource type="Texture2D" uid="uid://vmcltjuqt44q" path="res://sprites/me.png" id="2_h08o0"]
+[ext_resource type="AudioStream" uid="uid://b827iqwicid5q" path="res://sounds/pat.wav" id="3_ov15t"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 
@@ -119,6 +120,10 @@ shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="paws" type="Node2D" parent="." unique_id=378202509]
 z_index = 15
+
+[node name="petsfx" type="AudioStreamPlayer" parent="." unique_id=62461707]
+stream = ExtResource("3_ov15t")
+volume_db = -3.0
 
 [connection signal="input_event" from="colon3/pat" to="." method="click"]
 [connection signal="mouse_entered" from="colon3/pat" to="." method="enter"]

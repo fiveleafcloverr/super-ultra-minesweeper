@@ -32,6 +32,8 @@ func _process(delta: float) -> void:
 			var change: float = (get_viewport().get_mouse_position() - oldpos).length();
 			happiness = min(200, happiness + change * 0.4);
 			if change > 0:
+				if !$petsfx.playing:
+					Global.playsound($petsfx, 0.2, 1);
 				$colon3/me.play("joy!!");
 				petting = 20;
 		if randf_range(0, happiness) <= 0.3 and cooldown <= 0 and happiness <= 120:
