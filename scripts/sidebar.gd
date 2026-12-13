@@ -9,7 +9,8 @@ enum MENU {
 	GP,
 	THINGER,
 	PAUSE,
-	MAIN
+	MAIN,
+	WIN
 };
 var menu: MENU = MENU.MAIN;
 
@@ -36,6 +37,9 @@ func _ready() -> void:
 	
 	$mm/thingers/new/name.text = "new run";
 	$mm/thingers/quit/name.text = "quit";
+	
+	$winmen/thingers/new/name.text = "menu";
+	$winmen/thingers/quit/name.text = "quit";
 	
 	
 	$pause/thingers/resume.click.connect(func():
@@ -73,6 +77,23 @@ func _ready() -> void:
 	$mm/thingers/new.click.connect(func():
 		menu = MENU.THINGER;
 		swapmenu($mm, $pick);
+		#Global.nextround.emit();
+		);
+	
+	$winmen/thingers/quit.click.connect(func():
+		await $winmen/thingers/quit/selectsfx.finished;
+		get_tree().quit();
+		);
+	$winmen/thingers/new.click.connect(func():
+		await $winmen/thingers/new/selectsfx.finished;
+		Global.restart();
+		#menu = MENU.MAIN;
+		#swapmenu($winmen, $mm);
+		#Global.nextround.emit();
+		#var main: Node2D = find_parent("main");
+		#for child in main.get_node("evils").get_children():
+			#child.queue_free();
+		#main.get_node("board").genBoard(9, 9, 10);
 		);
 	
 	$info/name.text = "super ultra minesweeper";
@@ -121,6 +142,15 @@ func swapmenu(from: Control, to: Control):
 	tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT);
 	tween.tween_property(from, "position", Vector2(-80, 0), 0.6);
 	tween.parallel().tween_property(to, "position", Vector2(0, 0), 0.6);
+
+
+func gomenu():
+	menu = MENU.WIN;
+	swapmenu($gp, $winmen);
+	tween.parallel().tween_property($info, "position", Vector2(140, 34), 0.6);
+	Global.playsound($endsfx, 0.2);
+	$info/name.text = "you killed him D:";
+	$info/desc.text = "hooray!! hooray!! yippee!! you win!! that guy was really evil actually good thing you took him out\n\nthanks for playing!! :3";
 
 
 func _process(delta: float) -> void:

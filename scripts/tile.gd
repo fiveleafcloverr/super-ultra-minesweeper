@@ -65,6 +65,7 @@ func _process(delta):
 			else:
 				$mines.modulate.a = max(0, $mines.modulate.a - 0.002);
 		if funiing:
+			$scale/hover.visible = false;
 			vsp += 0.2 * 60 * delta;
 			global_position.y += vsp * 60 * delta;
 			global_position.x += hsp * 60 * delta;
@@ -256,6 +257,7 @@ func hitfx():
 
 
 func enter() -> void:
+	if funiing: return;
 	$scale/hover.visible = true;
 	#if Global.hasthinger(Global.THINGERS.MEMORY) and mines > 0:
 		#Global.playsound($clicksfx, 0.3, 0.7);

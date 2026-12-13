@@ -320,6 +320,29 @@ layout_mode = 2
 [node name="quit" parent="mm/thingers" unique_id=1640236872 instance=ExtResource("12_7c6x1")]
 layout_mode = 2
 
+[node name="winmen" type="Control" parent="." unique_id=2086100531]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -80.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="thingers" type="VBoxContainer" parent="winmen" unique_id=751809199]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 148.0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="new" parent="winmen/thingers" unique_id=112384309 instance=ExtResource("12_7c6x1")]
+layout_mode = 2
+
+[node name="quit" parent="winmen/thingers" unique_id=299656700 instance=ExtResource("12_7c6x1")]
+layout_mode = 2
+
 [node name="info" type="Control" parent="." unique_id=1502947701]
 layout_mode = 3
 anchors_preset = 0

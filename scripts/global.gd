@@ -6,7 +6,7 @@ var GRIDSIZE: int = 12;
 var lost: bool = true;
 var maxtime: int = 900;
 var timegain: int = 30;
-var round: int = 11;
+var round: int = 1;
 var hitlag: float = 0.07;
 var started: bool = false;
 var borderw: float = 6;
@@ -88,6 +88,7 @@ func win():
 		get_node("/root/main/evils").process_mode = Node.PROCESS_MODE_INHERIT;
 		for child: Node2D in get_node("/root/main/evils").get_children():
 			child.queue_free();
+		get_node("/root/main/sidebar").gomenu();
 	else:
 		round += 1;
 		started = false;
