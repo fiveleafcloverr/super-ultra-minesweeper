@@ -10,12 +10,12 @@ config_version=5
 
 [application]
 
-config/name="super ultra minesweeper"
+config/name="super ultra high cortisol minesweeper"
 run/main_scene="uid://1dg1k87223t0"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.4, 0.03137255, 0.17254902, 1)
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="uid://blhgig4xvmb1b"
 
 [autoload]
 
