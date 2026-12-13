@@ -304,7 +304,7 @@ volume_db = 1.825
 
 [node name="clicksfx" type="AudioStreamPlayer" parent="." unique_id=950315163]
 stream = ExtResource("7_a2bny")
-volume_db = -10.0
+volume_db = -4.0
 
 [node name="failsfx" type="AudioStreamPlayer" parent="." unique_id=1754172136]
 stream = ExtResource("8_284l3")

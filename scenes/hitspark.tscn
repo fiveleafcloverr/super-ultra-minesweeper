@@ -179,7 +179,7 @@ script = ExtResource("1_feo2w")
 
 [node name="hitsparkscale" type="Node2D" parent="." unique_id=1500757196]
 z_index = 20
-scale = Vector2(12, 12)
+scale = Vector2(32, 32)
 
 [node name="hitspark" type="MeshInstance2D" parent="hitsparkscale" unique_id=1202021705]
 visible = false

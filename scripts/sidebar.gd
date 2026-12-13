@@ -1,5 +1,5 @@
 @tool
-extends Node2D
+class_name Sidebar extends Node2D
 
 
 var tween: Tween;
@@ -7,9 +7,11 @@ var mentween: Tween;
 
 enum MENU {
 	GP,
-	THINGER
+	THINGER,
+	PAUSE,
+	MAIN
 };
-var menu: MENU = MENU.GP;
+var menu: MENU = MENU.MAIN;
 
 
 # Called when the node enters the scene tree for the first time.
@@ -18,9 +20,67 @@ func _ready() -> void:
 	settheme();
 	setnum();
 	
-	startshop();
+	Global.thingerpool.shuffle();
+	for i: int in range($pick/thingers.get_child_count()):
+		var t: ThingerUI = $pick/thingers.get_child(i);
+		if i < Global.thingerpool.size():
+			t.thinger = Global.thingerpool[i];
+		else:
+			t.visible = false;
+	
+	#startshop();
+	
+	$pause/thingers/resume/name.text = "resume";
+	$pause/thingers/restart/name.text = "restart";
+	$pause/thingers/quit/name.text = "quit";
+	
+	$mm/thingers/new/name.text = "new run";
+	$mm/thingers/quit/name.text = "quit";
+	
+	
+	$pause/thingers/resume.click.connect(func():
+		menu = MENU.GP;
+		find_parent("main").process_mode = Node.PROCESS_MODE_INHERIT;
+		swapmenu($pause, $gp);
+		tween.parallel().tween_property($info, "position", Vector2(360, 34), 1.2);
+		$info/name.text = "";
+		$info/desc.text = "";
+		);
+	$pause/thingers/quit.click.connect(func():
+		await $pause/thingers/quit/selectsfx.finished;
+		get_tree().quit();
+		);
+	$pause/thingers/restart.click.connect(func():
+		await $pause/thingers/restart/selectsfx.finished;
+		Global.restart();
+		$info/name.text = "";
+		$info/desc.text = "";
+		menu = MENU.THINGER;
+		$mm.position.x = -80;
+		$pick.position.x = 0;
+		#Global.nextround.emit();
+		#var main: Node2D = find_parent("main");
+		#for child in main.get_node("evils").get_children():
+			#child.queue_free();
+		#main.get_node("board").genBoard(9, 9, 10);
+		);
+	
+	
+	$mm/thingers/quit.click.connect(func():
+		await $mm/thingers/quit/selectsfx.finished;
+		get_tree().quit();
+		);
+	$mm/thingers/new.click.connect(func():
+		menu = MENU.THINGER;
+		swapmenu($mm, $pick);
+		);
+	
+	$info/name.text = "super ultra minesweeper";
+	$info/desc.text = "super ultra mega hyper high cortisol stress inducing minesweeper the game the movie the sequel to the prequel";
+	
 	
 	Global.endround.connect(func():
+		if Global.winning: return;
 		startshop();
 		);
 	
@@ -66,6 +126,27 @@ func swapmenu(from: Control, to: Control):
 func _process(delta: float) -> void:
 	settheme();
 	setnum();
+	
+	if Engine.is_editor_hint(): return;
+	
+	if Input.is_action_just_pressed("pause"):
+		if menu == MENU.GP:
+			menu = MENU.PAUSE;
+			find_parent("main").process_mode = Node.PROCESS_MODE_DISABLED;
+			swapmenu($gp, $pause);
+			tween.parallel().tween_property($info, "position", Vector2(140, 34), 0.6);
+			Global.playsound($endsfx, 0.2);
+			$info/name.text = "paused";
+			$info/desc.text = "no you dont get to see the board thats cheating >:(";
+		elif menu == MENU.PAUSE:
+			menu = MENU.GP;
+			find_parent("main").process_mode = Node.PROCESS_MODE_INHERIT;
+			swapmenu($pause, $gp);
+			tween.parallel().tween_property($info, "position", Vector2(360, 34), 1.2);
+			Global.playsound($endsfx, 0.2);
+			$info/name.text = "";
+			$info/desc.text = "";
+	
 
 
 func setnum():

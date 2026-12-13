@@ -170,6 +170,28 @@ func blowup():
 	blowingup = false;
 
 
+func funi():
+	z_index = 4096;
+	$border.visible = false;
+	for row in nodegrid:
+		for tile: Tile in row:
+			if !tile.revealed:
+				tile.funiing = true;
+			else:
+				tile.visible = false;
+
+func unfuni():
+	z_index = 0;
+	$border.visible = true;
+	for row in nodegrid:
+		for tile: Tile in row:
+			if !tile.revealed:
+				tile.funiing = false;
+			else:
+				tile.visible = true;
+	genBoard(9, 9, 10);
+
+
 func _process(delta: float) -> void:
 	$border.modulate = Global.getcol(Global.theme.border);
 	sfxcooldown -= 60 * delta;

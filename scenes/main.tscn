@@ -31,10 +31,12 @@ board = NodePath("../board")
 [node name="evils" type="Node2D" parent="." unique_id=488422573]
 
 [node name="shake" type="Camera2D" parent="." unique_id=1876958614]
+process_mode = 3
 position = Vector2(160, 90)
 script = ExtResource("6_o6xl0")
 
 [node name="bg" type="Node2D" parent="." unique_id=560577548]
+process_mode = 3
 z_index = -1000
 script = ExtResource("6_tefeu")
 metadata/_edit_lock_ = true

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cm8f1hyb3iys7"]
+
+[ext_resource type="Script" uid="uid://cq0p7r154ofyp" path="res://scripts/menuui.gd" id="1_upr4j"]
+[ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="2_0444k"]
+[ext_resource type="AudioStream" uid="uid://0mjbuemw2g05" path="res://sounds/hover.wav" id="3_qxfc8"]
+[ext_resource type="AudioStream" uid="uid://btu5hulimg4kx" path="res://sounds/select.wav" id="4_67hgg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tq03j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vp4jt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rfi4y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tidnq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3nbgd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font = ExtResource("2_0444k")
+font_size = 8
+
+[sub_resource type="QuadMesh" id="QuadMesh_tq03j"]
+center_offset = Vector3(0.5, 0.5, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
+center_offset = Vector3(0.5, 0.5, 0)
+
+[node name="thinger" type="Button" unique_id=684836950]
+custom_minimum_size = Vector2(72, 16)
+custom_maximum_size = Vector2(72, 16)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -312.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tq03j")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vp4jt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rfi4y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tidnq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3nbgd")
+script = ExtResource("1_upr4j")
+
+[node name="name" type="Label" parent="." unique_id=425960947]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 67.999985
+offset_bottom = 4.0
+grow_vertical = 2
+text = "test label"
+label_settings = SubResource("LabelSettings_tefeu")
+
+[node name="hover" type="MeshInstance2D" parent="." unique_id=1360941491]
+position = Vector2(4, 11)
+scale = Vector2(1e-05, 1)
+mesh = SubResource("QuadMesh_tq03j")
+
+[node name="hoversfx" type="AudioStreamPlayer" parent="." unique_id=1465525948]
+stream = ExtResource("3_qxfc8")
+volume_db = 2.0
+
+[node name="selectsfx" type="AudioStreamPlayer" parent="." unique_id=775598545]
+stream = ExtResource("4_67hgg")
+volume_db = 1.0
+
+[node name="flash" type="MeshInstance2D" parent="." unique_id=202193810]
+visible = false
+scale = Vector2(72, 16)
+mesh = SubResource("QuadMesh_bhunq")
+
+[connection signal="button_down" from="." to="." method="clicked"]
+[connection signal="mouse_entered" from="." to="." method="mouseenter"]
+[connection signal="mouse_exited" from="." to="." method="mouseexit"]

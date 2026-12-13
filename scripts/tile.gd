@@ -11,8 +11,14 @@ var ismine: bool = false;
 var clicks: int = 0;
 var sus: bool = false;
 
+var hsp: float = 0;
+var vsp: float = 0;
+var funiing: bool = false;
+
 
 func _ready() -> void:
+	hsp = randi_range(0, 1) * 2 - 1;
+	hsp *= 2;
 	if !Engine.is_editor_hint() or (Engine.is_editor_hint() and get_tree().edited_scene_root != self):
 		$scale.scale.x = Global.GRIDSIZE;
 		$scale.scale.y = Global.GRIDSIZE;
@@ -58,6 +64,18 @@ func _process(delta):
 				$mines.modulate.a = 1;
 			else:
 				$mines.modulate.a = max(0, $mines.modulate.a - 0.002);
+		if funiing:
+			vsp += 0.2 * 60 * delta;
+			global_position.y += vsp * 60 * delta;
+			global_position.x += hsp * 60 * delta;
+			if global_position.x <= 0 or global_position.x >= 320:
+				hsp *= -1;
+				global_position.x = clamp(global_position.x, 0, 320);
+				Global.playsound($clicksfx);
+			if global_position.y <= 0 or global_position.y >= 180:
+				vsp = randf_range(-5, -7);
+				global_position.y = clamp(global_position.y, 0, 180);
+				Global.playsound($clicksfx);
 
 
 func calcneighbours():
@@ -80,7 +98,7 @@ func calcneighbours():
 
 
 func clicked(event: InputEvent) -> void:
-	if Global.mlock: return;
+	if Global.mlock or Global.winning: return;
 	if event is InputEventMouseButton and !Global.lost:
 		if event.pressed:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
@@ -212,7 +230,7 @@ func minefx():
 			$minesfx.play();
 			board.sfxcooldown = 4;
 		(find_parent("main").find_child("shake") as Shake).shake(3);
-		$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+		$hitsparkscale/hitspark.rotation_degrees = randf_range(0, 360);
 		$hitsparkscale/hitspark/animator.play("hit");
 	else:
 		Global.lost = true;
@@ -221,7 +239,7 @@ func minefx():
 		$scale/square.modulate = Color.WHITE;
 		var oldmod: Color = $scale.modulate;
 		$scale.modulate = Color.WHITE;
-		$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+		$hitsparkscale/hitspark.rotation_degrees = randf_range(0, 360);
 		$hitsparkscale/hitspark/animator.play("kabloo2");
 		await get_tree().create_timer(0.22).timeout;
 		$scale.modulate = oldmod;
@@ -232,7 +250,7 @@ func minefx():
 func hitfx():
 	$hitsound.pitch_scale = randf_range(0.8, 1.2);
 	$hitsound.play();
-	$hitsparkscale/hitspark.rotation = randf_range(0, 360);
+	$hitsparkscale/hitspark.rotation_degrees = randf_range(0, 360);
 	$hitsparkscale/hitspark/animator.play("hit");
 	(find_parent("main").find_child("shake") as Shake).shake(1.5);
 

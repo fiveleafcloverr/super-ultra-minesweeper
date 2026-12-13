@@ -8,9 +8,12 @@
 [ext_resource type="AudioStream" uid="uid://t6735qmqb60e" path="res://sounds/tap.wav" id="5_nl1gb"]
 [ext_resource type="Texture2D" uid="uid://dxt1arv50oxtt" path="res://sprites/sweeper.png" id="5_pu38c"]
 [ext_resource type="AudioStream" uid="uid://b1t6syyofw1hl" path="res://sounds/reset.wav" id="6_72vlf"]
+[ext_resource type="AudioStream" uid="uid://dxfakjr76higl" path="res://sounds/smileydie.wav" id="7_d6r0o"]
 [ext_resource type="PackedScene" uid="uid://cvdq4qshmb7q8" path="res://scenes/thingerui.tscn" id="7_s0ffo"]
+[ext_resource type="AudioStream" uid="uid://cuxgxtj5m73hv" path="res://sounds/smileysuperdie.wav" id="8_3x43s"]
 [ext_resource type="FontFile" uid="uid://66vphhr4kcq7" path="res://fonts/fontcaps.ttf" id="8_hdh5q"]
 [ext_resource type="AudioStream" uid="uid://diflqtp6o67i1" path="res://sounds/endslide3.wav" id="9_lueqk"]
+[ext_resource type="PackedScene" uid="uid://cm8f1hyb3iys7" path="res://scenes/menuui.tscn" id="12_7c6x1"]
 [ext_resource type="AudioStream" uid="uid://be75kxnxtfgjy" path="res://sounds/click.wav" id="12_72vlf"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
@@ -37,6 +40,7 @@ font = ExtResource("8_hdh5q")
 font_size = 8
 
 [node name="sidebar" type="Node2D" unique_id=974470095]
+process_mode = 3
 script = ExtResource("1_iqt6p")
 
 [node name="back" type="MeshInstance2D" parent="." unique_id=154005722]
@@ -95,6 +99,14 @@ stream = ExtResource("5_nl1gb")
 stream = ExtResource("6_72vlf")
 
 [node name="kabloo" type="Node2D" parent="sweeper" unique_id=1949867281]
+
+[node name="blow" type="AudioStreamPlayer" parent="sweeper" unique_id=440117204]
+stream = ExtResource("7_d6r0o")
+volume_db = -7.0
+
+[node name="superdie" type="AudioStreamPlayer" parent="sweeper" unique_id=864144178]
+stream = ExtResource("8_3x43s")
+volume_db = -6.0
 
 [node name="gp" type="Control" parent="." unique_id=1217972364]
 layout_mode = 3
@@ -237,7 +249,7 @@ hframes = 10
 z_index = 10
 layout_mode = 3
 anchors_preset = 0
-offset_right = 80.0
+offset_left = -80.0
 offset_bottom = 180.0
 mouse_filter = 2
 
@@ -257,6 +269,55 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="thinger3" parent="pick/thingers" unique_id=294189588 instance=ExtResource("7_s0ffo")]
+layout_mode = 2
+
+[node name="pause" type="Control" parent="." unique_id=750038547]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -80.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="thingers" type="VBoxContainer" parent="pause" unique_id=252594551]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 148.0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="resume" parent="pause/thingers" unique_id=334796334 instance=ExtResource("12_7c6x1")]
+layout_mode = 2
+
+[node name="restart" parent="pause/thingers" unique_id=1387206280 instance=ExtResource("12_7c6x1")]
+layout_mode = 2
+
+[node name="quit" parent="pause/thingers" unique_id=1254509305 instance=ExtResource("12_7c6x1")]
+layout_mode = 2
+
+[node name="mm" type="Control" parent="." unique_id=175779026]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="thingers" type="VBoxContainer" parent="mm" unique_id=1161675883]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 148.0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="new" parent="mm/thingers" unique_id=824069286 instance=ExtResource("12_7c6x1")]
+layout_mode = 2
+
+[node name="quit" parent="mm/thingers" unique_id=1640236872 instance=ExtResource("12_7c6x1")]
 layout_mode = 2
 
 [node name="info" type="Control" parent="." unique_id=1502947701]
@@ -304,7 +365,7 @@ autowrap_mode = 2
 [node name="endsfx" type="AudioStreamPlayer" parent="." unique_id=2125196659]
 stream = ExtResource("9_lueqk")
 volume_db = -3.888
-pitch_scale = 1.001054
+pitch_scale = 1.061207
 
 [node name="clicksfx" type="AudioStreamPlayer" parent="." unique_id=1022683356]
 stream = ExtResource("12_72vlf")

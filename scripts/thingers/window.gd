@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 
 
 func open() -> void:
-	OS.shell_open("https://fiveleafclover.xyz");
+	OS.shell_open("https://purple-checkers.itch.io/overclock");
 
 func close() -> void:
 	$animator.play("close");
