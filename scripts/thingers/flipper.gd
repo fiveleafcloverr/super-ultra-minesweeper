@@ -7,6 +7,8 @@ var oldpos: Vector2 = Vector2(160, 90);
 
 @export var height: float = 24;
 
+var stime: float = 0;
+
 
 func _ready() -> void:
 	Global.maxtime *= 1.6;
@@ -14,14 +16,17 @@ func _ready() -> void:
 	Global.endround.connect(func():
 		$timer.stop();
 		flipped = false;
+		$flipsfx.stop();
 		);
 	Global.nextround.connect(func():
 		$timer.stop();
 		flipped = false;
+		$flipsfx.stop();
 		);
 	Global.lose.connect(func():
 		$timer.stop();
 		flipped = false;
+		$flipsfx.stop();
 		);
 
 
@@ -40,19 +45,26 @@ func _physics_process(delta: float) -> void:
 	
 	oldpos = get_viewport().get_mouse_position();
 	setbar();
+	
+	if Engine.is_editor_hint(): return;
+	if !$timer.is_stopped() and !$flipsfx.playing and $timer.time_left <= 1.5:
+		Global.playsound($flipsfx, 0);
 
 
 func setbar():
+	var time: float = $timer.time_left;
+	if $timer.is_stopped():
+		time = $timer.wait_time;
+	stime += (time * 60 - stime) / 25;
 	$bar/bar.modulate = Global.getcol(Global.theme.gimmickmain);
 	$bar/back.modulate = Global.getcol(Global.theme.gimmick3);
-	$bar/back.scale.y = height;
-	$bar/bar.scale.y = ($timer.time_left / $timer.wait_time) * height;
-	if $timer.is_stopped():
-		$bar/bar.scale.y = height;
+	$bar/back.scale.y = (max(time, stime / 60) / $timer.wait_time) * height;
+	$bar/bar.scale.y = (min(time, stime / 60) / $timer.wait_time) * height;
 
 
 func timeout() -> void:
 	if !Global.lost:
+		(find_parent("main").get_node("shake") as Shake).shake(1);
 		flipped = !flipped;
 		if flipped:
 			$timer.wait_time = 5;

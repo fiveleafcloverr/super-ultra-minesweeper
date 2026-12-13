@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7shbtvrnuo77"]
 
 [ext_resource type="Script" uid="uid://d082j2w3sk42d" path="res://scripts/thingers/flipper.gd" id="1_0ivha"]
+[ext_resource type="AudioStream" uid="uid://5f2hvec8y4rf" path="res://sounds/flip.wav" id="2_g2u72"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_bhunq"]
 center_offset = Vector3(0, -0.5, 0)
@@ -29,5 +30,9 @@ z_index = -1
 scale = Vector2(4, 48)
 mesh = SubResource("QuadMesh_bhunq")
 metadata/_edit_lock_ = true
+
+[node name="flipsfx" type="AudioStreamPlayer" parent="." unique_id=600918690]
+stream = ExtResource("2_g2u72")
+volume_db = 1.0
 
 [connection signal="timeout" from="timer" to="." method="timeout"]

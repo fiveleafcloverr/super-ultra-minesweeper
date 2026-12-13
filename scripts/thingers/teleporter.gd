@@ -9,18 +9,34 @@ func _process(delta: float) -> void:
 func _ready() -> void:
 	#Global.maxtime *= 1.2;
 	Global.endround.connect(func():
-		$animator.stop();
-		$animator.play("end");
+		if $animator.is_playing():
+			$animator.stop();
+			$animator.play("end");
+		if $teleportsfx.playing:
+			$teleportsfx.stop();
+			Global.playsound($cancelsfx);
 		);
 	Global.lose.connect(func():
-		$animator.stop();
-		$animator.play("end");
+		if $animator.is_playing():
+			$animator.stop();
+			$animator.play("end");
+		if $teleportsfx.playing:
+			$teleportsfx.stop();
+			Global.playsound($cancelsfx);
 		);
+	#Global.nextround.connect(func():
+		#$animator.stop();
+		#$animator.play("end");
+		#$teleportsfx.stop();
+		#Global.playsound($cancelsfx);
+		#);
+
 
 
 func timeout() -> void:
 	if !Global.lost and Global.started:
 		$animator.play("teleport");
+		Global.playsound($teleportsfx, 0);
 	$cooldown.wait_time = randf_range(7.4, 10.6);
 	$cooldown.start();
 

@@ -63,7 +63,13 @@ func _process(delta: float) -> void:
 		var mangle = ($rod.global_position as Vector2).angle_to_point(get_viewport().get_mouse_position());
 		mangle = rad_to_deg(mangle);
 		mangle += 90;
-		fishamount = min(maxfish, fishamount + max(abs(angle_difference(deg_to_rad(angle), deg_to_rad(mangle))), 0));
+		mangle = round(mangle / 15) * 15;
+		if mangle != angle:
+			$click.pitch_scale = 0.7 + sin(deg_to_rad(mangle + 90)) * 0.15;
+			if !$click.playing:
+				$click.play();
+		if fishing:
+			fishamount = min(maxfish, fishamount + max(abs(angle_difference(deg_to_rad(angle), deg_to_rad(mangle))), 0));
 		angle = mangle;
 	
 	stime += (time - stime) / 25;
@@ -76,10 +82,12 @@ func _process(delta: float) -> void:
 			fishx = -fishx;
 			$fish.position.x = clamp($fish.position.x, boardl(), boardr());
 			(find_parent("main").get_node("shake") as Shake).shake(1);
+			Global.playsound($bounce);
 		if $fish.position.y <= boardu() or $fish.position.y >= boardd():
 			fishy = -fishy;
 			$fish.position.y = clamp($fish.position.y, boardu(), boardd());
 			(find_parent("main").get_node("shake") as Shake).shake(1);
+			Global.playsound($bounce);
 		
 		if fishamount >= maxfish:
 			var board: Board = find_parent("main").get_node("board");
@@ -98,12 +106,15 @@ func _process(delta: float) -> void:
 			fishing = false;
 			time = maxtime;
 			$cooldown.start();
+			(find_parent("main").get_node("shake") as Shake).shake(2);
+			Global.playsound($catch, 0.05);
 	
 	setbar();
 	queue_redraw();
 
 
 func startfish():
+	Global.playsound($spawn);
 	fishing = true;
 	$fish/animator.play("spawn");
 	var dir: float = 45 + randf_range(-20, 20);
@@ -112,7 +123,8 @@ func startfish():
 	fishx = sin(deg_to_rad(dir)) * sp;
 	fishy = cos(deg_to_rad(dir)) * sp;
 	if !Engine.is_editor_hint():
-		$fish.global_position = find_parent("main").get_node("board").position;
+		$fish.position.x = randf_range(boardl(), boardr());
+		$fish.position.y = randf_range(boardu(), boardd());
 
 
 func boardl():

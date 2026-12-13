@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://dajd0wfcsbkxy" path="res://sounds/kabloo.wav" id="2_q7utx"]
 [ext_resource type="AudioStream" uid="uid://b3mm7ifiw70pi" path="res://sounds/flag.wav" id="3_jy7pm"]
 [ext_resource type="Texture2D" uid="uid://bhm8ogs0gqlog" path="res://sprites/tile.png" id="5_gtpg2"]
+[ext_resource type="AudioStream" uid="uid://be75kxnxtfgjy" path="res://sounds/click.wav" id="7_a2bny"]
+[ext_resource type="AudioStream" uid="uid://c86fu61vja3wl" path="res://sounds/flagfail.wav" id="8_284l3"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6f8o3"]
 particle_flag_rotate_y = true
@@ -299,6 +301,13 @@ libraries/ = SubResource("AnimationLibrary_jy7pm")
 [node name="flagsfx" type="AudioStreamPlayer" parent="." unique_id=1595415358]
 stream = ExtResource("3_jy7pm")
 volume_db = 1.825
+
+[node name="clicksfx" type="AudioStreamPlayer" parent="." unique_id=950315163]
+stream = ExtResource("7_a2bny")
+volume_db = -10.0
+
+[node name="failsfx" type="AudioStreamPlayer" parent="." unique_id=1754172136]
+stream = ExtResource("8_284l3")
 
 [connection signal="gui_input" from="scale/button" to="." method="clicked"]
 [connection signal="mouse_entered" from="scale/button" to="." method="enter"]

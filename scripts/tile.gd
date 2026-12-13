@@ -86,7 +86,9 @@ func clicked(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_MASK_LEFT:
 				clickthing();
 			if event.button_index == MOUSE_BUTTON_MASK_RIGHT or event.button_index == MOUSE_BUTTON_MASK_MIDDLE:
-				if Global.hasthinger(Global.THINGERS.FLAGS) and randf_range(0, 1) <= 0.7: return;
+				if Global.hasthinger(Global.THINGERS.FLAGS) and randf_range(0, 1) <= 0.3:
+					Global.playsound($failsfx);
+					return;
 				flag();
 				if board.flags > 0:
 					if !revealed:
@@ -236,6 +238,8 @@ func hitfx():
 
 func enter() -> void:
 	$scale/hover.visible = true;
+	#if Global.hasthinger(Global.THINGERS.MEMORY) and mines > 0:
+		#Global.playsound($clicksfx, 0.3, 0.7);
 
 func exit() -> void:
 	$scale/hover.visible = false;

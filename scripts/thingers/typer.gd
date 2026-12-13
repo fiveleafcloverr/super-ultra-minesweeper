@@ -38,7 +38,8 @@ func down():
 	Global.mlock = false;
 	tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);
 	tween.tween_property(self, "position", Vector2(200, 200), 0.6);
-	Global.playsound($slide);
+	if isup:
+		Global.playsound($slide);
 	$cooldown.start();
 	isup = false;
 
@@ -49,7 +50,8 @@ func up():
 	Global.mlock = true;
 	tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO);
 	tween.tween_property(self, "position", Vector2(200, 164), 0.6);
-	Global.playsound($slide);
+	if !isup:
+		Global.playsound($slide);
 	isup = true;
 	starttext();
 

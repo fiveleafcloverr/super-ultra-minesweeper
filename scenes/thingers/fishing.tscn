@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cxj812g03cyft" path="res://scripts/thingers/fishing.gd" id="1_jttbm"]
 [ext_resource type="Texture2D" uid="uid://jso2vavqwudw" path="res://sprites/fish.png" id="2_3n6lb"]
+[ext_resource type="AudioStream" uid="uid://csoe5lgtlm20r" path="res://sounds/click3.wav" id="3_dq47e"]
+[ext_resource type="AudioStream" uid="uid://br4vdpifh5mbj" path="res://sounds/fishbounce.wav" id="4_2ljsk"]
+[ext_resource type="AudioStream" uid="uid://bxdl6xhqncqx7" path="res://sounds/fishspawn.wav" id="5_3s4c3"]
+[ext_resource type="AudioStream" uid="uid://c2uh1nsad6k1h" path="res://sounds/catch.wav" id="6_j5lq3"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_glm8p"]
 
@@ -231,6 +235,22 @@ libraries/ = SubResource("AnimationLibrary_2ljsk")
 wait_time = 10.0
 one_shot = true
 autostart = true
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=1996523612]
+stream = ExtResource("3_dq47e")
+volume_db = -6.0
+
+[node name="bounce" type="AudioStreamPlayer" parent="." unique_id=881847081]
+stream = ExtResource("4_2ljsk")
+volume_db = -2.5
+
+[node name="spawn" type="AudioStreamPlayer" parent="." unique_id=1126393017]
+stream = ExtResource("5_3s4c3")
+volume_db = -5.0
+
+[node name="catch" type="AudioStreamPlayer" parent="." unique_id=1892099869]
+stream = ExtResource("6_j5lq3")
+volume_db = 2.0
 
 [connection signal="input_event" from="rod/handle/click" to="." method="clicked"]
 [connection signal="timeout" from="cooldown" to="." method="timeout"]

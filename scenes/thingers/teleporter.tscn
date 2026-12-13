@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cbmw86sg2bmbr" path="res://scripts/thingers/teleporter.gd" id="1_3ernb"]
 [ext_resource type="Texture2D" uid="uid://8bwc6i0fx8v1" path="res://sprites/teleporter.png" id="1_wiyv7"]
+[ext_resource type="AudioStream" uid="uid://capxaxs3mon3x" path="res://sounds/teleport.wav" id="3_4jrb3"]
+[ext_resource type="AudioStream" uid="uid://bo41k6i6i6l1l" path="res://sounds/teleportcancel.wav" id="4_xxqvs"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_glm8p"]
 
@@ -149,6 +151,12 @@ libraries/ = SubResource("AnimationLibrary_4jrb3")
 wait_time = 3.0
 one_shot = true
 autostart = true
+
+[node name="teleportsfx" type="AudioStreamPlayer" parent="." unique_id=1625202407]
+stream = ExtResource("3_4jrb3")
+
+[node name="cancelsfx" type="AudioStreamPlayer" parent="." unique_id=821047350]
+stream = ExtResource("4_xxqvs")
 
 [connection signal="animation_finished" from="animator" to="." method="finished"]
 [connection signal="timeout" from="cooldown" to="." method="timeout"]

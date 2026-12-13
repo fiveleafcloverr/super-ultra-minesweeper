@@ -5,6 +5,7 @@ var timer: int = 90;
 var pos: Vector2;
 
 func _ready():
+	Global.playsound($pawsfx, 0.2, 0.9);
 	var board: Board = find_parent("main").get_node("board");
 	pos = Vector2(randi_range(0, board.width - 1), randi_range(0, board.height - 1));
 	while (board.getnode(pos.x, pos.y) as Tile).revealed:
@@ -51,6 +52,7 @@ func finished(anim_name: StringName) -> void:
 			var tile: Tile = board.getnode(pos.x, pos.y);
 			if tile.flagged:
 				$flash.visible = true;
+				Global.playsound($failsfx, 0.3);
 				(find_parent("main").get_node("shake") as Shake).shake(1);
 				await get_tree().create_timer(Global.hitlag * 2).timeout;
 				$flash.visible = false;

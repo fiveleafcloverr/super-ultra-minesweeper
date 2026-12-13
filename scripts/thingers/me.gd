@@ -33,12 +33,12 @@ func _process(delta: float) -> void:
 			happiness = min(200, happiness + change * 0.4);
 			if change > 0:
 				if !$petsfx.playing:
-					Global.playsound($petsfx, 0.2, 1);
+					Global.playsound($petsfx, 0.2);
 				$colon3/me.play("joy!!");
 				petting = 20;
 		if randf_range(0, happiness) <= 0.3 and cooldown <= 0 and happiness <= 120:
 			$paws.add_child(pawscn.instantiate());
-			cooldown = 60;
+			cooldown = 40;
 	display += (happiness - display) / 35;
 	$colon3/bar.scale.x = (min(happiness, display) / 200) * 48;
 	$colon3/back.scale.x = (max(happiness, display) / 200) * 48;

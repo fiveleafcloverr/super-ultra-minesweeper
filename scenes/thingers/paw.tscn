@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://begoy0rkcllkx" path="res://scripts/thingers/paw.gd" id="1_dfgib"]
 [ext_resource type="Texture2D" uid="uid://cayesf0nfni4q" path="res://sprites/paw.png" id="2_r55ts"]
+[ext_resource type="AudioStream" uid="uid://cq7kg1chpd8ev" path="res://sounds/paw.wav" id="3_otodj"]
+[ext_resource type="AudioStream" uid="uid://shwssbl2q471" path="res://sounds/pawfail.wav" id="4_hmf1v"]
 
 [sub_resource type="Animation" id="Animation_r55ts"]
 length = 0.001
@@ -141,5 +143,13 @@ libraries/ = SubResource("AnimationLibrary_hmf1v")
 [node name="flash" type="MeshInstance2D" parent="." unique_id=527018641]
 visible = false
 mesh = SubResource("QuadMesh_glm8p")
+
+[node name="pawsfx" type="AudioStreamPlayer" parent="." unique_id=921942171]
+stream = ExtResource("3_otodj")
+volume_db = -6.0
+
+[node name="failsfx" type="AudioStreamPlayer" parent="." unique_id=426384358]
+stream = ExtResource("4_hmf1v")
+volume_db = -1.0
 
 [connection signal="animation_finished" from="animator" to="." method="finished"]
